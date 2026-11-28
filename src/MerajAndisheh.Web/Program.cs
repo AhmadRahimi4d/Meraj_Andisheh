@@ -4,7 +4,9 @@ using MerajAndisheh.Infrastructure.Authorization;
 using MerajAndisheh.Infrastructure.Data;
 using MerajAndisheh.Infrastructure.Identity;
 using MerajAndisheh.Infrastructure.Otp;
+using MerajAndisheh.Infrastructure.Storage;
 using MerajAndisheh.Web.Identity;
+using MerajAndisheh.Web.Media;
 using MerajAndisheh.Web.RateLimiting;
 using MerajAndisheh.Web.Theming;
 using Microsoft.AspNetCore.Builder;
@@ -37,6 +39,9 @@ try
     if (string.IsNullOrWhiteSpace(connectionString))
         throw new InvalidOperationException("ConnectionStrings:Default is not set.");
     builder.Services.AddInfrastructure(connectionString);
+
+    // مرحله‌ی ۷: ذخیره‌سازی فایل روی دیسک (Storage:RootPath باید مسیر مطلق و خارج از پوشه‌ی پروژه باشد)
+    builder.Services.AddFileStorage(builder.Configuration);
 
     // مرحله‌ی ۴: حساب کاربری (Identity)، کوکی ورود و ایمیل‌های حساب
     builder.Services.AddAppIdentity();
@@ -82,6 +87,9 @@ try
     app.UseAuthorization();
 
     app.MapStaticAssets();
+
+    // مرحله‌ی ۷: نشانی عمومی تصاویر (/media)؛ فایل‌های خصوصی از این مسیر داده نمی‌شوند
+    app.MapMediaEndpoints();
     app.MapRazorPages().WithStaticAssets();
 
     // فقط در توسعه: ساخت دیتابیس / اجرای Migrationها / داده‌ی اولیه / نقش‌ها و مدیر کل اولیه.

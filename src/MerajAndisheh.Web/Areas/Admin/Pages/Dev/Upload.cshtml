@@ -1,0 +1,79 @@
+@page "/admin/dev/upload"
+@model MerajAndisheh.Web.Areas.Admin.Pages.Dev.UploadModel
+@using MerajAndisheh.Core.Domain.Enums
+@{
+    ViewData["Title"] = L["Panel.Upload.Heading"].Value;
+}
+
+<div class="panel__bar">
+    <h1>@L["Panel.Upload.Heading"]</h1>
+</div>
+
+<p class="field__help">@L["Panel.Upload.DevOnlyNote"]</p>
+<p class="field__help">@L["Panel.Upload.Limits", Model.Limits.MaxVideoMb, Model.Limits.MaxOtherMb]</p>
+
+@if (Model.NoticeKey is not null)
+{
+    <div class="alert alert--success" role="status">@L[Model.NoticeKey]</div>
+}
+
+@if (Model.ErrorKey is not null)
+{
+    <div class="alert alert--danger" role="alert">
+        @(Model.ErrorArgument is null ? L[Model.ErrorKey] : L[Model.ErrorKey, Model.ErrorArgument.Value])
+    </div>
+}
+
+<form method="post" enctype="multipart/form-data" class="panel__form">
+    <div class="field">
+        <label class="field__label" for="Upload">@L["Panel.Upload.File"]</label>
+        <input class="field__input" type="file" id="Upload" name="Upload" />
+    </div>
+
+    <div class="field">
+        <label class="field__label" for="Area">@L["Panel.Upload.Target"]</label>
+        <select class="field__input" id="Area" name="Area">
+            <option value="@((int)StorageArea.Private)" selected="@(Model.Area == StorageArea.Private)">@L["Panel.Upload.Target.Private"]</option>
+            <option value="@((int)StorageArea.Public)" selected="@(Model.Area == StorageArea.Public)">@L["Panel.Upload.Target.Public"]</option>
+        </select>
+    </div>
+
+    <button class="btn btn--primary" type="submit">@L["Panel.Upload.Submit"]</button>
+</form>
+
+@if (Model.Stored is not null)
+{
+    var stored = Model.Stored;
+
+    <section aria-labelledby="result-heading">
+        <h2 id="result-heading">@L["Panel.Upload.Result"]</h2>
+
+        <dl class="panel__facts">
+            <dt>@L["Panel.Upload.Key"]</dt>
+            <dd dir="ltr">@stored.Key</dd>
+            <dt>@L["Panel.Upload.OriginalName"]</dt>
+            <dd>@stored.OriginalFileName</dd>
+            <dt>@L["Panel.Upload.MimeType"]</dt>
+            <dd dir="ltr">@stored.MimeType</dd>
+            <dt>@L["Panel.Upload.Size"]</dt>
+            <dd>@L["Panel.Upload.SizeBytes", stored.SizeBytes]</dd>
+            <dt>@L["Panel.Upload.Category"]</dt>
+            <dd>@L["Panel.Upload.Category." + stored.Category]</dd>
+            <dt>@L["Panel.Upload.PublicUrl"]</dt>
+            <dd dir="ltr">
+                @if (Model.PublicUrl is not null)
+                {
+                    <a href="@Model.PublicUrl" target="_blank" rel="noopener">@Model.PublicUrl</a>
+                }
+                else
+                {
+                    <span class="muted">@L["Panel.Upload.NoPublicUrl"]</span>
+                }
+            </dd>
+        </dl>
+
+        <form method="post" asp-page-handler="Delete" asp-route-key="@stored.Key">
+            <button class="btn btn--secondary btn--sm" type="submit">@L["Panel.Upload.Delete"]</button>
+        </form>
+    </section>
+}

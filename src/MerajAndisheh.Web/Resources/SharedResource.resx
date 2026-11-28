@@ -895,4 +895,106 @@
   <data name="Panel.Settings.Error.NotBool" xml:space="preserve">
     <value>فقط «روشن» یا «خاموش» مجاز است.</value>
   </data>
+  <data name="Panel.Upload.Heading" xml:space="preserve">
+    <value>آپلود آزمایشی فایل</value>
+  </data>
+  <data name="Panel.Upload.DevOnlyNote" xml:space="preserve">
+    <value>این ابزار فقط برای آزمایش مرحله‌ی ذخیره‌سازی است و فقط در حالت توسعه کار می‌کند.</value>
+  </data>
+  <data name="Panel.Upload.Limits" xml:space="preserve">
+    <value>سقف حجم: ویدیو {0} مگابایت، سایر فایل‌ها {1} مگابایت (در «تنظیمات و ماژول‌ها» قابل تغییر است).</value>
+  </data>
+  <data name="Panel.Upload.File" xml:space="preserve">
+    <value>فایل</value>
+  </data>
+  <data name="Panel.Upload.Target" xml:space="preserve">
+    <value>محل ذخیره</value>
+  </data>
+  <data name="Panel.Upload.Target.Private" xml:space="preserve">
+    <value>خصوصی (فقط از طریق برنامه، مثل فایل‌های دانلودی)</value>
+  </data>
+  <data name="Panel.Upload.Target.Public" xml:space="preserve">
+    <value>عمومی (فقط تصویر؛ مثل تصویر شاخص)</value>
+  </data>
+  <data name="Panel.Upload.Submit" xml:space="preserve">
+    <value>آپلود</value>
+  </data>
+  <data name="Panel.Upload.Result" xml:space="preserve">
+    <value>فایل ذخیره شد</value>
+  </data>
+  <data name="Panel.Upload.Key" xml:space="preserve">
+    <value>کلید ذخیره‌سازی</value>
+  </data>
+  <data name="Panel.Upload.OriginalName" xml:space="preserve">
+    <value>نام اصلی فایل</value>
+  </data>
+  <data name="Panel.Upload.MimeType" xml:space="preserve">
+    <value>نوع فایل</value>
+  </data>
+  <data name="Panel.Upload.Size" xml:space="preserve">
+    <value>حجم</value>
+  </data>
+  <data name="Panel.Upload.SizeBytes" xml:space="preserve">
+    <value>{0} بایت</value>
+  </data>
+  <data name="Panel.Upload.Category" xml:space="preserve">
+    <value>دسته</value>
+  </data>
+  <data name="Panel.Upload.PublicUrl" xml:space="preserve">
+    <value>نشانی عمومی</value>
+  </data>
+  <data name="Panel.Upload.NoPublicUrl" xml:space="preserve">
+    <value>ندارد (فایل خصوصی است)</value>
+  </data>
+  <data name="Panel.Upload.Delete" xml:space="preserve">
+    <value>حذف این فایل</value>
+  </data>
+  <data name="Panel.Upload.Deleted" xml:space="preserve">
+    <value>فایل از فضای ذخیره‌سازی حذف شد.</value>
+  </data>
+  <data name="Panel.Upload.Category.Video" xml:space="preserve">
+    <value>ویدیو</value>
+  </data>
+  <data name="Panel.Upload.Category.Audio" xml:space="preserve">
+    <value>صوت</value>
+  </data>
+  <data name="Panel.Upload.Category.Image" xml:space="preserve">
+    <value>تصویر</value>
+  </data>
+  <data name="Panel.Upload.Category.Document" xml:space="preserve">
+    <value>سند</value>
+  </data>
+  <data name="Panel.Upload.Category.Presentation" xml:space="preserve">
+    <value>ارائه</value>
+  </data>
+  <data name="Panel.Upload.Category.Archive" xml:space="preserve">
+    <value>بسته‌ی فشرده</value>
+  </data>
+  <data name="Panel.Upload.Error.NoFile" xml:space="preserve">
+    <value>فایلی انتخاب نشده است.</value>
+  </data>
+  <data name="Panel.Upload.Error.InvalidKey" xml:space="preserve">
+    <value>کلید فایل معتبر نیست.</value>
+  </data>
+  <data name="Panel.Upload.Error.EmptyFile" xml:space="preserve">
+    <value>فایل خالی است.</value>
+  </data>
+  <data name="Panel.Upload.Error.InvalidName" xml:space="preserve">
+    <value>نام فایل معتبر نیست.</value>
+  </data>
+  <data name="Panel.Upload.Error.ExtensionNotAllowed" xml:space="preserve">
+    <value>پسوند این فایل مجاز نیست.</value>
+  </data>
+  <data name="Panel.Upload.Error.ExtensionForbidden" xml:space="preserve">
+    <value>فایل اجرایی یا اسکریپتی است و هرگز پذیرفته نمی‌شود.</value>
+  </data>
+  <data name="Panel.Upload.Error.SignatureMismatch" xml:space="preserve">
+    <value>محتوای فایل با پسوندش نمی‌خواند (ممکن است نام آن را عوض کرده باشند).</value>
+  </data>
+  <data name="Panel.Upload.Error.TooLarge" xml:space="preserve">
+    <value>حجم فایل از سقف مجاز ({0} مگابایت) بیشتر است. برای فایل بزرگ‌تر از لینک خارجی استفاده کن.</value>
+  </data>
+  <data name="Panel.Upload.Error.PublicRequiresImage" xml:space="preserve">
+    <value>در محل عمومی فقط تصویر (png، jpg، jpeg، webp) پذیرفته می‌شود.</value>
+  </data>
 </root>
