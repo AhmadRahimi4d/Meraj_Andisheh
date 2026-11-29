@@ -997,4 +997,211 @@
   <data name="Panel.Upload.Error.PublicRequiresImage" xml:space="preserve">
     <value>در محل عمومی فقط تصویر (png، jpg، jpeg، webp) پذیرفته می‌شود.</value>
   </data>
+  <data name="Panel.Menu.Taxonomy" xml:space="preserve">
+    <value>طبقه‌بندی‌ها</value>
+  </data>
+  <data name="Panel.Taxonomy.Heading" xml:space="preserve">
+    <value>طبقه‌بندی‌ها</value>
+  </data>
+  <data name="Panel.Taxonomy.Intro" xml:space="preserve">
+    <value>موضوعات، برچسب‌ها، شخصیت‌ها، سطوح اثرگذاری و رده‌های سنی را از اینجا مدیریت کن.</value>
+  </data>
+  <data name="Panel.Taxonomy.Nav" xml:space="preserve">
+    <value>بخش‌های طبقه‌بندی</value>
+  </data>
+  <data name="Panel.Taxonomy.Topics" xml:space="preserve">
+    <value>موضوعات</value>
+  </data>
+  <data name="Panel.Taxonomy.Topics.Help" xml:space="preserve">
+    <value>درخت موضوعات؛ هر محتوا دست‌کم یک موضوع دارد و انتخاب یک موضوع والد در فیلتر، زیرموضوع‌هایش را هم شامل می‌شود.</value>
+  </data>
+  <data name="Panel.Taxonomy.Tags" xml:space="preserve">
+    <value>برچسب‌ها</value>
+  </data>
+  <data name="Panel.Taxonomy.Tags.Help" xml:space="preserve">
+    <value>برچسب‌های آزاد برای جستجو و فیلتر؛ نام هر برچسب یکتاست.</value>
+  </data>
+  <data name="Panel.Taxonomy.People" xml:space="preserve">
+    <value>شخصیت‌ها</value>
+  </data>
+  <data name="Panel.Taxonomy.People.Help" xml:space="preserve">
+    <value>افراد و شخصیت‌های مرتبط با محتوا، همراه با عکس و توضیح کوتاه.</value>
+  </data>
+  <data name="Panel.Taxonomy.Impact" xml:space="preserve">
+    <value>سطوح اثرگذاری</value>
+  </data>
+  <data name="Panel.Taxonomy.Impact.Help" xml:space="preserve">
+    <value>سطوح «میزان اثرگذاری» محتوا (پیش‌فرض: کم، متوسط، زیاد).</value>
+  </data>
+  <data name="Panel.Taxonomy.AgeGroups" xml:space="preserve">
+    <value>رده‌های سنی</value>
+  </data>
+  <data name="Panel.Taxonomy.AgeGroups.Help" xml:space="preserve">
+    <value>نام، بازه‌ی سنی و تم ظاهری هر رده؛ تغییر بازه در همان لحظه در سیستم اعمال می‌شود.</value>
+  </data>
+  <data name="Panel.Taxonomy.AgeGroups.Note" xml:space="preserve">
+    <value>رده‌ی سنی جدید ساخته یا حذف نمی‌شود؛ فقط ویرایش و غیرفعال‌سازی ممکن است.</value>
+  </data>
+  <data name="Panel.Taxonomy.Field.Name" xml:space="preserve">
+    <value>نام</value>
+  </data>
+  <data name="Panel.Taxonomy.Field.Slug" xml:space="preserve">
+    <value>نشانی (slug)</value>
+  </data>
+  <data name="Panel.Taxonomy.Field.Parent" xml:space="preserve">
+    <value>موضوع والد</value>
+  </data>
+  <data name="Panel.Taxonomy.NoParent" xml:space="preserve">
+    <value>بدون والد (موضوع ریشه)</value>
+  </data>
+  <data name="Panel.Taxonomy.Field.Icon" xml:space="preserve">
+    <value>نماد (اختیاری)</value>
+  </data>
+  <data name="Panel.Taxonomy.Field.SortOrder" xml:space="preserve">
+    <value>ترتیب نمایش</value>
+  </data>
+  <data name="Panel.Taxonomy.Field.SortOrderHelp" xml:space="preserve">
+    <value>عدد کمتر، بالاتر در فهرست (۰ تا ۹۹۹۹).</value>
+  </data>
+  <data name="Panel.Taxonomy.Field.Active" xml:space="preserve">
+    <value>فعال</value>
+  </data>
+  <data name="Panel.Taxonomy.Field.Bio" xml:space="preserve">
+    <value>توضیح کوتاه</value>
+  </data>
+  <data name="Panel.Taxonomy.Field.Photo" xml:space="preserve">
+    <value>عکس</value>
+  </data>
+  <data name="Panel.Taxonomy.Field.PhotoHelp" xml:space="preserve">
+    <value>فقط تصویر png، jpg، jpeg یا webp؛ عکس تازه جای عکس قبلی را می‌گیرد.</value>
+  </data>
+  <data name="Panel.Taxonomy.Field.RemovePhoto" xml:space="preserve">
+    <value>برداشتن عکس فعلی</value>
+  </data>
+  <data name="Panel.Taxonomy.Field.MinAge" xml:space="preserve">
+    <value>حداقل سن</value>
+  </data>
+  <data name="Panel.Taxonomy.Field.MaxAge" xml:space="preserve">
+    <value>حداکثر سن</value>
+  </data>
+  <data name="Panel.Taxonomy.Field.MaxAgeHelp" xml:space="preserve">
+    <value>خالی یعنی بدون سقف (فقط برای آخرین رده ممکن است).</value>
+  </data>
+  <data name="Panel.Taxonomy.Field.Theme" xml:space="preserve">
+    <value>تم ظاهری</value>
+  </data>
+  <data name="Panel.Taxonomy.Field.Key" xml:space="preserve">
+    <value>کلید</value>
+  </data>
+  <data name="Panel.Taxonomy.Field.AgeRange" xml:space="preserve">
+    <value>بازه‌ی سنی</value>
+  </data>
+  <data name="Panel.Taxonomy.Field.ContentCount" xml:space="preserve">
+    <value>تعداد محتوا</value>
+  </data>
+  <data name="Panel.Taxonomy.CreateHeading" xml:space="preserve">
+    <value>افزودن</value>
+  </data>
+  <data name="Panel.Taxonomy.EditHeading" xml:space="preserve">
+    <value>ویرایش</value>
+  </data>
+  <data name="Panel.Taxonomy.Cancel" xml:space="preserve">
+    <value>انصراف</value>
+  </data>
+  <data name="Panel.Taxonomy.Delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Panel.Taxonomy.Activate" xml:space="preserve">
+    <value>فعال‌سازی</value>
+  </data>
+  <data name="Panel.Taxonomy.Deactivate" xml:space="preserve">
+    <value>غیرفعال‌سازی</value>
+  </data>
+  <data name="Panel.Taxonomy.Saved" xml:space="preserve">
+    <value>ذخیره شد.</value>
+  </data>
+  <data name="Panel.Taxonomy.Deleted" xml:space="preserve">
+    <value>حذف شد.</value>
+  </data>
+  <data name="Panel.Taxonomy.Activated" xml:space="preserve">
+    <value>فعال شد.</value>
+  </data>
+  <data name="Panel.Taxonomy.Deactivated" xml:space="preserve">
+    <value>غیرفعال شد.</value>
+  </data>
+  <data name="Panel.Taxonomy.Empty" xml:space="preserve">
+    <value>موردی ثبت نشده یا پیدا نشد.</value>
+  </data>
+  <data name="Panel.Taxonomy.SearchPlaceholder" xml:space="preserve">
+    <value>جستجو در نام</value>
+  </data>
+  <data name="Panel.Taxonomy.Count" xml:space="preserve">
+    <value>{0} مورد</value>
+  </data>
+  <data name="Panel.Taxonomy.AgeRange" xml:space="preserve">
+    <value>{0} تا {1} سال</value>
+  </data>
+  <data name="Panel.Taxonomy.AgeRangeOpen" xml:space="preserve">
+    <value>{0} سال به بالا</value>
+  </data>
+  <data name="Panel.Taxonomy.Theme.playful" xml:space="preserve">
+    <value>بازیگوش</value>
+  </data>
+  <data name="Panel.Taxonomy.Theme.modern" xml:space="preserve">
+    <value>مدرن</value>
+  </data>
+  <data name="Panel.Taxonomy.Theme.editorial" xml:space="preserve">
+    <value>رسمی و پژوهشی</value>
+  </data>
+  <data name="Panel.Taxonomy.Error.NotFound" xml:space="preserve">
+    <value>مورد پیدا نشد (شاید پیش‌تر حذف شده است).</value>
+  </data>
+  <data name="Panel.Taxonomy.Error.NameRequired" xml:space="preserve">
+    <value>نام را وارد کن.</value>
+  </data>
+  <data name="Panel.Taxonomy.Error.NameTooLong" xml:space="preserve">
+    <value>نام نباید بیشتر از {0} نویسه باشد.</value>
+  </data>
+  <data name="Panel.Taxonomy.Error.NameDuplicate" xml:space="preserve">
+    <value>این نام قبلاً ثبت شده است (در موضوع‌ها: در همین سطح از درخت).</value>
+  </data>
+  <data name="Panel.Taxonomy.Error.BioTooLong" xml:space="preserve">
+    <value>توضیح نباید بیشتر از {0} نویسه باشد.</value>
+  </data>
+  <data name="Panel.Taxonomy.Error.IconTooLong" xml:space="preserve">
+    <value>نماد نباید بیشتر از {0} نویسه باشد.</value>
+  </data>
+  <data name="Panel.Taxonomy.Error.SortOrderInvalid" xml:space="preserve">
+    <value>ترتیب نمایش باید عددی بین ۰ تا ۹۹۹۹ باشد.</value>
+  </data>
+  <data name="Panel.Taxonomy.Error.ParentNotFound" xml:space="preserve">
+    <value>موضوع والد پیدا نشد.</value>
+  </data>
+  <data name="Panel.Taxonomy.Error.ParentInvalid" xml:space="preserve">
+    <value>موضوع را نمی‌شود زیر خودش یا زیرموضوع‌هایش قرار داد.</value>
+  </data>
+  <data name="Panel.Taxonomy.Error.HasChildren" xml:space="preserve">
+    <value>این موضوع زیرموضوع دارد و حذف نمی‌شود؛ زیرموضوع‌ها را جابه‌جا یا حذف کن، یا فقط آن را غیرفعال کن.</value>
+  </data>
+  <data name="Panel.Taxonomy.Error.InUse" xml:space="preserve">
+    <value>به محتوا وصل است و حذف نمی‌شود (موضوع‌ها را می‌شود غیرفعال کرد).</value>
+  </data>
+  <data name="Panel.Taxonomy.Error.AgeMinInvalid" xml:space="preserve">
+    <value>حداقل سن باید عددی بین ۱ تا ۱۲۰ باشد.</value>
+  </data>
+  <data name="Panel.Taxonomy.Error.AgeMaxInvalid" xml:space="preserve">
+    <value>حداکثر سن باید بین حداقل سن و ۱۲۰ باشد (یا خالی برای بدون سقف).</value>
+  </data>
+  <data name="Panel.Taxonomy.Error.AgeOverlap" xml:space="preserve">
+    <value>این بازه‌ی سنی با رده‌ی دیگری هم‌پوشانی دارد.</value>
+  </data>
+  <data name="Panel.Taxonomy.Error.ThemeInvalid" xml:space="preserve">
+    <value>تم انتخاب‌شده معتبر نیست.</value>
+  </data>
+  <data name="Panel.Taxonomy.Error.LastActiveAgeGroup" xml:space="preserve">
+    <value>دست‌کم یک رده‌ی سنی باید فعال بماند.</value>
+  </data>
+  <data name="Panel.Taxonomy.Error.PhotoInvalid" xml:space="preserve">
+    <value>عکس پذیرفته نشد.</value>
+  </data>
 </root>

@@ -81,6 +81,51 @@
 
 .muted { color: var(--color-muted); }
 
+/* مرحله‌ی ۸: مدیریت طبقه‌بندی‌ها */
+.panel__tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
+.panel__tab {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+.panel__tab:hover { border-color: var(--color-primary); }
+.panel__tab.is-active { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+
+.panel__editbox {
+  padding: var(--space-4) var(--space-6) var(--space-6);
+  margin-bottom: var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+.panel__editbox h2 { margin-top: 0; }
+
+.panel__actions > * { display: inline-block; vertical-align: middle; margin: 0; }
+.panel__actions form { margin-inline-start: var(--space-1); }
+
+.panel__thumb {
+  display: block;
+  width: 4rem;
+  height: 4rem;
+  margin-bottom: var(--space-2);
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+}
+
+/* عمق درخت موضوعات (تا ۶ سطح دیده می‌شود؛ بیشتر از آن هم‌تراز سطح ۶) */
+.panel__depth-0 { padding-inline-start: var(--space-4); }
+.panel__depth-1 { padding-inline-start: calc(var(--space-4) + 1 * var(--space-6)); }
+.panel__depth-2 { padding-inline-start: calc(var(--space-4) + 2 * var(--space-6)); }
+.panel__depth-3 { padding-inline-start: calc(var(--space-4) + 3 * var(--space-6)); }
+.panel__depth-4 { padding-inline-start: calc(var(--space-4) + 4 * var(--space-6)); }
+.panel__depth-5 { padding-inline-start: calc(var(--space-4) + 5 * var(--space-6)); }
+.panel__depth-6 { padding-inline-start: calc(var(--space-4) + 6 * var(--space-6)); }
+
 @media (max-width: 48rem) {
   .panel__body { grid-template-columns: 1fr; }
   .panel__menu { border-inline-end: 0; border-block-end: 1px solid var(--color-border); }

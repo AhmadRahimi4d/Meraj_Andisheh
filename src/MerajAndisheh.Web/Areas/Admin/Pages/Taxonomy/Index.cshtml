@@ -1,0 +1,19 @@
+@page "/admin/taxonomy"
+@model MerajAndisheh.Web.Areas.Admin.Pages.Taxonomy.IndexModel
+@{
+    ViewData["Title"] = L["Panel.Menu.Taxonomy"].Value;
+}
+
+<div class="panel__bar">
+    <h1>@L["Panel.Taxonomy.Heading"]</h1>
+</div>
+
+<p>@L["Panel.Taxonomy.Intro"]</p>
+
+<ul class="panel__cards">
+    <li><a class="panel__card" href="/admin/taxonomy/topics">@L["Panel.Taxonomy.Topics"]<br /><span class="muted">@L["Panel.Taxonomy.Topics.Help"]</span></a></li>
+    <li><a class="panel__card" href="/admin/taxonomy/tags">@L["Panel.Taxonomy.Tags"]<br /><span class="muted">@L["Panel.Taxonomy.Tags.Help"]</span></a></li>
+    <li><a class="panel__card" href="/admin/taxonomy/people">@L["Panel.Taxonomy.People"]<br /><span class="muted">@L["Panel.Taxonomy.People.Help"]</span></a></li>
+    <li><a class="panel__card" href="/admin/taxonomy/impact">@L["Panel.Taxonomy.Impact"]<br /><span class="muted">@L["Panel.Taxonomy.Impact.Help"]</span></a></li>
+    <li><a class="panel__card" href="/admin/taxonomy/agegroups">@L["Panel.Taxonomy.AgeGroups"]<br /><span class="muted">@L["Panel.Taxonomy.AgeGroups.Help"]</span></a></li>
+</ul>

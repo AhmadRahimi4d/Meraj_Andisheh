@@ -1,0 +1,124 @@
+@page "/admin/taxonomy/topics"
+@model MerajAndisheh.Web.Areas.Admin.Pages.Taxonomy.Topics.IndexModel
+@{
+    ViewData["Title"] = L["Panel.Taxonomy.Topics"].Value;
+    var isEdit = Model.Input.Id is not null;
+
+    string Indent(int depth) => string.Concat(Enumerable.Repeat("— ", depth));
+}
+
+<div class="panel__bar">
+    <h1>@L["Panel.Taxonomy.Topics"]</h1>
+</div>
+
+<partial name="_TaxonomyNav" model='"topics"' />
+
+<p class="field__help">@L["Panel.Taxonomy.Topics.Help"]</p>
+
+@if (Model.NoticeKey is not null)
+{
+    <div class="alert alert--success" role="status">@L[Model.NoticeKey]</div>
+}
+
+@if (Model.ErrorMessage is not null)
+{
+    <div class="alert alert--danger" role="alert">@Model.ErrorMessage</div>
+}
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div asp-validation-summary="All" class="alert alert--danger" role="alert"></div>
+}
+
+<section class="panel__editbox" aria-labelledby="form-heading">
+    <h2 id="form-heading">@(isEdit ? L["Panel.Taxonomy.EditHeading"] : L["Panel.Taxonomy.CreateHeading"])</h2>
+
+    <form method="post" asp-page-handler="Save" novalidate class="panel__form">
+        <input type="hidden" asp-for="Input.Id" />
+
+        <div class="field">
+            <label class="field__label" for="Input_Name">@L["Panel.Taxonomy.Field.Name"]</label>
+            <input class="field__input" asp-for="Input.Name" maxlength="@MerajAndisheh.Core.Services.TaxonomyNameRules.TopicNameMaxLength" />
+        </div>
+
+        <div class="field">
+            <label class="field__label" for="Input_ParentId">@L["Panel.Taxonomy.Field.Parent"]</label>
+            <select class="field__input" id="Input_ParentId" name="Input.ParentId">
+                <option value="">@L["Panel.Taxonomy.NoParent"]</option>
+                @foreach (var option in Model.ParentOptions)
+                {
+                    <option value="@option.Id" selected="@(Model.Input.ParentId == option.Id)">@(Indent(option.Depth) + option.Name)</option>
+                }
+            </select>
+        </div>
+
+        <div class="field">
+            <label class="field__label" for="Input_Icon">@L["Panel.Taxonomy.Field.Icon"]</label>
+            <input class="field__input" asp-for="Input.Icon" maxlength="@MerajAndisheh.Core.Services.TaxonomyNameRules.IconMaxLength" />
+        </div>
+
+        <div class="field">
+            <label class="field__label" for="Input_SortOrder">@L["Panel.Taxonomy.Field.SortOrder"]</label>
+            <input class="field__input" asp-for="Input.SortOrder" type="number" min="0" max="9999" dir="ltr" />
+            <span class="field__help">@L["Panel.Taxonomy.Field.SortOrderHelp"]</span>
+        </div>
+
+        <label class="field field--check">
+            <input type="checkbox" asp-for="Input.IsActive" />
+            <span>@L["Panel.Taxonomy.Field.Active"]</span>
+        </label>
+
+        <button class="btn btn--primary" type="submit">@L["Panel.Common.Save"]</button>
+        @if (isEdit)
+        {
+            <a class="btn btn--secondary" href="/admin/taxonomy/topics">@L["Panel.Taxonomy.Cancel"]</a>
+        }
+    </form>
+</section>
+
+@if (Model.Rows.Count == 0)
+{
+    <div class="alert alert--info" role="status">@L["Panel.Taxonomy.Empty"]</div>
+}
+else
+{
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>@L["Panel.Taxonomy.Field.Name"]</th>
+                    <th>@L["Panel.Taxonomy.Field.Slug"]</th>
+                    <th>@L["Panel.Taxonomy.Field.SortOrder"]</th>
+                    <th>@L["Panel.Taxonomy.Field.ContentCount"]</th>
+                    <th>@L["Panel.Field.Status"]</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model.Rows)
+                {
+                    var deletable = row.ChildCount == 0 && row.ContentCount == 0;
+                    <tr>
+                        <td class="panel__depth-@Math.Min(row.Depth, 6)">@row.Name</td>
+                        <td dir="ltr">@row.Slug</td>
+                        <td>@row.SortOrder</td>
+                        <td>@row.ContentCount</td>
+                        <td><span class="badge @(row.IsActive ? "badge--on" : "badge--off")">@(row.IsActive ? L["Panel.Status.Active"] : L["Panel.Status.Inactive"])</span></td>
+                        <td class="panel__actions">
+                            <a class="btn btn--secondary btn--sm" href="?edit=@row.Id">@L["Panel.Common.Edit"]</a>
+                            <form method="post" asp-page-handler="Toggle" asp-route-id="@row.Id" asp-route-active="@(!row.IsActive)">
+                                <button class="btn btn--secondary btn--sm" type="submit">@(row.IsActive ? L["Panel.Taxonomy.Deactivate"] : L["Panel.Taxonomy.Activate"])</button>
+                            </form>
+                            @if (deletable)
+                            {
+                                <form method="post" asp-page-handler="Delete" asp-route-id="@row.Id">
+                                    <button class="btn btn--secondary btn--sm" type="submit">@L["Panel.Taxonomy.Delete"]</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

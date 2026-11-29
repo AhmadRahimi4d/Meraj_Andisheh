@@ -1,5 +1,6 @@
 using MerajAndisheh.Core.Abstractions;
 using MerajAndisheh.Infrastructure.Identity;
+using MerajAndisheh.Infrastructure.Taxonomy;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace MerajAndisheh.Infrastructure.Administration;
@@ -14,6 +15,7 @@ public static class AdministrationServiceCollectionExtensions
         services.AddScoped<MemberAdminService>();
         services.AddScoped<SiteSettingService>();
         services.AddScoped<FeatureFlagService>();
+        services.AddTaxonomyAdministration(); // مرحله‌ی ۸: مدیریت طبقه‌بندی‌ها
         return services;
     }
 }

@@ -1,0 +1,139 @@
+@page "/admin/taxonomy/people"
+@model MerajAndisheh.Web.Areas.Admin.Pages.Taxonomy.People.IndexModel
+@{
+    ViewData["Title"] = L["Panel.Taxonomy.People"].Value;
+    var isEdit = Model.Input.Id is not null;
+    var result = Model.Result;
+}
+
+<div class="panel__bar">
+    <h1>@L["Panel.Taxonomy.People"]</h1>
+</div>
+
+<partial name="_TaxonomyNav" model='"people"' />
+
+<p class="field__help">@L["Panel.Taxonomy.People.Help"]</p>
+
+@if (Model.NoticeKey is not null)
+{
+    <div class="alert alert--success" role="status">@L[Model.NoticeKey]</div>
+}
+
+@if (Model.ErrorMessage is not null)
+{
+    <div class="alert alert--danger" role="alert">@Model.ErrorMessage</div>
+}
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div asp-validation-summary="All" class="alert alert--danger" role="alert"></div>
+}
+
+<section class="panel__editbox" aria-labelledby="form-heading">
+    <h2 id="form-heading">@(isEdit ? L["Panel.Taxonomy.EditHeading"] : L["Panel.Taxonomy.CreateHeading"])</h2>
+
+    <form method="post" asp-page-handler="Save" enctype="multipart/form-data" novalidate class="panel__form">
+        <input type="hidden" asp-for="Input.Id" />
+
+        <div class="field">
+            <label class="field__label" for="Input_Name">@L["Panel.Taxonomy.Field.Name"]</label>
+            <input class="field__input" asp-for="Input.Name" maxlength="@MerajAndisheh.Core.Services.TaxonomyNameRules.PersonNameMaxLength" />
+        </div>
+
+        <div class="field">
+            <label class="field__label" for="Input_Bio">@L["Panel.Taxonomy.Field.Bio"]</label>
+            <textarea class="field__input" asp-for="Input.Bio" rows="4" maxlength="@MerajAndisheh.Core.Services.TaxonomyNameRules.PersonBioMaxLength"></textarea>
+        </div>
+
+        <div class="field">
+            <label class="field__label" for="Photo">@L["Panel.Taxonomy.Field.Photo"]</label>
+            @if (Model.CurrentPhotoUrl is not null)
+            {
+                <img class="panel__thumb" src="@Model.CurrentPhotoUrl" alt="@Model.Input.Name" />
+            }
+            <input class="field__input" type="file" id="Photo" name="Photo" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" />
+            <span class="field__help">@L["Panel.Taxonomy.Field.PhotoHelp"]</span>
+        </div>
+
+        @if (Model.CurrentPhotoUrl is not null)
+        {
+            <label class="field field--check">
+                <input type="checkbox" asp-for="Input.RemovePhoto" />
+                <span>@L["Panel.Taxonomy.Field.RemovePhoto"]</span>
+            </label>
+        }
+
+        <button class="btn btn--primary" type="submit">@L["Panel.Common.Save"]</button>
+        @if (isEdit)
+        {
+            <a class="btn btn--secondary" href="/admin/taxonomy/people">@L["Panel.Taxonomy.Cancel"]</a>
+        }
+    </form>
+</section>
+
+<form method="get" class="panel__search" role="search">
+    <input class="field__input" type="search" name="q" value="@Model.Q" placeholder="@L["Panel.Taxonomy.SearchPlaceholder"]" aria-label="@L["Common.Search"]" />
+    <button class="btn btn--primary" type="submit">@L["Common.Search"]</button>
+</form>
+
+@if (result.Items.Count == 0)
+{
+    <div class="alert alert--info" role="status">@L["Panel.Taxonomy.Empty"]</div>
+}
+else
+{
+    <p class="muted">@L["Panel.Taxonomy.Count", result.TotalCount]</p>
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>@L["Panel.Taxonomy.Field.Photo"]</th>
+                    <th>@L["Panel.Taxonomy.Field.Name"]</th>
+                    <th>@L["Panel.Taxonomy.Field.Slug"]</th>
+                    <th>@L["Panel.Taxonomy.Field.ContentCount"]</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in result.Items)
+                {
+                    <tr>
+                        <td>
+                            @if (row.PhotoUrl is not null)
+                            {
+                                <img class="panel__thumb" src="@row.PhotoUrl" alt="@row.Name" />
+                            }
+                        </td>
+                        <td>@row.Name</td>
+                        <td dir="ltr">@row.Slug</td>
+                        <td>@row.ContentCount</td>
+                        <td class="panel__actions">
+                            <a class="btn btn--secondary btn--sm" href="?edit=@row.Id&q=@Uri.EscapeDataString(Model.Q ?? string.Empty)&p=@result.Page">@L["Panel.Common.Edit"]</a>
+                            @if (row.ContentCount == 0)
+                            {
+                                <form method="post" asp-page-handler="Delete" asp-route-id="@row.Id" asp-route-q="@Model.Q" asp-route-p="@result.Page">
+                                    <button class="btn btn--secondary btn--sm" type="submit">@L["Panel.Taxonomy.Delete"]</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (result.TotalPages > 1)
+    {
+        <nav class="panel__pager" aria-label="@L["Panel.Common.Pagination"]">
+            @if (result.HasPrevious)
+            {
+                <a class="btn btn--secondary btn--sm" href="?q=@Uri.EscapeDataString(Model.Q ?? string.Empty)&p=@(result.Page - 1)">@L["Panel.Common.Previous"]</a>
+            }
+            <span>@L["Panel.Common.PageOf", result.Page, result.TotalPages]</span>
+            @if (result.HasNext)
+            {
+                <a class="btn btn--secondary btn--sm" href="?q=@Uri.EscapeDataString(Model.Q ?? string.Empty)&p=@(result.Page + 1)">@L["Panel.Common.Next"]</a>
+            }
+        </nav>
+    }
+}

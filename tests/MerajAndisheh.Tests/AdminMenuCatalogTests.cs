@@ -13,7 +13,7 @@ public class AdminMenuCatalogTests
     [Fact]
     public void SuperAdmin_SeesEverything()
     {
-        Assert.Equal(new[] { "home", "staff", "users", "settings" }, Visible(true));
+        Assert.Equal(new[] { "home", "taxonomy", "staff", "users", "settings" }, Visible(true));
     }
 
     [Fact]
@@ -27,7 +27,8 @@ public class AdminMenuCatalogTests
     {
         Assert.Equal(new[] { "home", "users" }, Visible(false, PermissionKeys.Users));
         Assert.Equal(new[] { "home", "settings" }, Visible(false, PermissionKeys.Settings));
-        Assert.Equal(new[] { "home", "users", "settings" }, Visible(false, PermissionKeys.Users, PermissionKeys.Settings));
+        Assert.Equal(new[] { "home", "taxonomy" }, Visible(false, PermissionKeys.Taxonomy));
+        Assert.Equal(new[] { "home", "taxonomy", "users", "settings" }, Visible(false, PermissionKeys.Users, PermissionKeys.Settings, PermissionKeys.Taxonomy));
     }
 
     [Fact]

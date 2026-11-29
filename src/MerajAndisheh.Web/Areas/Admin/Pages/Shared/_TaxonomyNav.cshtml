@@ -1,0 +1,19 @@
+@* Taxonomy section tabs. Model: key of the active section (topics, tags, people, impact, agegroups) *@
+@model string
+@{
+    var sections = new (string Id, string Label, string Path)[]
+    {
+        ("topics", "Panel.Taxonomy.Topics", "/admin/taxonomy/topics"),
+        ("tags", "Panel.Taxonomy.Tags", "/admin/taxonomy/tags"),
+        ("people", "Panel.Taxonomy.People", "/admin/taxonomy/people"),
+        ("impact", "Panel.Taxonomy.Impact", "/admin/taxonomy/impact"),
+        ("agegroups", "Panel.Taxonomy.AgeGroups", "/admin/taxonomy/agegroups"),
+    };
+}
+<nav class="panel__tabs" aria-label="@L["Panel.Taxonomy.Nav"]">
+    @foreach (var tab in sections)
+    {
+        <a class="panel__tab @(tab.Id == Model ? "is-active" : "")" href="@tab.Path"
+           aria-current="@(tab.Id == Model ? "page" : null)">@L[tab.Label]</a>
+    }
+</nav>
