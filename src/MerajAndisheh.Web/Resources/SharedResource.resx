@@ -1204,4 +1204,358 @@
   <data name="Panel.Taxonomy.Error.PhotoInvalid" xml:space="preserve">
     <value>عکس پذیرفته نشد.</value>
   </data>
+  <data name="Panel.Menu.Content" xml:space="preserve">
+    <value>محتوا</value>
+  </data>
+  <data name="Panel.Content.Heading" xml:space="preserve">
+    <value>مدیریت محتوا</value>
+  </data>
+  <data name="Panel.Content.New" xml:space="preserve">
+    <value>محتوای جدید</value>
+  </data>
+  <data name="Panel.Content.NewHeading" xml:space="preserve">
+    <value>محتوای جدید</value>
+  </data>
+  <data name="Panel.Content.EditHeading" xml:space="preserve">
+    <value>ویرایش محتوا</value>
+  </data>
+  <data name="Panel.Content.SearchPlaceholder" xml:space="preserve">
+    <value>جستجو در عنوان و نشانی</value>
+  </data>
+  <data name="Panel.Content.AllStatuses" xml:space="preserve">
+    <value>همه‌ی وضعیت‌ها</value>
+  </data>
+  <data name="Panel.Content.Empty" xml:space="preserve">
+    <value>محتوایی پیدا نشد.</value>
+  </data>
+  <data name="Panel.Content.Count" xml:space="preserve">
+    <value>{0} محتوا</value>
+  </data>
+  <data name="Panel.Content.UpdatedAt" xml:space="preserve">
+    <value>آخرین ویرایش</value>
+  </data>
+  <data name="Panel.Content.Status.Draft" xml:space="preserve">
+    <value>پیش‌نویس</value>
+  </data>
+  <data name="Panel.Content.Status.Published" xml:space="preserve">
+    <value>منتشرشده</value>
+  </data>
+  <data name="Panel.Content.Status.Archived" xml:space="preserve">
+    <value>بایگانی</value>
+  </data>
+  <data name="Panel.Content.Publish" xml:space="preserve">
+    <value>انتشار</value>
+  </data>
+  <data name="Panel.Content.PublishNow" xml:space="preserve">
+    <value>انتشار</value>
+  </data>
+  <data name="Panel.Content.SaveDraft" xml:space="preserve">
+    <value>ذخیره‌ی پیش‌نویس</value>
+  </data>
+  <data name="Panel.Content.ToDraft" xml:space="preserve">
+    <value>برگشت به پیش‌نویس</value>
+  </data>
+  <data name="Panel.Content.Archive" xml:space="preserve">
+    <value>بایگانی</value>
+  </data>
+  <data name="Panel.Content.Saved" xml:space="preserve">
+    <value>ذخیره شد.</value>
+  </data>
+  <data name="Panel.Content.SavedAsDraft" xml:space="preserve">
+    <value>ذخیره شد، ولی هنوز پیش‌نویس است.</value>
+  </data>
+  <data name="Panel.Content.Published" xml:space="preserve">
+    <value>منتشر شد.</value>
+  </data>
+  <data name="Panel.Content.Archived" xml:space="preserve">
+    <value>بایگانی شد؛ از سایت پنهان است ولی اینجا می‌ماند.</value>
+  </data>
+  <data name="Panel.Content.MovedToDraft" xml:space="preserve">
+    <value>به پیش‌نویس برگشت.</value>
+  </data>
+  <data name="Panel.Content.PublishIncomplete" xml:space="preserve">
+    <value>محتوا منتشر نشد چون این شرط‌ها کامل نیست:</value>
+  </data>
+  <data name="Panel.Content.Tabs" xml:space="preserve">
+    <value>بخش‌های فرم محتوا</value>
+  </data>
+  <data name="Panel.Content.Tab.Info" xml:space="preserve">
+    <value>اطلاعات</value>
+  </data>
+  <data name="Panel.Content.Tab.Files" xml:space="preserve">
+    <value>فایل‌ها</value>
+  </data>
+  <data name="Panel.Content.Tab.Sources" xml:space="preserve">
+    <value>منابع</value>
+  </data>
+  <data name="Panel.Content.Tab.Taxonomy" xml:space="preserve">
+    <value>طبقه‌بندی</value>
+  </data>
+  <data name="Panel.Content.Tab.Audience" xml:space="preserve">
+    <value>مخاطب</value>
+  </data>
+  <data name="Panel.Content.Field.Title" xml:space="preserve">
+    <value>عنوان</value>
+  </data>
+  <data name="Panel.Content.Field.Summary" xml:space="preserve">
+    <value>خلاصه</value>
+  </data>
+  <data name="Panel.Content.Field.SummaryHelp" xml:space="preserve">
+    <value>حداکثر {0} نویسه.</value>
+  </data>
+  <data name="Panel.Content.Field.Format" xml:space="preserve">
+    <value>قالب</value>
+  </data>
+  <data name="Panel.Content.Field.FormatHelp" xml:space="preserve">
+    <value>قالب «کتاب» و «فیلم» فیلدهای ویژه‌شان را در فاز ۲ می‌گیرند.</value>
+  </data>
+  <data name="Panel.Content.Field.Impact" xml:space="preserve">
+    <value>میزان اثرگذاری</value>
+  </data>
+  <data name="Panel.Content.NoImpact" xml:space="preserve">
+    <value>بدون سطح</value>
+  </data>
+  <data name="Panel.Content.Field.Minutes" xml:space="preserve">
+    <value>مدت مطالعه یا تماشا (دقیقه)</value>
+  </data>
+  <data name="Panel.Content.Field.Featured" xml:space="preserve">
+    <value>محتوای ویژه</value>
+  </data>
+  <data name="Panel.Content.Field.Thumbnail" xml:space="preserve">
+    <value>تصویر شاخص</value>
+  </data>
+  <data name="Panel.Content.Field.ThumbnailHelp" xml:space="preserve">
+    <value>فقط تصویر png، jpg، jpeg یا webp. برای انتشار لازم است؛ تصویر تازه جای قبلی را می‌گیرد.</value>
+  </data>
+  <data name="Panel.Content.Field.Body" xml:space="preserve">
+    <value>متن (برای مقاله)</value>
+  </data>
+  <data name="Panel.Content.Field.BodyHelp" xml:space="preserve">
+    <value>فقط قالب‌بندی ساده نگه داشته می‌شود؛ اسکریپت و کدهای خطرناک هنگام ذخیره پاک می‌شود.</value>
+  </data>
+  <data name="Panel.Content.Editor.Toolbar" xml:space="preserve">
+    <value>ابزارهای قالب‌بندی متن</value>
+  </data>
+  <data name="Panel.Content.Editor.Bold" xml:space="preserve">
+    <value>پررنگ</value>
+  </data>
+  <data name="Panel.Content.Editor.Italic" xml:space="preserve">
+    <value>کج</value>
+  </data>
+  <data name="Panel.Content.Editor.Underline" xml:space="preserve">
+    <value>زیرخط</value>
+  </data>
+  <data name="Panel.Content.Editor.Heading2" xml:space="preserve">
+    <value>سرتیتر بزرگ</value>
+  </data>
+  <data name="Panel.Content.Editor.Heading3" xml:space="preserve">
+    <value>سرتیتر کوچک</value>
+  </data>
+  <data name="Panel.Content.Editor.Paragraph" xml:space="preserve">
+    <value>پاراگراف</value>
+  </data>
+  <data name="Panel.Content.Editor.BulletList" xml:space="preserve">
+    <value>فهرست نقطه‌ای</value>
+  </data>
+  <data name="Panel.Content.Editor.NumberList" xml:space="preserve">
+    <value>فهرست شماره‌دار</value>
+  </data>
+  <data name="Panel.Content.Editor.Quote" xml:space="preserve">
+    <value>نقل‌قول</value>
+  </data>
+  <data name="Panel.Content.Editor.Link" xml:space="preserve">
+    <value>لینک</value>
+  </data>
+  <data name="Panel.Content.Editor.Unlink" xml:space="preserve">
+    <value>برداشتن لینک</value>
+  </data>
+  <data name="Panel.Content.Editor.Clear" xml:space="preserve">
+    <value>پاک‌کردن قالب</value>
+  </data>
+  <data name="Panel.Content.Editor.LinkPrompt" xml:space="preserve">
+    <value>نشانی لینک را وارد کن (با http، https یا mailto):</value>
+  </data>
+  <data name="Panel.Content.Files.Help" xml:space="preserve">
+    <value>فایل اصلی و پیش‌نمایش هرکدام یکی است و فایل تازه جای قبلی را می‌گیرد؛ پیوست‌ها انباشته می‌شوند. فایل اصلی باید با قالب محتوا بخواند (مثلاً ویدیو: mp4 یا webm).</value>
+  </data>
+  <data name="Panel.Content.Files.Empty" xml:space="preserve">
+    <value>هنوز فایلی ثبت نشده است.</value>
+  </data>
+  <data name="Panel.Content.Files.Kind" xml:space="preserve">
+    <value>نقش فایل</value>
+  </data>
+  <data name="Panel.Content.Files.Name" xml:space="preserve">
+    <value>نام یا نشانی</value>
+  </data>
+  <data name="Panel.Content.Files.Size" xml:space="preserve">
+    <value>حجم</value>
+  </data>
+  <data name="Panel.Content.Files.SizeKb" xml:space="preserve">
+    <value>{0} کیلوبایت</value>
+  </data>
+  <data name="Panel.Content.Files.Downloadable" xml:space="preserve">
+    <value>قابل دانلود</value>
+  </data>
+  <data name="Panel.Content.Files.Remove" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Panel.Content.Files.External" xml:space="preserve">
+    <value>لینک خارجی:</value>
+  </data>
+  <data name="Panel.Content.Files.AddUpload" xml:space="preserve">
+    <value>افزودن فایل</value>
+  </data>
+  <data name="Panel.Content.Files.AddLink" xml:space="preserve">
+    <value>افزودن لینک خارجی</value>
+  </data>
+  <data name="Panel.Content.Files.File" xml:space="preserve">
+    <value>فایل</value>
+  </data>
+  <data name="Panel.Content.Files.KindHelp" xml:space="preserve">
+    <value>پیش‌نمایش فقط PDF است (نسخه‌ی PDF اسلایدها یا اسناد).</value>
+  </data>
+  <data name="Panel.Content.Files.Url" xml:space="preserve">
+    <value>نشانی لینک</value>
+  </data>
+  <data name="Panel.Content.Files.LinkHelp" xml:space="preserve">
+    <value>مثلاً ویدیوی آپارات. لینک خارجی دانلود از سایت ندارد.</value>
+  </data>
+  <data name="Panel.Content.FileKind.Main" xml:space="preserve">
+    <value>فایل اصلی</value>
+  </data>
+  <data name="Panel.Content.FileKind.Preview" xml:space="preserve">
+    <value>پیش‌نمایش</value>
+  </data>
+  <data name="Panel.Content.FileKind.Attachment" xml:space="preserve">
+    <value>پیوست</value>
+  </data>
+  <data name="Panel.Content.Sources.Help" xml:space="preserve">
+    <value>هر محتوا دست‌کم یک منبع معتبر لازم دارد؛ بدون منبع منتشر نمی‌شود. عنوان منبع الزامی و نشانی و توضیح اختیاری است. ردیف خالی نادیده گرفته می‌شود.</value>
+  </data>
+  <data name="Panel.Content.Sources.Title" xml:space="preserve">
+    <value>عنوان منبع</value>
+  </data>
+  <data name="Panel.Content.Sources.Url" xml:space="preserve">
+    <value>نشانی (اختیاری)</value>
+  </data>
+  <data name="Panel.Content.Sources.Note" xml:space="preserve">
+    <value>توضیح (اختیاری)</value>
+  </data>
+  <data name="Panel.Content.Sources.Add" xml:space="preserve">
+    <value>افزودن منبع</value>
+  </data>
+  <data name="Panel.Content.NoOptions" xml:space="preserve">
+    <value>موردی تعریف نشده است. ابتدا از بخش طبقه‌بندی‌ها بساز:</value>
+  </data>
+  <data name="Panel.Content.Topics.Help" xml:space="preserve">
+    <value>دست‌کم یک موضوع لازم است.</value>
+  </data>
+  <data name="Panel.Content.Audience.Help" xml:space="preserve">
+    <value>رده‌های سنیِ هدف این محتوا را انتخاب کن. اگر هیچ رده‌ای انتخاب نشود، محتوا برای همه‌ی رده‌هاست. کودک فقط محتوایی می‌بیند که رده‌ی کودک را هدف گرفته یا برای همه باشد.</value>
+  </data>
+  <data name="Format.Image" xml:space="preserve">
+    <value>تصویر و اینفوگرافیک</value>
+  </data>
+  <data name="Format.Pdf" xml:space="preserve">
+    <value>پی‌دی‌اف</value>
+  </data>
+  <data name="Format.Presentation" xml:space="preserve">
+    <value>پاورپوینت</value>
+  </data>
+  <data name="Format.Book" xml:space="preserve">
+    <value>معرفی کتاب</value>
+  </data>
+  <data name="Format.Film" xml:space="preserve">
+    <value>فیلم و مستند</value>
+  </data>
+  <data name="Format.Document" xml:space="preserve">
+    <value>سند</value>
+  </data>
+  <data name="Panel.Content.Error.NotFound" xml:space="preserve">
+    <value>محتوا پیدا نشد.</value>
+  </data>
+  <data name="Panel.Content.Error.TitleRequired" xml:space="preserve">
+    <value>عنوان را وارد کن.</value>
+  </data>
+  <data name="Panel.Content.Error.TitleTooLong" xml:space="preserve">
+    <value>عنوان نباید بیشتر از {0} نویسه باشد.</value>
+  </data>
+  <data name="Panel.Content.Error.SummaryTooLong" xml:space="preserve">
+    <value>خلاصه نباید بیشتر از {0} نویسه باشد.</value>
+  </data>
+  <data name="Panel.Content.Error.FormatRequired" xml:space="preserve">
+    <value>قالب محتوا را انتخاب کن.</value>
+  </data>
+  <data name="Panel.Content.Error.BodyTooLong" xml:space="preserve">
+    <value>متن از سقف مجاز ({0} نویسه) بلندتر است.</value>
+  </data>
+  <data name="Panel.Content.Error.ReadWatchInvalid" xml:space="preserve">
+    <value>مدت مطالعه یا تماشا باید عددی بین ۰ تا {0} دقیقه باشد.</value>
+  </data>
+  <data name="Panel.Content.Error.ImpactLevelNotFound" xml:space="preserve">
+    <value>سطح اثرگذاری انتخابی پیدا نشد.</value>
+  </data>
+  <data name="Panel.Content.Error.SourceTitleRequired" xml:space="preserve">
+    <value>هر منبع باید عنوان داشته باشد (ردیفی که فقط نشانی یا توضیح دارد کامل نیست).</value>
+  </data>
+  <data name="Panel.Content.Error.SourceTitleTooLong" xml:space="preserve">
+    <value>عنوان منبع نباید بیشتر از {0} نویسه باشد.</value>
+  </data>
+  <data name="Panel.Content.Error.SourceNoteTooLong" xml:space="preserve">
+    <value>توضیح منبع نباید بیشتر از {0} نویسه باشد.</value>
+  </data>
+  <data name="Panel.Content.Error.SourceUrlInvalid" xml:space="preserve">
+    <value>نشانی منبع معتبر نیست (باید با http یا https شروع شود).</value>
+  </data>
+  <data name="Panel.Content.Error.ExternalUrlInvalid" xml:space="preserve">
+    <value>نشانی لینک خارجی معتبر نیست (باید با http یا https شروع شود).</value>
+  </data>
+  <data name="Panel.Content.Error.MainFileConflict" xml:space="preserve">
+    <value>در یک ذخیره‌سازی نمی‌شود هم فایل اصلی و هم لینک اصلی گذاشت؛ یکی را بگذار.</value>
+  </data>
+  <data name="Panel.Content.Error.MainFileTypeMismatch" xml:space="preserve">
+    <value>نوع فایل اصلی با قالب محتوا نمی‌خواند (مثلاً قالب ویدیو فقط mp4 و webm می‌پذیرد).</value>
+  </data>
+  <data name="Panel.Content.Error.PreviewMustBePdf" xml:space="preserve">
+    <value>پیش‌نمایش فقط فایل PDF است.</value>
+  </data>
+  <data name="Panel.Content.Error.ThumbnailInvalid" xml:space="preserve">
+    <value>تصویر شاخص پذیرفته نشد.</value>
+  </data>
+  <data name="Panel.Content.Error.FileInvalid" xml:space="preserve">
+    <value>فایل پذیرفته نشد.</value>
+  </data>
+  <data name="Panel.Content.Error.InvalidStatus" xml:space="preserve">
+    <value>این کار برای وضعیت فعلی محتوا ممکن نیست.</value>
+  </data>
+  <data name="Panel.Content.Publish.Error.TitleRequired" xml:space="preserve">
+    <value>عنوان را وارد کن.</value>
+  </data>
+  <data name="Panel.Content.Publish.Error.TitleTooLong" xml:space="preserve">
+    <value>عنوان نباید بیشتر از {0} نویسه باشد.</value>
+  </data>
+  <data name="Panel.Content.Publish.Error.SummaryRequired" xml:space="preserve">
+    <value>خلاصه را وارد کن.</value>
+  </data>
+  <data name="Panel.Content.Publish.Error.SummaryTooLong" xml:space="preserve">
+    <value>خلاصه نباید بیشتر از {0} نویسه باشد.</value>
+  </data>
+  <data name="Panel.Content.Publish.Error.TopicRequired" xml:space="preserve">
+    <value>دست‌کم یک موضوع انتخاب کن.</value>
+  </data>
+  <data name="Panel.Content.Publish.Error.SourceRequired" xml:space="preserve">
+    <value>بدون منبع منتشر نمی‌شود.</value>
+  </data>
+  <data name="Panel.Content.Publish.Error.FormatRequired" xml:space="preserve">
+    <value>قالب محتوا را انتخاب کن.</value>
+  </data>
+  <data name="Panel.Content.Publish.Error.MainFileOrLinkRequired" xml:space="preserve">
+    <value>برای این قالب باید فایل اصلی آپلود یا لینک خارجی ثبت شود.</value>
+  </data>
+  <data name="Panel.Content.Publish.Error.ArticleBodyRequired" xml:space="preserve">
+    <value>متن مقاله را بنویس (یا فایل اصلی یا لینک خارجی بگذار).</value>
+  </data>
+  <data name="Panel.Content.Publish.Error.ThumbnailRequired" xml:space="preserve">
+    <value>تصویر شاخص لازم است.</value>
+  </data>
 </root>

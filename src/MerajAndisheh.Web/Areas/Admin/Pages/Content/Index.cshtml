@@ -1,0 +1,103 @@
+@page "/admin/content"
+@model MerajAndisheh.Web.Areas.Admin.Pages.Content.IndexModel
+@using MerajAndisheh.Core.Domain.Enums
+@{
+    ViewData["Title"] = L["Panel.Menu.Content"].Value;
+    var result = Model.Result;
+}
+
+<div class="panel__bar">
+    <h1>@L["Panel.Content.Heading"]</h1>
+    <a class="btn btn--primary" href="/admin/content/edit">@L["Panel.Content.New"]</a>
+</div>
+
+@if (Model.NoticeKey is not null)
+{
+    <div class="alert alert--success" role="status">@L[Model.NoticeKey]</div>
+}
+
+@if (Model.ErrorMessage is not null)
+{
+    <div class="alert alert--danger" role="alert">@Model.ErrorMessage</div>
+}
+
+<form method="get" class="panel__search" role="search">
+    <input class="field__input" type="search" name="q" value="@Model.Q" placeholder="@L["Panel.Content.SearchPlaceholder"]" aria-label="@L["Common.Search"]" />
+    <select class="field__input" name="status" aria-label="@L["Panel.Field.Status"]">
+        <option value="">@L["Panel.Content.AllStatuses"]</option>
+        @foreach (var status in Enum.GetValues<ContentStatus>())
+        {
+            <option value="@((int)status)" selected="@(Model.Status == status)">@L["Panel.Content.Status." + status]</option>
+        }
+    </select>
+    <button class="btn btn--primary" type="submit">@L["Common.Search"]</button>
+</form>
+
+@if (result.Items.Count == 0)
+{
+    <div class="alert alert--info" role="status">@L["Panel.Content.Empty"]</div>
+}
+else
+{
+    <p class="muted">@L["Panel.Content.Count", result.TotalCount]</p>
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>@L["Panel.Content.Field.Title"]</th>
+                    <th>@L["Panel.Content.Field.Format"]</th>
+                    <th>@L["Panel.Field.Status"]</th>
+                    <th>@L["Panel.Content.UpdatedAt"]</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in result.Items)
+                {
+                    <tr>
+                        <td><a href="/admin/content/edit/@row.Id">@row.Title</a></td>
+                        <td>@L["Format." + row.Format]</td>
+                        <td><span class="badge @(row.Status == ContentStatus.Published ? "badge--on" : "badge--off")">@L["Panel.Content.Status." + row.Status]</span></td>
+                        <td>@MerajAndisheh.Core.Services.PersianDate.ToShortDate(row.UpdatedAt)</td>
+                        <td class="panel__actions">
+                            <a class="btn btn--secondary btn--sm" href="/admin/content/edit/@row.Id">@L["Panel.Common.Edit"]</a>
+                            @if (row.Status != ContentStatus.Published)
+                            {
+                                <form method="post" asp-page-handler="Publish" asp-route-id="@row.Id" asp-route-q="@Model.Q" asp-route-status="@((int?)Model.Status)" asp-route-p="@result.Page">
+                                    <button class="btn btn--secondary btn--sm" type="submit">@L["Panel.Content.Publish"]</button>
+                                </form>
+                            }
+                            @if (row.Status != ContentStatus.Draft)
+                            {
+                                <form method="post" asp-page-handler="ToDraft" asp-route-id="@row.Id" asp-route-q="@Model.Q" asp-route-status="@((int?)Model.Status)" asp-route-p="@result.Page">
+                                    <button class="btn btn--secondary btn--sm" type="submit">@L["Panel.Content.ToDraft"]</button>
+                                </form>
+                            }
+                            @if (row.Status != ContentStatus.Archived)
+                            {
+                                <form method="post" asp-page-handler="Archive" asp-route-id="@row.Id" asp-route-q="@Model.Q" asp-route-status="@((int?)Model.Status)" asp-route-p="@result.Page">
+                                    <button class="btn btn--secondary btn--sm" type="submit">@L["Panel.Content.Archive"]</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (result.TotalPages > 1)
+    {
+        <nav class="panel__pager" aria-label="@L["Panel.Common.Pagination"]">
+            @if (result.HasPrevious)
+            {
+                <a class="btn btn--secondary btn--sm" href="?q=@Uri.EscapeDataString(Model.Q ?? string.Empty)&status=@((int?)Model.Status)&p=@(result.Page - 1)">@L["Panel.Common.Previous"]</a>
+            }
+            <span>@L["Panel.Common.PageOf", result.Page, result.TotalPages]</span>
+            @if (result.HasNext)
+            {
+                <a class="btn btn--secondary btn--sm" href="?q=@Uri.EscapeDataString(Model.Q ?? string.Empty)&status=@((int?)Model.Status)&p=@(result.Page + 1)">@L["Panel.Common.Next"]</a>
+            }
+        </nav>
+    }
+}

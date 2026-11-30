@@ -1,0 +1,346 @@
+@page "/admin/content/edit/{id:int?}"
+@model MerajAndisheh.Web.Areas.Admin.Pages.Content.EditModel
+@using MerajAndisheh.Core.Domain
+@using MerajAndisheh.Core.Domain.Enums
+@using MerajAndisheh.Core.Services
+@{
+    var existing = Model.Existing;
+    var isEdit = existing is not null;
+    ViewData["Title"] = (isEdit ? L["Panel.Content.EditHeading"] : L["Panel.Content.NewHeading"]).Value;
+
+    string Indent(int depth) => string.Concat(Enumerable.Repeat("— ", depth));
+
+    var tabs = new (string Id, string Label)[]
+    {
+        ("info", "Panel.Content.Tab.Info"),
+        ("files", "Panel.Content.Tab.Files"),
+        ("sources", "Panel.Content.Tab.Sources"),
+        ("taxonomy", "Panel.Content.Tab.Taxonomy"),
+        ("audience", "Panel.Content.Tab.Audience"),
+    };
+}
+
+<div class="panel__bar">
+    <h1>@ViewData["Title"]</h1>
+    <a class="btn btn--secondary" href="/admin/content">@L["Panel.Common.Back"]</a>
+</div>
+
+@if (isEdit)
+{
+    <p class="muted">
+        <span class="badge @(existing!.Status == ContentStatus.Published ? "badge--on" : "badge--off")">@L["Panel.Content.Status." + existing.Status]</span>
+        <span dir="ltr">@existing.Slug</span>
+    </p>
+}
+
+@if (Model.NoticeKey is not null)
+{
+    <div class="alert alert--success" role="status">@L[Model.NoticeKey]</div>
+}
+
+@if (Model.PublishErrors.Count > 0)
+{
+    <div class="alert alert--danger" role="alert">
+        <strong>@L["Panel.Content.PublishIncomplete"]</strong>
+        <ul>
+            @foreach (var error in Model.PublishErrors)
+            {
+                <li>@MerajAndisheh.Web.Models.Admin.ContentErrorMessages.For(L, error)</li>
+            }
+        </ul>
+    </div>
+}
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div asp-validation-summary="All" class="alert alert--danger" role="alert"></div>
+}
+
+<form method="post" enctype="multipart/form-data" class="content-form" data-content-form novalidate>
+    <div class="content-tabs" role="tablist" aria-label="@L["Panel.Content.Tabs"]">
+        @for (var t = 0; t < tabs.Length; t++)
+        {
+            <button type="button" role="tab" class="content-tab @(t == 0 ? "is-active" : "")" id="tab-btn-@tabs[t].Id"
+                    data-tab="@tabs[t].Id" aria-controls="tab-@tabs[t].Id" aria-selected="@(t == 0 ? "true" : "false")">@L[tabs[t].Label]</button>
+        }
+    </div>
+
+    @* Info tab *@
+    <section class="content-panel is-active" id="tab-info" role="tabpanel" data-tab-panel="info" aria-labelledby="tab-btn-info">
+        <div class="field">
+            <label class="field__label" for="Input_Title">@L["Panel.Content.Field.Title"]</label>
+            <input class="field__input" asp-for="Input.Title" maxlength="@ContentLimits.TitleMaxLength" />
+        </div>
+
+        <div class="field">
+            <label class="field__label" for="Input_Summary">@L["Panel.Content.Field.Summary"]</label>
+            <textarea class="field__input" asp-for="Input.Summary" rows="3" maxlength="@ContentLimits.SummaryMaxLength"></textarea>
+            <span class="field__help">@L["Panel.Content.Field.SummaryHelp", ContentLimits.SummaryMaxLength]</span>
+        </div>
+
+        <div class="field">
+            <label class="field__label" for="Input_Format">@L["Panel.Content.Field.Format"]</label>
+            <select class="field__input" id="Input_Format" name="Input.Format">
+                @foreach (var format in Enum.GetValues<ContentFormat>())
+                {
+                    <option value="@((int)format)" selected="@(Model.Input.Format == format)">@L["Format." + format]</option>
+                }
+            </select>
+            <span class="field__help">@L["Panel.Content.Field.FormatHelp"]</span>
+        </div>
+
+        <div class="field">
+            <label class="field__label" for="Input_ImpactLevelId">@L["Panel.Content.Field.Impact"]</label>
+            <select class="field__input" id="Input_ImpactLevelId" name="Input.ImpactLevelId">
+                <option value="">@L["Panel.Content.NoImpact"]</option>
+                @foreach (var level in Model.Options.ImpactLevels)
+                {
+                    <option value="@level.Id" selected="@(Model.Input.ImpactLevelId == level.Id)">@level.Name</option>
+                }
+            </select>
+        </div>
+
+        <div class="field">
+            <label class="field__label" for="Input_ReadWatchMinutes">@L["Panel.Content.Field.Minutes"]</label>
+            <input class="field__input" asp-for="Input.ReadWatchMinutes" type="number" min="0" max="@ContentLimits.ReadWatchMaxMinutes" dir="ltr" />
+        </div>
+
+        <label class="field field--check">
+            <input type="checkbox" asp-for="Input.IsFeatured" />
+            <span>@L["Panel.Content.Field.Featured"]</span>
+        </label>
+
+        <div class="field">
+            <label class="field__label" for="Thumbnail">@L["Panel.Content.Field.Thumbnail"]</label>
+            @if (existing?.ThumbnailUrl is not null)
+            {
+                <img class="panel__thumb panel__thumb--wide" src="@existing.ThumbnailUrl" alt="@existing.Title" />
+            }
+            <input class="field__input" type="file" id="Thumbnail" name="Thumbnail" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" />
+            <span class="field__help">@L["Panel.Content.Field.ThumbnailHelp"]</span>
+        </div>
+
+        <div class="field">
+            <label class="field__label" for="Input_Body">@L["Panel.Content.Field.Body"]</label>
+            <div class="rich-editor" data-rich-editor data-link-prompt="@L["Panel.Content.Editor.LinkPrompt"]">
+                <div class="rich-editor__toolbar" role="toolbar" aria-label="@L["Panel.Content.Editor.Toolbar"]" hidden>
+                    <button type="button" class="btn btn--secondary btn--sm" data-cmd="bold" title="@L["Panel.Content.Editor.Bold"]"><strong>B</strong></button>
+                    <button type="button" class="btn btn--secondary btn--sm" data-cmd="italic" title="@L["Panel.Content.Editor.Italic"]"><em>I</em></button>
+                    <button type="button" class="btn btn--secondary btn--sm" data-cmd="underline" title="@L["Panel.Content.Editor.Underline"]"><u>U</u></button>
+                    <button type="button" class="btn btn--secondary btn--sm" data-cmd="h2" title="@L["Panel.Content.Editor.Heading2"]">H2</button>
+                    <button type="button" class="btn btn--secondary btn--sm" data-cmd="h3" title="@L["Panel.Content.Editor.Heading3"]">H3</button>
+                    <button type="button" class="btn btn--secondary btn--sm" data-cmd="p" title="@L["Panel.Content.Editor.Paragraph"]">¶</button>
+                    <button type="button" class="btn btn--secondary btn--sm" data-cmd="ul" title="@L["Panel.Content.Editor.BulletList"]">• —</button>
+                    <button type="button" class="btn btn--secondary btn--sm" data-cmd="ol" title="@L["Panel.Content.Editor.NumberList"]">1. —</button>
+                    <button type="button" class="btn btn--secondary btn--sm" data-cmd="quote" title="@L["Panel.Content.Editor.Quote"]">“ ”</button>
+                    <button type="button" class="btn btn--secondary btn--sm" data-cmd="link" title="@L["Panel.Content.Editor.Link"]">🔗</button>
+                    <button type="button" class="btn btn--secondary btn--sm" data-cmd="unlink" title="@L["Panel.Content.Editor.Unlink"]">⛓</button>
+                    <button type="button" class="btn btn--secondary btn--sm" data-cmd="clear" title="@L["Panel.Content.Editor.Clear"]">✕</button>
+                </div>
+                <div class="rich-editor__surface" contenteditable="true" dir="rtl" role="textbox" aria-multiline="true" aria-labelledby="Input_Body" data-surface hidden></div>
+                <textarea class="field__input rich-editor__source" asp-for="Input.Body" rows="12" data-source></textarea>
+            </div>
+            <span class="field__help">@L["Panel.Content.Field.BodyHelp"]</span>
+        </div>
+    </section>
+
+    @* Files tab *@
+    <section class="content-panel" id="tab-files" role="tabpanel" data-tab-panel="files" aria-labelledby="tab-btn-files">
+        <p class="field__help">@L["Panel.Content.Files.Help"]</p>
+
+        @if (existing is null || existing.Files.Count == 0)
+        {
+            <div class="alert alert--info" role="status">@L["Panel.Content.Files.Empty"]</div>
+        }
+        else
+        {
+            <div class="table-wrap">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>@L["Panel.Content.Files.Kind"]</th>
+                            <th>@L["Panel.Content.Files.Name"]</th>
+                            <th>@L["Panel.Content.Files.Size"]</th>
+                            <th>@L["Panel.Content.Files.Downloadable"]</th>
+                            <th>@L["Panel.Content.Files.Remove"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (var i = 0; i < existing.Files.Count; i++)
+                        {
+                            var file = existing.Files[i];
+                            var isDownloadable = Model.Input.Files.FirstOrDefault(f => f.Id == file.Id)?.IsDownloadable ?? file.IsDownloadable;
+                            <tr>
+                                <td>@L["Panel.Content.FileKind." + file.Kind]</td>
+                                <td>
+                                    @if (file.StorageType == StorageType.External)
+                                    {
+                                        <span class="muted">@L["Panel.Content.Files.External"]</span> <span dir="ltr">@file.ExternalUrl</span>
+                                    }
+                                    else
+                                    {
+                                        <span dir="ltr">@file.OriginalFileName</span>
+                                    }
+                                </td>
+                                <td>@(file.SizeBytes is null ? "" : L["Panel.Content.Files.SizeKb", (file.SizeBytes.Value + 1023) / 1024].Value)</td>
+                                <td>
+                                    <input type="hidden" name="Input.Files[@i].Id" value="@file.Id" />
+                                    @if (file.StorageType == StorageType.External)
+                                    {
+                                        <span class="muted">—</span>
+                                    }
+                                    else
+                                    {
+                                        <input type="checkbox" name="Input.Files[@i].IsDownloadable" value="true" checked="@isDownloadable" aria-label="@L["Panel.Content.Files.Downloadable"]" />
+                                        <input type="hidden" name="Input.Files[@i].IsDownloadable" value="false" />
+                                    }
+                                </td>
+                                <td><input type="checkbox" name="Input.RemoveFileIds" value="@file.Id" aria-label="@L["Panel.Content.Files.Remove"]" checked="@Model.Input.RemoveFileIds.Contains(file.Id)" /></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+        <fieldset class="panel__perms">
+            <legend>@L["Panel.Content.Files.AddUpload"]</legend>
+            <div class="field">
+                <label class="field__label" for="NewFile">@L["Panel.Content.Files.File"]</label>
+                <input class="field__input" type="file" id="NewFile" name="NewFile" />
+            </div>
+            <div class="field">
+                <label class="field__label" for="Input_NewFileKind">@L["Panel.Content.Files.Kind"]</label>
+                <select class="field__input" id="Input_NewFileKind" name="Input.NewFileKind">
+                    @foreach (var kind in Enum.GetValues<FileKind>())
+                    {
+                        <option value="@((int)kind)" selected="@(Model.Input.NewFileKind == kind)">@L["Panel.Content.FileKind." + kind]</option>
+                    }
+                </select>
+                <span class="field__help">@L["Panel.Content.Files.KindHelp"]</span>
+            </div>
+        </fieldset>
+
+        <fieldset class="panel__perms">
+            <legend>@L["Panel.Content.Files.AddLink"]</legend>
+            <div class="field">
+                <label class="field__label" for="Input_ExternalUrl">@L["Panel.Content.Files.Url"]</label>
+                <input class="field__input" asp-for="Input.ExternalUrl" type="url" dir="ltr" maxlength="@ContentLimits.UrlMaxLength" placeholder="https://www.aparat.com/v/..." />
+                <span class="field__help">@L["Panel.Content.Files.LinkHelp"]</span>
+            </div>
+            <div class="field">
+                <label class="field__label" for="Input_ExternalKind">@L["Panel.Content.Files.Kind"]</label>
+                <select class="field__input" id="Input_ExternalKind" name="Input.ExternalKind">
+                    <option value="@((int)FileKind.Main)" selected="@(Model.Input.ExternalKind == FileKind.Main)">@L["Panel.Content.FileKind.Main"]</option>
+                    <option value="@((int)FileKind.Attachment)" selected="@(Model.Input.ExternalKind == FileKind.Attachment)">@L["Panel.Content.FileKind.Attachment"]</option>
+                </select>
+            </div>
+        </fieldset>
+    </section>
+
+    @* Sources tab *@
+    <section class="content-panel" id="tab-sources" role="tabpanel" data-tab-panel="sources" aria-labelledby="tab-btn-sources">
+        <p class="field__help">@L["Panel.Content.Sources.Help"]</p>
+
+        <div class="content-sources" data-sources>
+            @for (var i = 0; i < Model.Input.Sources.Count; i++)
+            {
+                <div class="content-source" data-source-row>
+                    <input class="field__input" type="text" name="Input.Sources[@i].Title" value="@Model.Input.Sources[i].Title" maxlength="@ContentLimits.SourceTitleMaxLength" placeholder="@L["Panel.Content.Sources.Title"]" aria-label="@L["Panel.Content.Sources.Title"]" />
+                    <input class="field__input" type="url" name="Input.Sources[@i].Url" value="@Model.Input.Sources[i].Url" maxlength="@ContentLimits.UrlMaxLength" dir="ltr" placeholder="@L["Panel.Content.Sources.Url"]" aria-label="@L["Panel.Content.Sources.Url"]" />
+                    <input class="field__input" type="text" name="Input.Sources[@i].Note" value="@Model.Input.Sources[i].Note" maxlength="@ContentLimits.SourceNoteMaxLength" placeholder="@L["Panel.Content.Sources.Note"]" aria-label="@L["Panel.Content.Sources.Note"]" />
+                </div>
+            }
+        </div>
+
+        <template data-source-template>
+            <div class="content-source" data-source-row>
+                <input class="field__input" type="text" name="Input.Sources[__INDEX__].Title" maxlength="@ContentLimits.SourceTitleMaxLength" placeholder="@L["Panel.Content.Sources.Title"]" aria-label="@L["Panel.Content.Sources.Title"]" />
+                <input class="field__input" type="url" name="Input.Sources[__INDEX__].Url" maxlength="@ContentLimits.UrlMaxLength" dir="ltr" placeholder="@L["Panel.Content.Sources.Url"]" aria-label="@L["Panel.Content.Sources.Url"]" />
+                <input class="field__input" type="text" name="Input.Sources[__INDEX__].Note" maxlength="@ContentLimits.SourceNoteMaxLength" placeholder="@L["Panel.Content.Sources.Note"]" aria-label="@L["Panel.Content.Sources.Note"]" />
+            </div>
+        </template>
+
+        <button type="button" class="btn btn--secondary btn--sm" data-add-source hidden>@L["Panel.Content.Sources.Add"]</button>
+    </section>
+
+    @* Taxonomy tab *@
+    <section class="content-panel" id="tab-taxonomy" role="tabpanel" data-tab-panel="taxonomy" aria-labelledby="tab-btn-taxonomy">
+        <fieldset class="panel__perms">
+            <legend>@L["Panel.Taxonomy.Topics"]</legend>
+            @if (Model.Options.Topics.Count == 0)
+            {
+                <p class="muted">@L["Panel.Content.NoOptions"] <a href="/admin/taxonomy/topics">@L["Panel.Taxonomy.Topics"]</a></p>
+            }
+            <div class="content-checklist">
+                @foreach (var option in Model.Options.Topics)
+                {
+                    <label class="content-check">
+                        <input type="checkbox" name="Input.TopicIds" value="@option.Id" checked="@Model.Input.TopicIds.Contains(option.Id)" />
+                        <span>@(Indent(option.Depth) + option.Name)@(option.IsActive ? "" : " (" + L["Panel.Status.Inactive"].Value + ")")</span>
+                    </label>
+                }
+            </div>
+            <span class="field__help">@L["Panel.Content.Topics.Help"]</span>
+        </fieldset>
+
+        <fieldset class="panel__perms">
+            <legend>@L["Panel.Taxonomy.Tags"]</legend>
+            @if (Model.Options.Tags.Count == 0)
+            {
+                <p class="muted">@L["Panel.Content.NoOptions"] <a href="/admin/taxonomy/tags">@L["Panel.Taxonomy.Tags"]</a></p>
+            }
+            <div class="content-checklist">
+                @foreach (var option in Model.Options.Tags)
+                {
+                    <label class="content-check">
+                        <input type="checkbox" name="Input.TagIds" value="@option.Id" checked="@Model.Input.TagIds.Contains(option.Id)" />
+                        <span>@option.Name</span>
+                    </label>
+                }
+            </div>
+        </fieldset>
+
+        <fieldset class="panel__perms">
+            <legend>@L["Panel.Taxonomy.People"]</legend>
+            @if (Model.Options.People.Count == 0)
+            {
+                <p class="muted">@L["Panel.Content.NoOptions"] <a href="/admin/taxonomy/people">@L["Panel.Taxonomy.People"]</a></p>
+            }
+            <div class="content-checklist">
+                @foreach (var option in Model.Options.People)
+                {
+                    <label class="content-check">
+                        <input type="checkbox" name="Input.PersonIds" value="@option.Id" checked="@Model.Input.PersonIds.Contains(option.Id)" />
+                        <span>@option.Name</span>
+                    </label>
+                }
+            </div>
+        </fieldset>
+    </section>
+
+    @* Audience tab *@
+    <section class="content-panel" id="tab-audience" role="tabpanel" data-tab-panel="audience" aria-labelledby="tab-btn-audience">
+        <p class="field__help">@L["Panel.Content.Audience.Help"]</p>
+        <fieldset class="panel__perms">
+            <legend>@L["Panel.Taxonomy.AgeGroups"]</legend>
+            <div class="content-checklist">
+                @foreach (var option in Model.Options.AgeGroups)
+                {
+                    <label class="content-check">
+                        <input type="checkbox" name="Input.AgeGroupIds" value="@option.Id" checked="@Model.Input.AgeGroupIds.Contains(option.Id)" />
+                        <span>@option.Name@(option.IsActive ? "" : " (" + L["Panel.Status.Inactive"].Value + ")")</span>
+                    </label>
+                }
+            </div>
+        </fieldset>
+    </section>
+
+    <div class="content-actions">
+        <button class="btn btn--primary" type="submit" asp-page-handler="Save">@L["Panel.Content.SaveDraft"]</button>
+        <button class="btn btn--secondary" type="submit" asp-page-handler="Publish">@L["Panel.Content.PublishNow"]</button>
+        <a class="btn btn--ghost" href="/admin/content">@L["Panel.Taxonomy.Cancel"]</a>
+    </div>
+</form>
+
+<script src="~/js/content-form.js" asp-append-version="true"></script>

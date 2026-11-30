@@ -126,6 +126,53 @@
 .panel__depth-5 { padding-inline-start: calc(var(--space-4) + 5 * var(--space-6)); }
 .panel__depth-6 { padding-inline-start: calc(var(--space-4) + 6 * var(--space-6)); }
 
+/* مرحله‌ی ۹: فرم محتوا، ویرایشگر متن و تب‌ها */
+.content-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); border-bottom: 1px solid var(--color-border); }
+.content-tab {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: var(--radius-control) var(--radius-control) 0 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.content-tab:hover { border-color: var(--color-border); }
+.content-tab.is-active { background: var(--color-surface); border-color: var(--color-border); color: var(--color-primary); }
+
+/* بدون JavaScript همه‌ی تب‌ها دیده می‌شوند؛ با JavaScript فقط تب فعال */
+.content-form.is-enhanced .content-panel { display: none; }
+.content-form.is-enhanced .content-panel.is-active { display: block; }
+.content-form:not(.is-enhanced) .content-tabs { display: none; }
+.content-panel { margin-bottom: var(--space-6); }
+
+.content-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
+
+.content-source { display: grid; grid-template-columns: 2fr 2fr 2fr; gap: var(--space-2); margin-bottom: var(--space-2); }
+
+.content-checklist {
+  display: grid;
+  gap: var(--space-1);
+  max-height: 18rem;
+  overflow-y: auto;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+}
+.content-check { display: flex; align-items: center; gap: var(--space-2); }
+
+.panel__thumb--wide { width: 12rem; height: auto; max-height: 9rem; }
+
+.rich-editor { border: 1px solid var(--color-border); border-radius: var(--radius-control); background: var(--color-surface); }
+.rich-editor__toolbar { display: flex; flex-wrap: wrap; gap: var(--space-1); padding: var(--space-2); border-bottom: 1px solid var(--color-border); }
+.rich-editor__surface { min-height: 14rem; max-height: 32rem; padding: var(--space-3); overflow-y: auto; line-height: 1.9; }
+.rich-editor__surface:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
+.rich-editor__surface h2, .rich-editor__surface h3 { margin: var(--space-3) 0 var(--space-2); }
+.rich-editor__surface blockquote { margin-inline: 0; padding-inline-start: var(--space-4); border-inline-start: 3px solid var(--color-border); }
+.rich-editor__source { border: 0; border-radius: 0; font-family: monospace; direction: ltr; text-align: left; }
+
 @media (max-width: 48rem) {
   .panel__body { grid-template-columns: 1fr; }
   .panel__menu { border-inline-end: 0; border-block-end: 1px solid var(--color-border); }
