@@ -1558,4 +1558,165 @@
   <data name="Panel.Content.Publish.Error.ThumbnailRequired" xml:space="preserve">
     <value>تصویر شاخص لازم است.</value>
   </data>
+  <data name="Panel.SmartImport.Open" xml:space="preserve">
+    <value>ورود هوشمند</value>
+  </data>
+  <data name="Panel.SmartImport.Heading" xml:space="preserve">
+    <value>ورود هوشمند محتوا</value>
+  </data>
+  <data name="Panel.SmartImport.Intro" xml:space="preserve">
+    <value>متن آماده را با محتوای خودت به هر ابزار هوش مصنوعی بده، خروجی را اینجا بچسبان و پیش‌نویس را بساز. سایت خودش هیچ هوش مصنوعی‌ای را صدا نمی‌زند.</value>
+  </data>
+  <data name="Panel.SmartImport.Step1" xml:space="preserve">
+    <value>۱) متن آماده</value>
+  </data>
+  <data name="Panel.SmartImport.Step1Help" xml:space="preserve">
+    <value>این متن را کپی کن و همراه محتوایت (زیر «محتوایی که باید بررسی کنی») به ابزار هوش مصنوعی بده. نام موضوع‌ها، برچسب‌ها و شخصیت‌های فعلی سایت داخلش آمده تا از همان‌ها انتخاب کند.</value>
+  </data>
+  <data name="Panel.SmartImport.Copy" xml:space="preserve">
+    <value>کپی متن آماده</value>
+  </data>
+  <data name="Panel.SmartImport.Copied" xml:space="preserve">
+    <value>کپی شد</value>
+  </data>
+  <data name="Panel.SmartImport.PromptNone" xml:space="preserve">
+    <value>(هنوز موردی ثبت نشده)</value>
+  </data>
+  <data name="Panel.SmartImport.PromptTemplate" xml:space="preserve">
+    <value>تو دستیار تهیه‌ی محتوای تبیینی برای سایت «معراج اندیشه» هستی. محتوایی که در پایین این پیام می‌گذارم را بخوان و خروجی را دقیقاً در قالب زیر بنویس.
+
+قواعد خروجی:
+- فقط همین قالب را برگردان؛ بدون توضیح اضافه، بدون علامت‌های Markdown و بدون ```.
+- نام هر بخش داخل [ ] و در ابتدای یک خط بیاید و عیناً همین‌طور نوشته شود.
+- بخش [متن] باید آخرین بخش باشد.
+- منبع‌ها باید واقعی و قابل استناد باشند؛ منبع از خودت نساز. اگر منبعی نمی‌دانی، همان بخش را خالی بگذار.
+- فقط از اطلاعات خود محتوا استفاده کن و چیزی از خودت اضافه نکن.
+
+قالب خروجی:
+
+[عنوان] عنوان کوتاه و روشن (حداکثر ۲۰۰ نویسه)
+[خلاصه] خلاصه‌ی ۲ تا ۴ جمله‌ای (حداکثر ۶۰۰ نویسه)
+[قالب] یکی از: ویدیو | صوت | مقاله | اینفوگرافیک | پی‌دی‌اف | پاورپوینت | کتاب | فیلم
+[موضوعات] مسیر هر موضوع با «&gt;» و جداکردن چند موضوع با «;» مثل: تاریخ &gt; ایران معاصر ; رسانه
+[برچسب‌ها] برچسب‌ها با کاما جدا شوند
+[شخصیت‌ها] نام شخصیت‌های مرتبط با «;» جدا شوند
+[رده‌ی سنی] یک یا چند رده با کاما جدا شوند
+[اثرگذاری] فقط یکی از سطح‌ها
+[مدت] فقط یک عدد: دقیقه‌ی مطالعه یا تماشا
+[منابع]
+- عنوان منبع | نشانی اینترنتی (اختیاری) | توضیح کوتاه (اختیاری)
+[متن]
+متن کامل مقاله؛ پاراگراف‌ها با یک خط خالی جدا شوند و سرتیتر با # شروع شود.
+
+موضوع‌های موجود در سایت (ترجیحاً از همین‌ها انتخاب کن؛ اگر هیچ‌کدام مناسب نبود، نام تازه پیشنهاد بده):
+{0}
+
+برچسب‌های موجود:
+{1}
+
+شخصیت‌های موجود:
+{2}
+
+رده‌های سنی: {3}
+سطوح اثرگذاری: {4}
+
+محتوایی که باید بررسی کنی:
+</value>
+  </data>
+  <data name="Panel.SmartImport.Step2" xml:space="preserve">
+    <value>۲) چسباندن خروجی</value>
+  </data>
+  <data name="Panel.SmartImport.Step2Help" xml:space="preserve">
+    <value>خروجی ابزار را اینجا بچسبان. بخش «متن» باید آخرین بخش باشد. تصویر شاخص و فایل را بعد از ساخت پیش‌نویس در فرم محتوا می‌گذاری.</value>
+  </data>
+  <data name="Panel.SmartImport.PreviewButton" xml:space="preserve">
+    <value>پیش‌نمایش</value>
+  </data>
+  <data name="Panel.SmartImport.Step3" xml:space="preserve">
+    <value>۳) پیش‌نمایش و ساخت پیش‌نویس</value>
+  </data>
+  <data name="Panel.SmartImport.ErrorsHeading" xml:space="preserve">
+    <value>خروجی خوانده نشد؛ چیزی ذخیره نشد:</value>
+  </data>
+  <data name="Panel.SmartImport.WarningsHeading" xml:space="preserve">
+    <value>نکته‌ها:</value>
+  </data>
+  <data name="Panel.SmartImport.AllAges" xml:space="preserve">
+    <value>همه‌ی رده‌ها</value>
+  </data>
+  <data name="Panel.SmartImport.Matched" xml:space="preserve">
+    <value>{0} رده</value>
+  </data>
+  <data name="Panel.SmartImport.NoSources" xml:space="preserve">
+    <value>منبعی خوانده نشد؛ برای انتشار دست‌کم یک منبع لازم است.</value>
+  </data>
+  <data name="Panel.SmartImport.Exists" xml:space="preserve">
+    <value>در سایت هست</value>
+  </data>
+  <data name="Panel.SmartImport.NotExists" xml:space="preserve">
+    <value>در سایت نیست</value>
+  </data>
+  <data name="Panel.SmartImport.CreateAndLink" xml:space="preserve">
+    <value>بساز و وصل کن</value>
+  </data>
+  <data name="Panel.SmartImport.WillCreate" xml:space="preserve">
+    <value>ساخته می‌شود: {0}</value>
+  </data>
+  <data name="Panel.SmartImport.NeedsTaxonomyAccess" xml:space="preserve">
+    <value>برای ساختنش دسترسی «طبقه‌بندی‌ها» لازم است؛ وصل نمی‌شود.</value>
+  </data>
+  <data name="Panel.SmartImport.DraftNote" xml:space="preserve">
+    <value>نتیجه همیشه پیش‌نویس است. موردهای تیک‌نخورده ساخته و وصل نمی‌شوند.</value>
+  </data>
+  <data name="Panel.SmartImport.CreateButton" xml:space="preserve">
+    <value>ساخت پیش‌نویس</value>
+  </data>
+  <data name="Panel.SmartImport.TextChanged" xml:space="preserve">
+    <value>متن بعد از پیش‌نمایش تغییر کرده؛ دوباره «پیش‌نمایش» را بزن.</value>
+  </data>
+  <data name="Panel.SmartImport.Created" xml:space="preserve">
+    <value>پیش‌نویس ساخته شد. تصویر شاخص و فایل را اضافه کن، متن را مرور کن و بعد منتشر کن.</value>
+  </data>
+  <data name="Panel.SmartImport.Issue.EmptyInput" xml:space="preserve">
+    <value>چیزی چسبانده نشده است.</value>
+  </data>
+  <data name="Panel.SmartImport.Issue.InputTooLong" xml:space="preserve">
+    <value>متن چسبانده‌شده بیش از حد بلند است.</value>
+  </data>
+  <data name="Panel.SmartImport.Issue.TitleMissing" xml:space="preserve">
+    <value>بخش [عنوان] نیست یا خالی است.</value>
+  </data>
+  <data name="Panel.SmartImport.Issue.FormatUnknown" xml:space="preserve">
+    <value>قالب «{0}» شناخته نشد؛ یکی از ویدیو، صوت، مقاله، اینفوگرافیک، پی‌دی‌اف، پاورپوینت، کتاب یا فیلم را بنویس.</value>
+  </data>
+  <data name="Panel.SmartImport.Issue.FormatMissing" xml:space="preserve">
+    <value>بخش [قالب] نیست؛ «مقاله» فرض شد.</value>
+  </data>
+  <data name="Panel.SmartImport.Issue.UnknownSection" xml:space="preserve">
+    <value>بخش [{0}] ناشناخته است و نادیده گرفته شد.</value>
+  </data>
+  <data name="Panel.SmartImport.Issue.DuplicateSection" xml:space="preserve">
+    <value>بخش [{0}] دوبار آمده؛ فقط اولی خوانده شد.</value>
+  </data>
+  <data name="Panel.SmartImport.Issue.MinutesInvalid" xml:space="preserve">
+    <value>مدت «{0}» عدد معتبری نیست و نادیده گرفته شد.</value>
+  </data>
+  <data name="Panel.SmartImport.Issue.SourceUrlInvalid" xml:space="preserve">
+    <value>نشانی منبعِ «{0}» معتبر نیست (باید با http یا https شروع شود)؛ بدون نشانی ثبت می‌شود.</value>
+  </data>
+  <data name="Panel.SmartImport.Issue.SourceTitleMissing" xml:space="preserve">
+    <value>یک سطر منبع عنوان نداشت و نادیده گرفته شد: {0}</value>
+  </data>
+  <data name="Panel.SmartImport.Issue.AgeGroupUnknown" xml:space="preserve">
+    <value>رده‌ی سنی «{0}» در سایت نیست و نادیده گرفته شد.</value>
+  </data>
+  <data name="Panel.SmartImport.Issue.ImpactUnknown" xml:space="preserve">
+    <value>سطح اثرگذاری «{0}» در سایت نیست و نادیده گرفته شد.</value>
+  </data>
+  <data name="Panel.SmartImport.Issue.CreateFailed" xml:space="preserve">
+    <value>ساختن «{0}» ناموفق بود و از آن گذشته شد.</value>
+  </data>
+  <data name="Panel.SmartImport.Issue.CreateNotAllowed" xml:space="preserve">
+    <value>برای ساختن «{0}» دسترسی «طبقه‌بندی‌ها» لازم است؛ وصل نشد.</value>
+  </data>
 </root>

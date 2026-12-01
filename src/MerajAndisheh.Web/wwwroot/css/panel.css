@@ -173,6 +173,12 @@
 .rich-editor__surface blockquote { margin-inline: 0; padding-inline-start: var(--space-4); border-inline-start: 3px solid var(--color-border); }
 .rich-editor__source { border: 0; border-radius: 0; font-family: monospace; direction: ltr; text-align: left; }
 
+/* مرحله‌ی ۱۰: ورود هوشمند */
+.smart-import__prompt, .smart-import__paste { width: 100%; line-height: 1.8; }
+.smart-import__prompt { background: var(--color-bg); }
+.smart-import__matches { list-style: none; margin: 0 0 var(--space-4); padding: 0; }
+.smart-import__matches li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding: var(--space-1) 0; }
+
 @media (max-width: 48rem) {
   .panel__body { grid-template-columns: 1fr; }
   .panel__menu { border-inline-end: 0; border-block-end: 1px solid var(--color-border); }

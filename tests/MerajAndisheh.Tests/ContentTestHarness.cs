@@ -24,9 +24,9 @@ public sealed class ContentTestHarness : IDisposable
         Db = db;
 
         Storage = new LocalFileStorage(Options.Create(new FileStorageOptions { RootPath = Root }), Clock);
-        var uploads = new FileUploadService(Storage, new FakeUploadLimitsProvider(new UploadLimits(500, maxOtherMb)));
+        Uploads = new FileUploadService(Storage, new FakeUploadLimitsProvider(new UploadLimits(500, maxOtherMb)));
         Service = new ContentAdminService(
-            db, uploads, Storage, new GanssContentHtmlSanitizer(), new ContentPublishValidator(), Clock,
+            db, Uploads, Storage, new GanssContentHtmlSanitizer(), new ContentPublishValidator(), Clock,
             NullLogger<ContentAdminService>.Instance);
     }
 
@@ -34,6 +34,7 @@ public sealed class ContentTestHarness : IDisposable
     public FakeClock Clock { get; }
     public AppDbContext Db { get; }
     public LocalFileStorage Storage { get; }
+    public FileUploadService Uploads { get; }
     public ContentAdminService Service { get; }
 
     public int CreatorId { get; private set; }

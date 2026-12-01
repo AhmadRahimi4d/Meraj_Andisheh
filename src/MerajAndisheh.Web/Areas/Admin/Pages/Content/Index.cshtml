@@ -8,7 +8,10 @@
 
 <div class="panel__bar">
     <h1>@L["Panel.Content.Heading"]</h1>
-    <a class="btn btn--primary" href="/admin/content/edit">@L["Panel.Content.New"]</a>
+    <span class="panel__actions">
+        <a class="btn btn--secondary" href="/admin/content/smart-import">@L["Panel.SmartImport.Open"]</a>
+        <a class="btn btn--primary" href="/admin/content/edit">@L["Panel.Content.New"]</a>
+    </span>
 </div>
 
 @if (Model.NoticeKey is not null)

@@ -1,0 +1,221 @@
+@page "/admin/content/smart-import"
+@model MerajAndisheh.Web.Areas.Admin.Pages.Content.SmartImport.IndexModel
+@using MerajAndisheh.Core.Services
+@{
+    ViewData["Title"] = L["Panel.SmartImport.Heading"].Value;
+    var preview = Model.Preview;
+}
+
+<div class="panel__bar">
+    <h1>@L["Panel.SmartImport.Heading"]</h1>
+    <a class="btn btn--secondary" href="/admin/content">@L["Panel.Common.Back"]</a>
+</div>
+
+<p>@L["Panel.SmartImport.Intro"]</p>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div asp-validation-summary="All" class="alert alert--danger" role="alert"></div>
+}
+
+@if (Model.Errors.Count > 0)
+{
+    <div class="alert alert--danger" role="alert">
+        <strong>@L["Panel.SmartImport.ErrorsHeading"]</strong>
+        <ul>
+            @foreach (var issue in Model.Errors)
+            {
+                <li>@MerajAndisheh.Web.Models.Admin.SmartImportIssueMessages.For(L, issue)</li>
+            }
+        </ul>
+    </div>
+}
+
+<section class="panel__editbox" aria-labelledby="prompt-heading">
+    <h2 id="prompt-heading">@L["Panel.SmartImport.Step1"]</h2>
+    <p class="field__help">@L["Panel.SmartImport.Step1Help"]</p>
+    <textarea class="field__input smart-import__prompt" id="smart-import-prompt" rows="10" readonly dir="rtl" aria-label="@L["Panel.SmartImport.Step1"]">@Model.PromptText</textarea>
+    <p>
+        <button type="button" class="btn btn--secondary" data-copy-target="smart-import-prompt" data-copied="@L["Panel.SmartImport.Copied"]" hidden>@L["Panel.SmartImport.Copy"]</button>
+    </p>
+</section>
+
+<form method="post" class="smart-import" novalidate>
+    <section class="panel__editbox" aria-labelledby="paste-heading">
+        <h2 id="paste-heading">@L["Panel.SmartImport.Step2"]</h2>
+        <p class="field__help">@L["Panel.SmartImport.Step2Help"]</p>
+        <textarea class="field__input smart-import__paste" asp-for="Form.RawText" rows="14" dir="rtl"></textarea>
+        <p>
+            <button class="btn btn--primary" type="submit" asp-page-handler="Preview">@L["Panel.SmartImport.PreviewButton"]</button>
+        </p>
+    </section>
+
+    @if (preview is not null)
+    {
+        var data = preview.Data;
+        <input type="hidden" asp-for="Form.PreviewHash" />
+
+        <section class="panel__editbox" aria-labelledby="preview-heading">
+            <h2 id="preview-heading">@L["Panel.SmartImport.Step3"]</h2>
+
+            @if (preview.Warnings.Count > 0)
+            {
+                <div class="alert alert--info" role="status">
+                    <strong>@L["Panel.SmartImport.WarningsHeading"]</strong>
+                    <ul>
+                        @foreach (var issue in preview.Warnings)
+                        {
+                            <li>@MerajAndisheh.Web.Models.Admin.SmartImportIssueMessages.For(L, issue)</li>
+                        }
+                    </ul>
+                </div>
+            }
+
+            <dl class="panel__facts">
+                <dt>@L["Panel.Content.Field.Title"]</dt>
+                <dd>@data.Title</dd>
+                <dt>@L["Panel.Content.Field.Summary"]</dt>
+                <dd>@(data.Summary ?? "—")</dd>
+                <dt>@L["Panel.Content.Field.Format"]</dt>
+                <dd>@L["Format." + data.Format]</dd>
+                <dt>@L["Panel.Content.Field.Minutes"]</dt>
+                <dd>@(data.Minutes?.ToString() ?? "—")</dd>
+                <dt>@L["Panel.Content.Field.Impact"]</dt>
+                <dd>@(preview.ImpactLevelId is not null ? data.Impact : "—")</dd>
+                <dt>@L["Panel.Taxonomy.AgeGroups"]</dt>
+                <dd>@(preview.AgeGroupIds.Count == 0 ? L["Panel.SmartImport.AllAges"].Value : L["Panel.SmartImport.Matched", preview.AgeGroupIds.Count].Value)</dd>
+                <dt>@L["Panel.Content.Field.Body"]</dt>
+                <dd>
+                    @if (data.BodyHtml is null)
+                    {
+                        <span>—</span>
+                    }
+                    else
+                    {
+                        var plain = HtmlText.ToPlainText(data.BodyHtml).Trim();
+                        <span>@(plain.Length > 240 ? plain[..240] + "…" : plain)</span>
+                    }
+                </dd>
+            </dl>
+
+            <h3>@L["Panel.Content.Tab.Sources"]</h3>
+            @if (data.Sources.Count == 0)
+            {
+                <p class="muted">@L["Panel.SmartImport.NoSources"]</p>
+            }
+            else
+            {
+                <ul>
+                    @foreach (var source in data.Sources)
+                    {
+                        <li>@source.Title @if (source.Url is not null) { <span dir="ltr" class="muted">@source.Url</span> } @if (source.Note is not null) { <span class="muted">— @source.Note</span> }</li>
+                    }
+                </ul>
+            }
+
+            <h3>@L["Panel.Taxonomy.Topics"]</h3>
+            @if (preview.Topics.Count == 0)
+            {
+                <p class="muted">—</p>
+            }
+            else
+            {
+                <ul class="smart-import__matches">
+                    @foreach (var match in preview.Topics)
+                    {
+                        <li>
+                            <span>@string.Join(" > ", match.Path)</span>
+                            @if (match.Exists)
+                            {
+                                <span class="badge badge--on">@L["Panel.SmartImport.Exists"]</span>
+                            }
+                            else if (Model.CanCreateTaxonomy)
+                            {
+                                <label class="content-check">
+                                    <input type="checkbox" name="Form.CreateTopics" value="@match.Index" />
+                                    <span>@L["Panel.SmartImport.CreateAndLink"] <span class="muted">(@L["Panel.SmartImport.WillCreate", string.Join(" > ", match.MissingSegments)])</span></span>
+                                </label>
+                            }
+                            else
+                            {
+                                <span class="badge badge--off">@L["Panel.SmartImport.NotExists"]</span>
+                                <span class="muted">@L["Panel.SmartImport.NeedsTaxonomyAccess"]</span>
+                            }
+                        </li>
+                    }
+                </ul>
+            }
+
+            <h3>@L["Panel.Taxonomy.Tags"]</h3>
+            @if (preview.Tags.Count == 0)
+            {
+                <p class="muted">—</p>
+            }
+            else
+            {
+                <ul class="smart-import__matches">
+                    @foreach (var match in preview.Tags)
+                    {
+                        <li>
+                            <span>@match.Name</span>
+                            @if (match.Exists)
+                            {
+                                <span class="badge badge--on">@L["Panel.SmartImport.Exists"]</span>
+                            }
+                            else if (Model.CanCreateTaxonomy)
+                            {
+                                <label class="content-check">
+                                    <input type="checkbox" name="Form.CreateTags" value="@match.Index" />
+                                    <span>@L["Panel.SmartImport.CreateAndLink"]</span>
+                                </label>
+                            }
+                            else
+                            {
+                                <span class="badge badge--off">@L["Panel.SmartImport.NotExists"]</span>
+                                <span class="muted">@L["Panel.SmartImport.NeedsTaxonomyAccess"]</span>
+                            }
+                        </li>
+                    }
+                </ul>
+            }
+
+            <h3>@L["Panel.Taxonomy.People"]</h3>
+            @if (preview.People.Count == 0)
+            {
+                <p class="muted">—</p>
+            }
+            else
+            {
+                <ul class="smart-import__matches">
+                    @foreach (var match in preview.People)
+                    {
+                        <li>
+                            <span>@match.Name</span>
+                            @if (match.Exists)
+                            {
+                                <span class="badge badge--on">@L["Panel.SmartImport.Exists"]</span>
+                            }
+                            else if (Model.CanCreateTaxonomy)
+                            {
+                                <label class="content-check">
+                                    <input type="checkbox" name="Form.CreatePeople" value="@match.Index" />
+                                    <span>@L["Panel.SmartImport.CreateAndLink"]</span>
+                                </label>
+                            }
+                            else
+                            {
+                                <span class="badge badge--off">@L["Panel.SmartImport.NotExists"]</span>
+                                <span class="muted">@L["Panel.SmartImport.NeedsTaxonomyAccess"]</span>
+                            }
+                        </li>
+                    }
+                </ul>
+            }
+
+            <p class="field__help">@L["Panel.SmartImport.DraftNote"]</p>
+            <button class="btn btn--primary" type="submit" asp-page-handler="Create">@L["Panel.SmartImport.CreateButton"]</button>
+        </section>
+    }
+</form>
+
+<script src="~/js/smart-import.js" asp-append-version="true"></script>
