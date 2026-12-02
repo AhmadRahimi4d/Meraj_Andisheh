@@ -1719,4 +1719,28 @@
   <data name="Panel.SmartImport.Issue.CreateNotAllowed" xml:space="preserve">
     <value>برای ساختن «{0}» دسترسی «طبقه‌بندی‌ها» لازم است؛ وصل نشد.</value>
   </data>
+  <data name="AgeGate.Title" xml:space="preserve">
+    <value>برای شروع، رده‌ی سنی را انتخاب کنید</value>
+  </data>
+  <data name="AgeGate.Text" xml:space="preserve">
+    <value>ظاهر سایت و ترتیب محتوا بر اساس رده‌ی سنی تنظیم می‌شود. هر وقت خواستید می‌توانید آن را از بالای صفحه عوض کنید.</value>
+  </data>
+  <data name="AgeGate.Range" xml:space="preserve">
+    <value>{0} تا {1} سال</value>
+  </data>
+  <data name="AgeGate.RangeOpen" xml:space="preserve">
+    <value>{0} سال به بالا</value>
+  </data>
+  <data name="AgeGate.Skip" xml:space="preserve">
+    <value>فعلاً انتخاب نمی‌کنم</value>
+  </data>
+  <data name="AgeGate.SkipHint" xml:space="preserve">
+    <value>با رد شدن، سایت برای بزرگسالان نمایش داده می‌شود.</value>
+  </data>
+  <data name="AgeSwitch.Current" xml:space="preserve">
+    <value>رده‌ی سنی: {0}</value>
+  </data>
+  <data name="AgeSwitch.MenuLabel" xml:space="preserve">
+    <value>تغییر رده‌ی سنی</value>
+  </data>
 </root>

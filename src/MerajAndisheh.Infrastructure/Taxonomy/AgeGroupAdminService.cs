@@ -1,3 +1,4 @@
+using MerajAndisheh.Core.Abstractions;
 using MerajAndisheh.Core.Services;
 using MerajAndisheh.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
@@ -7,9 +8,9 @@ namespace MerajAndisheh.Infrastructure.Taxonomy;
 
 /// <summary>
 /// ویرایش رده‌های سنی (taxonomy.manage؛ بخش ۳.۱): نام، بازه‌ی سنی، تم، ترتیب و فعال/غیرفعال.
-/// تغییر در همان لحظه در دیتابیس اعمال می‌شود. بازه‌ها هم‌پوشانی ندارند و دست‌کم یک رده باید فعال بماند.
+/// تغییر در همان لحظه در دیتابیس اعمال می‌شود و (مرحله‌ی ۱۱) فهرست رده‌های نگهداری‌شده‌ی سایت باطل می‌شود. بازه‌ها هم‌پوشانی ندارند و دست‌کم یک رده باید فعال بماند.
 /// </summary>
-public sealed class AgeGroupAdminService(AppDbContext db, ILogger<AgeGroupAdminService> logger)
+public sealed class AgeGroupAdminService(AppDbContext db, ILogger<AgeGroupAdminService> logger, IAgeGroupCatalog? catalog = null)
 {
     public async Task<IReadOnlyList<AgeGroupRow>> ListAsync(CancellationToken cancellationToken = default)
         => await db.AgeGroups
@@ -58,6 +59,9 @@ public sealed class AgeGroupAdminService(AppDbContext db, ILogger<AgeGroupAdminS
         entity.IsActive = request.IsActive;
 
         await db.SaveChangesAsync(cancellationToken);
+
+        // مرحله‌ی ۱۱: دروازه‌ی سن، تم و قواعد محتوا بلافاصله مقدار تازه را ببینند
+        catalog?.Invalidate();
 
         logger.LogInformation("Age group {AgeGroupId} ({Key}) updated by user {ActorId}", entity.Id, entity.Key, actingUserId);
         return TaxonomyResult.Ok(entity.Id);

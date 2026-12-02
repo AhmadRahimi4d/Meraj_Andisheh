@@ -1,0 +1,32 @@
+@* دروازه‌ی سن (مرحله‌ی ۱۱): پوشش تمام‌صفحه تا انتخاب رده. بدون JavaScript کار می‌کند (فرم POST ساده). *@
+@model MerajAndisheh.Web.AgeGate.AgeContext
+@{
+    var returnUrl = Context.Request.Path.Value + Context.Request.QueryString.Value;
+}
+<div class="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-gate-title" aria-describedby="age-gate-text">
+    <form class="age-gate__panel" method="post" asp-page="/Age/Select">
+        <input type="hidden" name="returnUrl" value="@returnUrl" />
+        <h2 id="age-gate-title" class="age-gate__title">@L["AgeGate.Title"]</h2>
+        <p id="age-gate-text" class="age-gate__text">@L["AgeGate.Text"]</p>
+
+        <div class="age-gate__options">
+            @for (var i = 0; i < Model.Groups.Count; i++)
+            {
+                var group = Model.Groups[i];
+                var min = MerajAndisheh.Core.Services.PersianDate.ToPersianDigits(group.MinAge.ToString());
+                var range = group.MaxAge is int max
+                    ? L["AgeGate.Range", min, MerajAndisheh.Core.Services.PersianDate.ToPersianDigits(max.ToString())].Value
+                    : L["AgeGate.RangeOpen", min].Value;
+                <button class="age-card" type="submit" name="ageGroupKey" value="@group.Key" autofocus="@(i == 0 ? "autofocus" : null)">
+                    <span class="age-card__name">@group.Name</span>
+                    <span class="age-card__range">@range</span>
+                </button>
+            }
+        </div>
+
+        <div class="age-gate__footer">
+            <button class="btn btn--ghost btn--sm" type="submit" name="skip" value="1">@L["AgeGate.Skip"]</button>
+            <p class="age-gate__hint">@L["AgeGate.SkipHint"]</p>
+        </div>
+    </form>
+</div>

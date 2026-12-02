@@ -5,6 +5,7 @@ using MerajAndisheh.Infrastructure.Data;
 using MerajAndisheh.Infrastructure.Identity;
 using MerajAndisheh.Infrastructure.Otp;
 using MerajAndisheh.Infrastructure.Storage;
+using MerajAndisheh.Web.AgeGate;
 using MerajAndisheh.Web.Identity;
 using MerajAndisheh.Web.Media;
 using MerajAndisheh.Web.RateLimiting;
@@ -33,7 +34,10 @@ try
     builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 
     // مرحله‌ی ۲: تعیین تم صفحه (مرحله‌ی ۱۱ بر پایه‌ی رده‌ی سنی می‌شود)
-    builder.Services.AddSingleton<IThemeResolver, ThemeResolver>();
+    // مرحله‌ی ۱۱: تم به رده‌ی سنی وابسته است (دیتابیس/کوکی) پس Scoped شد
+    // builder.Services.AddSingleton<IThemeResolver, ThemeResolver>();
+    builder.Services.AddScoped<IAgeContextAccessor, AgeContextAccessor>();
+    builder.Services.AddScoped<IThemeResolver, ThemeResolver>();
 
     var connectionString = builder.Configuration.GetConnectionString("Default");
     if (string.IsNullOrWhiteSpace(connectionString))

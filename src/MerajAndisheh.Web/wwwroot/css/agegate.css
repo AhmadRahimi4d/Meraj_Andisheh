@@ -1,0 +1,111 @@
+/* agegate.css — دروازه‌ی سن و منوی تغییر رده‌ی سنی (مرحله‌ی ۱۱). فقط از توکن‌های تم استفاده می‌کند. */
+
+/* وقتی دروازه باز است صفحه‌ی پشت آن اسکرول نمی‌شود */
+html.age-gate-open { overflow: hidden; }
+
+.age-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: rgb(0 0 0 / 0.65);
+  overflow-y: auto;
+}
+
+.age-gate__panel {
+  width: min(100%, 40rem);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: var(--space-8);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.age-gate__title { margin: 0 0 var(--space-2); font-size: 1.5rem; }
+.age-gate__text { margin: 0 0 var(--space-6); color: var(--color-muted); }
+
+.age-gate__options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.age-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  font: inherit;
+  text-align: start;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 2px solid var(--color-control-border);
+  border-radius: var(--radius-card);
+  cursor: pointer;
+}
+
+.age-card:hover { border-color: var(--color-primary); }
+.age-card:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.age-card__name { font-size: 1.15rem; font-weight: 700; }
+.age-card__range { color: var(--color-muted); font-size: 0.9rem; }
+
+.age-gate__footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.age-gate__hint { margin: 0; color: var(--color-muted); font-size: 0.85rem; }
+
+/* ---------- منوی کشویی هدر ---------- */
+.age-switch { position: relative; }
+.age-switch__summary { list-style: none; cursor: pointer; }
+.age-switch__summary::-webkit-details-marker { display: none; }
+
+.age-switch__menu {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + var(--space-1));
+  z-index: 60;
+  min-width: 12rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-card);
+}
+
+.age-switch__title { margin: 0; padding: var(--space-1) var(--space-2); color: var(--color-muted); font-size: 0.8rem; }
+
+.age-switch__item {
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  text-align: start;
+  color: var(--color-text);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.age-switch__item:hover { background: color-mix(in srgb, var(--color-primary) 12%, transparent); }
+.age-switch__item:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.age-switch__item[aria-current="true"] { font-weight: 700; border-inline-start: 3px solid var(--color-primary); }
+
+@media (max-width: 30rem) {
+  .age-gate__options { grid-template-columns: 1fr; }
+  .age-gate__panel { padding: var(--space-6); }
+}

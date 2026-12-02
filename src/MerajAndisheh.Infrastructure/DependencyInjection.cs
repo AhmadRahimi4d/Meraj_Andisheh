@@ -1,4 +1,5 @@
 using MerajAndisheh.Core.Abstractions;
+using MerajAndisheh.Infrastructure.AgeGroups;
 using MerajAndisheh.Infrastructure.Data;
 using MerajAndisheh.Infrastructure.Messaging;
 using MerajAndisheh.Infrastructure.Otp;
@@ -18,6 +19,9 @@ public static class DependencyInjection
 
         services.AddDbContext<AppDbContext>(options => options.UseSqlServer(connectionString));
         services.AddSingleton<IClock, SystemClock>();
+
+        // مرحله‌ی ۱۱: فهرست رده‌های سنی فعال (کوتاه‌مدت در حافظه؛ با ویرایش رده باطل می‌شود)
+        services.AddSingleton<IAgeGroupCatalog, AgeGroupCatalog>();
 
         // مرحله‌ی ۴: نسخه‌ی Dev ایمیل (نوشتن در لاگ). مرحله‌ی ۲۲ با SMTP جایگزین می‌شود.
         services.AddSingleton<IEmailSender, LogEmailSender>();
