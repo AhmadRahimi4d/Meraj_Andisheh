@@ -1743,4 +1743,127 @@
   <data name="AgeSwitch.MenuLabel" xml:space="preserve">
     <value>تغییر رده‌ی سنی</value>
   </data>
+  <data name="Browse.Title" xml:space="preserve">
+    <value>بانک محتوا</value>
+  </data>
+  <data name="Browse.SearchTitle" xml:space="preserve">
+    <value>نتایج جستجو</value>
+  </data>
+  <data name="Browse.Breadcrumb.Label" xml:space="preserve">
+    <value>مسیر صفحه</value>
+  </data>
+  <data name="Browse.ResultCount" xml:space="preserve">
+    <value>{0} محتوا پیدا شد</value>
+  </data>
+  <data name="Browse.Empty.Title" xml:space="preserve">
+    <value>محتوایی پیدا نشد</value>
+  </data>
+  <data name="Browse.Empty.Text" xml:space="preserve">
+    <value>عبارت جستجو یا فیلترها را تغییر دهید، یا همه‌ی فیلترها را پاک کنید.</value>
+  </data>
+  <data name="Browse.Filters.Toggle" xml:space="preserve">
+    <value>فیلترها</value>
+  </data>
+  <data name="Browse.Filters.Search" xml:space="preserve">
+    <value>جستجو در محتوا</value>
+  </data>
+  <data name="Browse.Filters.Topic" xml:space="preserve">
+    <value>موضوع</value>
+  </data>
+  <data name="Browse.Filters.Format" xml:space="preserve">
+    <value>قالب</value>
+  </data>
+  <data name="Browse.Filters.Impact" xml:space="preserve">
+    <value>میزان اثرگذاری</value>
+  </data>
+  <data name="Browse.Filters.Tag" xml:space="preserve">
+    <value>برچسب</value>
+  </data>
+  <data name="Browse.Filters.Person" xml:space="preserve">
+    <value>شخصیت</value>
+  </data>
+  <data name="Browse.Filters.Age" xml:space="preserve">
+    <value>رده‌ی سنی</value>
+  </data>
+  <data name="Browse.Filters.InnerSearch" xml:space="preserve">
+    <value>جستجو در این فهرست</value>
+  </data>
+  <data name="Browse.Filters.Apply" xml:space="preserve">
+    <value>اعمال فیلترها</value>
+  </data>
+  <data name="Browse.Filters.Clear" xml:space="preserve">
+    <value>پاک کردن همه</value>
+  </data>
+  <data name="Browse.Sort.Label" xml:space="preserve">
+    <value>ترتیب</value>
+  </data>
+  <data name="Browse.Sort.Newest" xml:space="preserve">
+    <value>تازه‌ترین</value>
+  </data>
+  <data name="Browse.Sort.MostViewed" xml:space="preserve">
+    <value>پربازدیدترین</value>
+  </data>
+  <data name="Browse.Sort.MostLiked" xml:space="preserve">
+    <value>پرلایک‌ترین</value>
+  </data>
+  <data name="Browse.Chips.Label" xml:space="preserve">
+    <value>فیلترهای فعال</value>
+  </data>
+  <data name="Browse.Chip.Query" xml:space="preserve">
+    <value>جستجو: {0}</value>
+  </data>
+  <data name="Browse.Chip.Topic" xml:space="preserve">
+    <value>موضوع: {0}</value>
+  </data>
+  <data name="Browse.Chip.Tag" xml:space="preserve">
+    <value>برچسب: {0}</value>
+  </data>
+  <data name="Browse.Chip.Person" xml:space="preserve">
+    <value>شخصیت: {0}</value>
+  </data>
+  <data name="Browse.Chip.Format" xml:space="preserve">
+    <value>قالب: {0}</value>
+  </data>
+  <data name="Browse.Chip.Impact" xml:space="preserve">
+    <value>اثرگذاری: {0}</value>
+  </data>
+  <data name="Browse.Chip.Age" xml:space="preserve">
+    <value>رده‌ی سنی: {0}</value>
+  </data>
+  <data name="Browse.Chip.Remove" xml:space="preserve">
+    <value>حذف فیلتر {0}</value>
+  </data>
+  <data name="Browse.Card.Minutes" xml:space="preserve">
+    <value>{0} دقیقه</value>
+  </data>
+  <data name="Browse.Pager.Label" xml:space="preserve">
+    <value>صفحه‌بندی</value>
+  </data>
+  <data name="Browse.Pager.Prev" xml:space="preserve">
+    <value>قبلی</value>
+  </data>
+  <data name="Browse.Pager.Next" xml:space="preserve">
+    <value>بعدی</value>
+  </data>
+  <data name="Browse.Pager.Page" xml:space="preserve">
+    <value>صفحه‌ی {0}</value>
+  </data>
+  <data name="Mega.All" xml:space="preserve">
+    <value>همه‌ی محتواها</value>
+  </data>
+  <data name="Mega.Empty" xml:space="preserve">
+    <value>هنوز موضوعی ثبت نشده است.</value>
+  </data>
+  <data name="Suggest.Label" xml:space="preserve">
+    <value>پیشنهادهای جستجو</value>
+  </data>
+  <data name="Suggest.Content" xml:space="preserve">
+    <value>محتوا</value>
+  </data>
+  <data name="Suggest.Topic" xml:space="preserve">
+    <value>موضوع</value>
+  </data>
+  <data name="Suggest.Person" xml:space="preserve">
+    <value>شخصیت</value>
+  </data>
 </root>

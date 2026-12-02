@@ -1,0 +1,144 @@
+/* browse.css — بانک محتوا، فیلتر، کارت‌ها، صفحه‌بندی، پیشنهاد زنده‌ی جستجو و مگامنوی موضوعات (مرحله‌ی ۱۲).
+   فقط از توکن‌های تم استفاده می‌کند. */
+
+/* ---------- چیدمان: ستون فیلتر ۲۵٪، شبکه ۷۵٪ ---------- */
+.browse {
+  display: grid;
+  grid-template-columns: minmax(14rem, 25%) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.browse__count { margin: 0 0 var(--space-4); color: var(--color-muted); }
+
+.browse__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.browse__chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-width: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.browse__sort { display: flex; align-items: center; gap: var(--space-2); margin-inline-start: auto; }
+.browse__sort .field__input { width: auto; }
+
+.browse__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--space-4);
+}
+
+.browse__empty {
+  padding: var(--space-8);
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.pager { margin-top: var(--space-6); }
+
+/* ---------- کارت محتوا ---------- */
+.content-card { min-width: 0; }
+.content-card__media { display: block; aspect-ratio: 16 / 9; overflow: hidden; }
+.content-card__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.content-card__placeholder { display: block; width: 100%; height: 100%; }
+.content-card .card__title { overflow-wrap: anywhere; }
+.content-card__summary {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---------- ستون فیلتر ---------- */
+.filters { min-width: 0; }
+.filters__toggle { list-style: none; cursor: pointer; width: 100%; }
+.filters__toggle::-webkit-details-marker { display: none; }
+
+.filters__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.filter-group { border-top: 1px solid var(--color-border); padding-top: var(--space-3); }
+.filter-group__title { font-weight: 700; cursor: pointer; }
+.filter-group__search { margin-block: var(--space-2); }
+
+.filter-list, .topic-tree, .topic-tree__children { list-style: none; margin: 0; padding: 0; }
+.filter-list { margin-top: var(--space-2); }
+.filter-list--scroll { max-height: 14rem; overflow-y: auto; }
+.filter-list .field, .topic-tree .field { margin-bottom: var(--space-1); }
+.topic-tree { margin-top: var(--space-2); }
+.topic-tree__children { padding-inline-start: var(--space-4); }
+.topic-tree__summary { cursor: pointer; list-style: none; }
+.topic-tree__summary::-webkit-details-marker { display: none; }
+.filters__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+/* ---------- پیشنهاد زنده‌ی جستجو (هدر) ---------- */
+.search { position: relative; }
+
+.suggest {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% + var(--space-1));
+  z-index: 70;
+  max-height: 20rem;
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--space-2);
+  list-style: none;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-card);
+}
+
+.suggest[hidden] { display: none; }
+
+.suggest__link {
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text);
+  text-decoration: none;
+  border-radius: var(--radius-control);
+}
+
+.suggest__link:hover, .suggest__link[aria-selected="true"] {
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+}
+
+.suggest__kind { min-width: 3.5rem; color: var(--color-muted); font-size: 0.8rem; }
+.suggest__title { overflow-wrap: anywhere; }
+
+/* ---------- مگامنوی موضوعات ---------- */
+.mega__group > a { font-weight: 700; }
+.mega__sub { list-style: none; margin: 0; padding-inline-start: var(--space-3); font-size: 0.92rem; }
+.mega__all { margin: var(--space-3) 0 0; }
+.mega__empty { margin: 0; color: var(--color-muted); }
+
+/* ---------- موبایل ---------- */
+@media (max-width: 48rem) {
+  .browse { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .browse__sort { margin-inline-start: 0; }
+}
+
+/* روی دسکتاپ فیلتر همیشه باز است و دکمه‌ی بازوبسته‌کردن لازم نیست */
+@media (min-width: 48.0625rem) {
+  .filters__toggle { display: none; }
+}

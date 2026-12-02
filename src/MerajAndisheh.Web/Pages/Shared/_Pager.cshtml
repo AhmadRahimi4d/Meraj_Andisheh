@@ -1,0 +1,60 @@
+@* صفحه‌بندی (مرحله‌ی ۱۲): قبلی، اولین، اطراف صفحه‌ی فعلی، آخرین، بعدی. *@
+@model MerajAndisheh.Web.Browsing.PagerModel
+@using MerajAndisheh.Core.Services
+@{
+    string Digits(int n) => PersianDate.ToPersianDigits(n.ToString());
+
+    var pages = new List<int>();
+    for (var p = 1; p <= Model.TotalPages; p++)
+    {
+        if (p == 1 || p == Model.TotalPages || Math.Abs(p - Model.Page) <= 2) pages.Add(p);
+    }
+
+    var previous = 0;
+}
+<nav class="pager" aria-label="@L["Browse.Pager.Label"]">
+    <ul class="pagination">
+        <li>
+            @if (Model.Page > 1)
+            {
+                <a href="@Model.UrlFor(Model.Page - 1)" rel="prev">@L["Browse.Pager.Prev"]</a>
+            }
+            else
+            {
+                <span aria-disabled="true">@L["Browse.Pager.Prev"]</span>
+            }
+        </li>
+
+        @foreach (var p in pages)
+        {
+            if (previous != 0 && p - previous > 1)
+            {
+                <li><span aria-hidden="true">…</span></li>
+            }
+
+            <li>
+                @if (p == Model.Page)
+                {
+                    <span aria-current="page">@Digits(p)</span>
+                }
+                else
+                {
+                    <a href="@Model.UrlFor(p)" aria-label="@L["Browse.Pager.Page", Digits(p)]">@Digits(p)</a>
+                }
+            </li>
+
+            previous = p;
+        }
+
+        <li>
+            @if (Model.Page < Model.TotalPages)
+            {
+                <a href="@Model.UrlFor(Model.Page + 1)" rel="next">@L["Browse.Pager.Next"]</a>
+            }
+            else
+            {
+                <span aria-disabled="true">@L["Browse.Pager.Next"]</span>
+            }
+        </li>
+    </ul>
+</nav>

@@ -1,0 +1,92 @@
+@* بانک محتوا و نتایج جستجو (مرحله‌ی ۱۲): نوار مسیر، فیلتر ۲۵٪، شبکه‌ی کارت‌ها ۷۵٪، چیپ‌ها، ترتیب و صفحه‌بندی *@
+@model MerajAndisheh.Web.Browsing.ContentBrowsePageModel
+@using MerajAndisheh.Core.Services
+@{
+    string Digits(int n) => PersianDate.ToPersianDigits(n.ToString());
+    var pager = new MerajAndisheh.Web.Browsing.PagerModel(Model.Result.Page, Model.Result.TotalPages, Model.PageUrl);
+}
+<nav aria-label="@L["Browse.Breadcrumb.Label"]">
+    <ol class="breadcrumb">
+        <li><a asp-page="/Index">@L["Nav.Home"]</a></li>
+        @if (Model.BreadcrumbTopics.Count > 0)
+        {
+            <li><a href="@Model.BasePath">@L[Model.TitleKey]</a></li>
+            @for (var i = 0; i < Model.BreadcrumbTopics.Count; i++)
+            {
+                var topic = Model.BreadcrumbTopics[i];
+                if (i == Model.BreadcrumbTopics.Count - 1)
+                {
+                    <li aria-current="page">@topic.Name</li>
+                }
+                else
+                {
+                    <li><a href="@(Model.BasePath + "?topic=" + topic.Id)">@topic.Name</a></li>
+                }
+            }
+        }
+        else
+        {
+            <li aria-current="page">@L[Model.TitleKey]</li>
+        }
+    </ol>
+</nav>
+
+<h1>@L[Model.TitleKey]</h1>
+<p class="browse__count" aria-live="polite">@L["Browse.ResultCount", Digits(Model.Result.TotalCount)]</p>
+
+<div class="browse">
+    <aside class="browse__filters">
+        <partial name="_ContentFilters" model="Model" />
+    </aside>
+
+    <section class="browse__results">
+        <div class="browse__toolbar">
+            @if (Model.Chips.Count > 0)
+            {
+                <div class="browse__chips">
+                    <ul class="chips" aria-label="@L["Browse.Chips.Label"]">
+                        @foreach (var chip in Model.Chips)
+                        {
+                            <li>
+                                <a class="tag" href="@chip.RemoveUrl" aria-label="@L["Browse.Chip.Remove", chip.Label]">@chip.Label <span aria-hidden="true">×</span></a>
+                            </li>
+                        }
+                    </ul>
+                    <a class="btn btn--ghost btn--sm" href="@Model.BasePath">@L["Browse.Filters.Clear"]</a>
+                </div>
+            }
+
+            <div class="browse__sort">
+                <label class="field__label" for="browse-sort">@L["Browse.Sort.Label"]</label>
+                <select id="browse-sort" class="field__input" name="sort" form="filters-form" data-auto-submit>
+                    <option value="" selected="@(Model.Criteria.Sort == ContentSortOrder.Newest)">@L["Browse.Sort.Newest"]</option>
+                    <option value="views" selected="@(Model.Criteria.Sort == ContentSortOrder.MostViewed)">@L["Browse.Sort.MostViewed"]</option>
+                    <option value="likes" selected="@(Model.Criteria.Sort == ContentSortOrder.MostLiked)">@L["Browse.Sort.MostLiked"]</option>
+                </select>
+            </div>
+        </div>
+
+        @if (Model.Result.Items.Count == 0)
+        {
+            <div class="browse__empty">
+                <h2>@L["Browse.Empty.Title"]</h2>
+                <p>@L["Browse.Empty.Text"]</p>
+                <a class="btn btn--secondary" href="@Model.BasePath">@L["Browse.Filters.Clear"]</a>
+            </div>
+        }
+        else
+        {
+            <div class="browse__grid">
+                @foreach (var row in Model.Result.Items)
+                {
+                    <partial name="_ContentCard" model="row" />
+                }
+            </div>
+
+            @if (Model.Result.TotalPages > 1)
+            {
+                <partial name="_Pager" model="pager" />
+            }
+        }
+    </section>
+</div>

@@ -1,6 +1,8 @@
 using MerajAndisheh.Core.Abstractions;
 using MerajAndisheh.Infrastructure.AgeGroups;
+using MerajAndisheh.Infrastructure.Content;
 using MerajAndisheh.Infrastructure.Data;
+using MerajAndisheh.Infrastructure.Taxonomy;
 using MerajAndisheh.Infrastructure.Messaging;
 using MerajAndisheh.Infrastructure.Otp;
 using MerajAndisheh.Infrastructure.Time;
@@ -22,6 +24,10 @@ public static class DependencyInjection
 
         // مرحله‌ی ۱۱: فهرست رده‌های سنی فعال (کوتاه‌مدت در حافظه؛ با ویرایش رده باطل می‌شود)
         services.AddSingleton<IAgeGroupCatalog, AgeGroupCatalog>();
+
+        // مرحله‌ی ۱۲: درخت موضوعات فعال (کوتاه‌مدت در حافظه؛ با ویرایش موضوع باطل می‌شود) و جستجوی بانک محتوا
+        services.AddSingleton<ITopicCatalog, TopicCatalog>();
+        services.AddScoped<IContentSearchService, ContentSearchService>();
 
         // مرحله‌ی ۴: نسخه‌ی Dev ایمیل (نوشتن در لاگ). مرحله‌ی ۲۲ با SMTP جایگزین می‌شود.
         services.AddSingleton<IEmailSender, LogEmailSender>();

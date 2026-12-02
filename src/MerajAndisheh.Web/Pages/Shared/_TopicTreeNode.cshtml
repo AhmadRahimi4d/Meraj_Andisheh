@@ -1,0 +1,34 @@
+@* یک گره‌ی درخت موضوع در فیلتر (بازگشتی). گره‌ی دارای زیرموضوع بازشونده است و اگر خودش یا نوه‌اش انتخاب شده باز می‌ماند. *@
+@model MerajAndisheh.Web.Browsing.TopicTreeNodeModel
+@{
+    var node = Model.Node;
+    var children = Model.Tree.ChildrenOf(node.Id);
+}
+<li class="topic-tree__item">
+    @if (children.Count == 0)
+    {
+        <label class="field field--check">
+            <input type="checkbox" name="topic" value="@node.Id" checked="@Model.Selected.Contains(node.Id)" />
+            <span>@node.Name</span>
+        </label>
+    }
+    else
+    {
+        var isOpen = Model.Tree.IdsWithDescendants(node.Id).Overlaps(Model.Selected);
+        <details class="topic-tree__branch" open="@(isOpen ? "open" : null)">
+            <summary class="topic-tree__summary">
+                <label class="field field--check">
+                    <input type="checkbox" name="topic" value="@node.Id" checked="@Model.Selected.Contains(node.Id)" />
+                    <span>@node.Name</span>
+                </label>
+            </summary>
+            <ul class="topic-tree__children">
+                @foreach (var child in children)
+                {
+                    var childModel = new MerajAndisheh.Web.Browsing.TopicTreeNodeModel(Model.Tree, child, Model.Selected);
+                    <partial name="_TopicTreeNode" model="childModel" />
+                }
+            </ul>
+        </details>
+    }
+</li>

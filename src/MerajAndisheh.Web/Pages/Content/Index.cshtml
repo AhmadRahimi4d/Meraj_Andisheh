@@ -1,0 +1,10 @@
+@page "/content"
+@model MerajAndisheh.Web.Pages.Content.IndexModel
+@{
+    ViewData["Title"] = L[Model.TitleKey].Value;
+}
+<partial name="_ContentBrowser" model="Model" />
+
+@section Scripts {
+    <script src="~/js/filters.js" asp-append-version="true" defer></script>
+}

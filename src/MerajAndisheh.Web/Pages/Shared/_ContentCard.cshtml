@@ -1,0 +1,30 @@
+@* کارت محتوا در بانک محتوا (مرحله‌ی ۱۲). لینک به /content/{slug} است که تا مرحله‌ی ۱۳ ۴۰۴ می‌دهد. *@
+@model MerajAndisheh.Core.Services.ContentCardRow
+@using MerajAndisheh.Core.Services
+@{
+    var url = "/content/" + Uri.EscapeDataString(Model.Slug);
+    var thumbnailUrl = StorageKeyRules.PublicUrlFor(Model.ThumbnailKey);
+}
+<article class="card content-card">
+    <a class="content-card__media" href="@url" tabindex="-1" aria-hidden="true">
+        @if (thumbnailUrl is not null)
+        {
+            <img class="content-card__img" src="@thumbnailUrl" alt="" loading="lazy" />
+        }
+        else
+        {
+            <span class="card__media content-card__placeholder"></span>
+        }
+    </a>
+    <div class="card__body">
+        <div class="card__meta">
+            <span class="badge">@L["Format." + Model.Format]</span>
+            @if (Model.ReadWatchMinutes is int minutes)
+            {
+                <span>@L["Browse.Card.Minutes", PersianDate.ToPersianDigits(minutes.ToString())]</span>
+            }
+        </div>
+        <h3 class="card__title"><a href="@url">@Model.Title</a></h3>
+        <p class="content-card__summary">@Model.Summary</p>
+    </div>
+</article>

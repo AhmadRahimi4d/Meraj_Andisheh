@@ -9,6 +9,8 @@
     // صفحه‌ی آزمایشی کامپوننت‌ها (فقط توسعه) دروازه ندارد تا تست تم‌ها با ?theme= ممکن بماند
     var showGate = age.ShowGate && !Context.Request.Path.StartsWithSegments("/dev");
     var inertAttr = showGate ? "inert" : null;
+    // مرحله‌ی ۱۲: عبارت جستجو در کادر هدر فقط روی صفحه‌ی نتایج جستجو نمایش داده می‌شود
+    var headerQuery = Context.Request.Path.StartsWithSegments("/search") ? Context.Request.Query["q"].ToString() : string.Empty;
 }
 <!DOCTYPE html>
 @* Stage 2 (commented out): <html lang="fa" dir="rtl" data-theme="Themes.Resolve(Context)"> *@
@@ -23,6 +25,7 @@
     <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/account.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/agegate.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/browse.css" asp-append-version="true" />
     @await RenderSectionAsync("Head", required: false)
 </head>
 <body>
@@ -36,7 +39,9 @@
             </a>
 
             <form class="search" role="search" action="/search" method="get">
-                <input class="field__input" type="search" name="q" placeholder="@L["Header.SearchPlaceholder"]" aria-label="@L["Common.Search"]" autocomplete="off" />
+                @* مرحله‌ی ۱۲: همین کادر با data-suggest-url پیشنهاد زنده می‌گیرد (search.js) *@
+                <input class="field__input" type="search" name="q" value="@headerQuery" placeholder="@L["Header.SearchPlaceholder"]" aria-label="@L["Common.Search"]" autocomplete="off"
+                       data-suggest-url="/api/suggest" data-label-content="@L["Suggest.Content"]" data-label-topic="@L["Suggest.Topic"]" data-label-person="@L["Suggest.Person"]" data-label-list="@L["Suggest.Label"]" />
                 <button class="btn btn--primary btn--sm" type="submit">@L["Common.Search"]</button>
             </form>
 
@@ -66,16 +71,19 @@
                 <li>
                     <button class="site-nav__link" type="button" data-menu-toggle aria-expanded="false" aria-controls="mega-menu">@L["Nav.Categories"]</button>
                     <div id="mega-menu" class="mega" hidden>
+                        @* مرحله‌ی ۱۲: مگامنو از درخت موضوعات فعال ساخته می‌شود. فهرست ثابت آزمایشی مرحله‌ی ۲ (کامنت شد):
                         <ul class="mega__list">
                             <li><a href="#">@L["Mega.Topic1"]</a></li>
                             <li><a href="#">@L["Mega.Topic2"]</a></li>
                             <li><a href="#">@L["Mega.Topic3"]</a></li>
                             <li><a href="#">@L["Mega.Topic4"]</a></li>
                         </ul>
+                        *@
+                        <partial name="_MegaMenu" />
                     </div>
                 </li>
                 <li><a class="site-nav__link" asp-page="/Index">@L["Nav.Home"]</a></li>
-                <li><a class="site-nav__link" href="#">@L["Nav.Content"]</a></li>
+                <li><a class="site-nav__link" asp-page="/Content/Index">@L["Nav.Content"]</a></li>
             </ul>
         </div>
     </nav>
@@ -95,7 +103,7 @@
                     <h2>@L["Footer.LinksTitle"]</h2>
                     <ul>
                         <li><a asp-page="/Index">@L["Nav.Home"]</a></li>
-                        <li><a href="#">@L["Nav.Content"]</a></li>
+                        <li><a asp-page="/Content/Index">@L["Nav.Content"]</a></li>
                         <li><a href="#">@L["Footer.About"]</a></li>
                     </ul>
                 </section>
@@ -119,6 +127,7 @@
 
     <script src="~/js/ui.js" asp-append-version="true" defer></script>
     <script src="~/js/age.js" asp-append-version="true" defer></script>
+    <script src="~/js/search.js" asp-append-version="true" defer></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

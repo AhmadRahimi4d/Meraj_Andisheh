@@ -1,0 +1,32 @@
+@* مگامنوی «دسته‌بندی موضوعات» از درخت موضوعات فعال (مرحله‌ی ۱۲): دو سطح (ریشه و فرزندان). *@
+@using MerajAndisheh.Core.Abstractions
+@inject ITopicCatalog Topics
+@{
+    var tree = await Topics.GetTreeAsync();
+}
+@if (tree.IsEmpty)
+{
+    <p class="mega__empty">@L["Mega.Empty"]</p>
+}
+else
+{
+    <ul class="mega__list">
+        @foreach (var root in tree.Roots)
+        {
+            var children = tree.ChildrenOf(root.Id);
+            <li class="mega__group">
+                <a class="mega__root" asp-page="/Content/Index" asp-route-topic="@root.Id">@root.Name</a>
+                @if (children.Count > 0)
+                {
+                    <ul class="mega__sub">
+                        @foreach (var child in children)
+                        {
+                            <li><a asp-page="/Content/Index" asp-route-topic="@child.Id">@child.Name</a></li>
+                        }
+                    </ul>
+                }
+            </li>
+        }
+    </ul>
+}
+<p class="mega__all"><a asp-page="/Content/Index">@L["Mega.All"]</a></p>

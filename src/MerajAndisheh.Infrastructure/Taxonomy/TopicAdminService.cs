@@ -1,3 +1,4 @@
+using MerajAndisheh.Core.Abstractions;
 using MerajAndisheh.Core.Domain.Entities;
 using MerajAndisheh.Core.Services;
 using MerajAndisheh.Infrastructure.Data;
@@ -8,9 +9,10 @@ namespace MerajAndisheh.Infrastructure.Taxonomy;
 
 /// <summary>
 /// مدیریت موضوعات درختی (taxonomy.manage): فهرست، افزودن، ویرایش، تغییر والد، ترتیب و فعال/غیرفعال.
+/// (مرحله‌ی ۱۲) بعد از هر ذخیره، درخت نگهداری‌شده‌ی سایت باطل می‌شود.
 /// قانون حذف (۶.۷): موضوعی که زیرموضوع یا محتوا دارد حذف نمی‌شود؛ فقط «غیرفعال» می‌شود.
 /// </summary>
-public sealed class TopicAdminService(AppDbContext db, ILogger<TopicAdminService> logger)
+public sealed class TopicAdminService(AppDbContext db, ILogger<TopicAdminService> logger, ITopicCatalog? catalog = null)
 {
     private const int SlugMaxLength = 150; // هم‌اندازه‌ی ستون Topic.Slug
 
@@ -128,6 +130,9 @@ public sealed class TopicAdminService(AppDbContext db, ILogger<TopicAdminService
 
         await db.SaveChangesAsync(cancellationToken);
 
+        // مرحله‌ی ۱۲: مگامنو و فیلتر موضوع بلافاصله مقدار تازه را ببینند
+        catalog?.Invalidate();
+
         logger.LogInformation("Topic {TopicId} {Action} by user {ActorId}", entity.Id, isNew ? "created" : "updated", actingUserId);
         return TaxonomyResult.Ok(entity.Id);
     }
@@ -139,6 +144,9 @@ public sealed class TopicAdminService(AppDbContext db, ILogger<TopicAdminService
 
         entity.IsActive = active;
         await db.SaveChangesAsync(cancellationToken);
+
+        // مرحله‌ی ۱۲: مگامنو و فیلتر موضوع بلافاصله مقدار تازه را ببینند
+        catalog?.Invalidate();
 
         logger.LogInformation("Topic {TopicId} {State} by user {ActorId}", id, active ? "activated" : "deactivated", actingUserId);
         return TaxonomyResult.Done;
@@ -157,6 +165,9 @@ public sealed class TopicAdminService(AppDbContext db, ILogger<TopicAdminService
 
         db.Topics.Remove(entity);
         await db.SaveChangesAsync(cancellationToken);
+
+        // مرحله‌ی ۱۲: مگامنو و فیلتر موضوع بلافاصله مقدار تازه را ببینند
+        catalog?.Invalidate();
 
         logger.LogInformation("Topic {TopicId} deleted by user {ActorId}", id, actingUserId);
         return TaxonomyResult.Done;

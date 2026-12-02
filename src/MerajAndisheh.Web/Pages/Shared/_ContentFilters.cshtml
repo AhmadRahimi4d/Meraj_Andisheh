@@ -1,0 +1,125 @@
+@* ستون فیلتر (مرحله‌ی ۱۲): فرم GET سروررندر؛ بدون JavaScript هم با دکمه‌ی «اعمال» کار می‌کند. *@
+@model MerajAndisheh.Web.Browsing.ContentBrowsePageModel
+@using MerajAndisheh.Core.Domain.Enums
+@{
+    var c = Model.Criteria;
+    var selectedTopics = c.TopicIds.ToHashSet();
+}
+<details class="filters" open>
+    <summary class="btn btn--secondary btn--sm filters__toggle">@L["Browse.Filters.Toggle"]</summary>
+
+    <form id="filters-form" class="filters__form" method="get" action="@Model.BasePath" data-auto-submit>
+        <div class="field">
+            <label class="field__label" for="filter-q">@L["Browse.Filters.Search"]</label>
+            <input id="filter-q" class="field__input" type="search" name="q" value="@c.Query" autocomplete="off" />
+        </div>
+
+        @if (!Model.Tree.IsEmpty)
+        {
+            <details class="filter-group" open>
+                <summary class="filter-group__title">@L["Browse.Filters.Topic"]</summary>
+                <ul class="topic-tree">
+                    @foreach (var root in Model.Tree.Roots)
+                    {
+                        var rootModel = new MerajAndisheh.Web.Browsing.TopicTreeNodeModel(Model.Tree, root, selectedTopics);
+                        <partial name="_TopicTreeNode" model="rootModel" />
+                    }
+                </ul>
+            </details>
+        }
+
+        <details class="filter-group" open>
+            <summary class="filter-group__title">@L["Browse.Filters.Format"]</summary>
+            <ul class="filter-list">
+                @foreach (var format in Model.AllFormats)
+                {
+                    <li>
+                        <label class="field field--check">
+                            <input type="checkbox" name="format" value="@((int)format)" checked="@c.Formats.Contains(format)" />
+                            <span>@L["Format." + format]</span>
+                        </label>
+                    </li>
+                }
+            </ul>
+        </details>
+
+        @if (Model.Options.ImpactLevels.Count > 0)
+        {
+            <details class="filter-group" open>
+                <summary class="filter-group__title">@L["Browse.Filters.Impact"]</summary>
+                <ul class="filter-list">
+                    @foreach (var impact in Model.Options.ImpactLevels)
+                    {
+                        <li>
+                            <label class="field field--check">
+                                <input type="checkbox" name="impact" value="@impact.Id" checked="@c.ImpactLevelIds.Contains(impact.Id)" />
+                                <span>@impact.Name</span>
+                            </label>
+                        </li>
+                    }
+                </ul>
+            </details>
+        }
+
+        @if (Model.Options.Tags.Count > 0)
+        {
+            <details class="filter-group" open="@(c.TagIds.Count > 0 ? "open" : null)">
+                <summary class="filter-group__title">@L["Browse.Filters.Tag"]</summary>
+                <input class="field__input filter-group__search" type="search" data-filter-search="filter-tags" placeholder="@L["Browse.Filters.InnerSearch"]" aria-label="@L["Browse.Filters.InnerSearch"]" autocomplete="off" />
+                <ul id="filter-tags" class="filter-list filter-list--scroll">
+                    @foreach (var tag in Model.Options.Tags)
+                    {
+                        <li>
+                            <label class="field field--check">
+                                <input type="checkbox" name="tag" value="@tag.Id" checked="@c.TagIds.Contains(tag.Id)" />
+                                <span>@tag.Name</span>
+                            </label>
+                        </li>
+                    }
+                </ul>
+            </details>
+        }
+
+        @if (Model.Options.People.Count > 0)
+        {
+            <details class="filter-group" open="@(c.PersonIds.Count > 0 ? "open" : null)">
+                <summary class="filter-group__title">@L["Browse.Filters.Person"]</summary>
+                <input class="field__input filter-group__search" type="search" data-filter-search="filter-people" placeholder="@L["Browse.Filters.InnerSearch"]" aria-label="@L["Browse.Filters.InnerSearch"]" autocomplete="off" />
+                <ul id="filter-people" class="filter-list filter-list--scroll">
+                    @foreach (var person in Model.Options.People)
+                    {
+                        <li>
+                            <label class="field field--check">
+                                <input type="checkbox" name="person" value="@person.Id" checked="@c.PersonIds.Contains(person.Id)" />
+                                <span>@person.Name</span>
+                            </label>
+                        </li>
+                    }
+                </ul>
+            </details>
+        }
+
+        @if (Model.AgeFilterGroups.Count > 0)
+        {
+            <details class="filter-group" open>
+                <summary class="filter-group__title">@L["Browse.Filters.Age"]</summary>
+                <ul class="filter-list">
+                    @foreach (var group in Model.AgeFilterGroups)
+                    {
+                        <li>
+                            <label class="field field--check">
+                                <input type="checkbox" name="age" value="@group.Id" checked="@c.AgeGroupIds.Contains(group.Id)" />
+                                <span>@group.Name</span>
+                            </label>
+                        </li>
+                    }
+                </ul>
+            </details>
+        }
+
+        <div class="filters__actions">
+            <button class="btn btn--primary btn--sm" type="submit">@L["Browse.Filters.Apply"]</button>
+            <a class="btn btn--ghost btn--sm" href="@Model.BasePath">@L["Browse.Filters.Clear"]</a>
+        </div>
+    </form>
+</details>

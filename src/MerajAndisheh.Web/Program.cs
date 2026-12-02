@@ -7,6 +7,7 @@ using MerajAndisheh.Infrastructure.Otp;
 using MerajAndisheh.Infrastructure.Storage;
 using MerajAndisheh.Web.AgeGate;
 using MerajAndisheh.Web.Identity;
+using MerajAndisheh.Web.Suggest;
 using MerajAndisheh.Web.Media;
 using MerajAndisheh.Web.RateLimiting;
 using MerajAndisheh.Web.Theming;
@@ -94,6 +95,10 @@ try
 
     // مرحله‌ی ۷: نشانی عمومی تصاویر (/media)؛ فایل‌های خصوصی از این مسیر داده نمی‌شوند
     app.MapMediaEndpoints();
+
+    // مرحله‌ی ۱۲: پیشنهاد زنده‌ی جستجو (/api/suggest)
+    app.MapSuggestEndpoints();
+
     app.MapRazorPages().WithStaticAssets();
 
     // فقط در توسعه: ساخت دیتابیس / اجرای Migrationها / داده‌ی اولیه / نقش‌ها و مدیر کل اولیه.
