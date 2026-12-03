@@ -1866,4 +1866,127 @@
   <data name="Suggest.Person" xml:space="preserve">
     <value>شخصیت</value>
   </data>
+  <data name="Detail.Meta.Impact" xml:space="preserve">
+    <value>اثرگذاری: {0}</value>
+  </data>
+  <data name="Detail.Meta.Published" xml:space="preserve">
+    <value>تاریخ انتشار: {0}</value>
+  </data>
+  <data name="Detail.Player.Label" xml:space="preserve">
+    <value>پخش‌کننده‌ی محتوا</value>
+  </data>
+  <data name="Detail.Video.Fallback" xml:space="preserve">
+    <value>مرورگر شما پخش این ویدیو را پشتیبانی نمی‌کند.</value>
+  </data>
+  <data name="Detail.Audio.Fallback" xml:space="preserve">
+    <value>مرورگر شما پخش این فایل صوتی را پشتیبانی نمی‌کند.</value>
+  </data>
+  <data name="Detail.Embed.Title" xml:space="preserve">
+    <value>پخش ویدیو از آپارات</value>
+  </data>
+  <data name="Detail.Embed.Source" xml:space="preserve">
+    <value>مشاهده در آپارات</value>
+  </data>
+  <data name="Detail.External.Text" xml:space="preserve">
+    <value>این محتوا در یک منبع بیرونی منتشر شده است.</value>
+  </data>
+  <data name="Detail.External.Button" xml:space="preserve">
+    <value>مشاهده در منبع</value>
+  </data>
+  <data name="Detail.File.Title" xml:space="preserve">
+    <value>فایل محتوا</value>
+  </data>
+  <data name="Detail.File.Name" xml:space="preserve">
+    <value>نام فایل</value>
+  </data>
+  <data name="Detail.File.Type" xml:space="preserve">
+    <value>نوع فایل</value>
+  </data>
+  <data name="Detail.File.Size" xml:space="preserve">
+    <value>حجم</value>
+  </data>
+  <data name="Detail.Size.Bytes" xml:space="preserve">
+    <value>{0} بایت</value>
+  </data>
+  <data name="Detail.Size.KiloBytes" xml:space="preserve">
+    <value>{0} کیلوبایت</value>
+  </data>
+  <data name="Detail.Size.MegaBytes" xml:space="preserve">
+    <value>{0} مگابایت</value>
+  </data>
+  <data name="Detail.Size.GigaBytes" xml:space="preserve">
+    <value>{0} گیگابایت</value>
+  </data>
+  <data name="Detail.Zoom.Label" xml:space="preserve">
+    <value>ابزار نمایش تصویر</value>
+  </data>
+  <data name="Detail.Zoom.In" xml:space="preserve">
+    <value>بزرگ‌نمایی</value>
+  </data>
+  <data name="Detail.Zoom.Out" xml:space="preserve">
+    <value>کوچک‌نمایی</value>
+  </data>
+  <data name="Detail.Zoom.Reset" xml:space="preserve">
+    <value>اندازه‌ی اصلی</value>
+  </data>
+  <data name="Detail.Zoom.Fullscreen" xml:space="preserve">
+    <value>تمام‌صفحه</value>
+  </data>
+  <data name="Detail.Pdf.Label" xml:space="preserve">
+    <value>ابزار نمایش PDF</value>
+  </data>
+  <data name="Detail.Pdf.Prev" xml:space="preserve">
+    <value>صفحه‌ی قبل</value>
+  </data>
+  <data name="Detail.Pdf.Next" xml:space="preserve">
+    <value>صفحه‌ی بعد</value>
+  </data>
+  <data name="Detail.Pdf.Page" xml:space="preserve">
+    <value>صفحه</value>
+  </data>
+  <data name="Detail.Pdf.Fit" xml:space="preserve">
+    <value>عرض صفحه</value>
+  </data>
+  <data name="Detail.Pdf.Loading" xml:space="preserve">
+    <value>در حال بارگذاری…</value>
+  </data>
+  <data name="Detail.Pdf.Error" xml:space="preserve">
+    <value>نمایش این فایل ممکن نشد.</value>
+  </data>
+  <data name="Detail.Sources.Title" xml:space="preserve">
+    <value>منبع و مستندات معتبر</value>
+  </data>
+  <data name="Detail.Sources.Hint" xml:space="preserve">
+    <value>این محتوا بر پایه‌ی منابع زیر تهیه شده است.</value>
+  </data>
+  <data name="Detail.Sources.Open" xml:space="preserve">
+    <value>مشاهده‌ی منبع</value>
+  </data>
+  <data name="Detail.Tags.Topics" xml:space="preserve">
+    <value>موضوعات</value>
+  </data>
+  <data name="Detail.Tags.Tags" xml:space="preserve">
+    <value>برچسب‌ها</value>
+  </data>
+  <data name="Detail.Tags.People" xml:space="preserve">
+    <value>شخصیت‌ها</value>
+  </data>
+  <data name="Detail.Share.Title" xml:space="preserve">
+    <value>اشتراک‌گذاری</value>
+  </data>
+  <data name="Detail.Share.Copy" xml:space="preserve">
+    <value>کپی لینک</value>
+  </data>
+  <data name="Detail.Share.Native" xml:space="preserve">
+    <value>اشتراک‌گذاری…</value>
+  </data>
+  <data name="Detail.Share.Copied" xml:space="preserve">
+    <value>لینک کپی شد.</value>
+  </data>
+  <data name="Detail.Share.Failed" xml:space="preserve">
+    <value>کپی لینک ممکن نشد.</value>
+  </data>
+  <data name="Detail.Related.Title" xml:space="preserve">
+    <value>محتوای مرتبط</value>
+  </data>
 </root>

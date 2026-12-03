@@ -29,6 +29,10 @@ public static class DependencyInjection
         services.AddSingleton<ITopicCatalog, TopicCatalog>();
         services.AddScoped<IContentSearchService, ContentSearchService>();
 
+        // مرحله‌ی ۱۳: صفحه‌ی جزئیات محتوا (فایل‌های قابل پخش، محتوای مرتبط) و ثبت بازدید با قاعده‌ی ۳۰ دقیقه
+        services.AddScoped<IContentDetailService, ContentDetailService>();
+        services.AddScoped<IViewTracker, ViewTracker>();
+
         // مرحله‌ی ۴: نسخه‌ی Dev ایمیل (نوشتن در لاگ). مرحله‌ی ۲۲ با SMTP جایگزین می‌شود.
         services.AddSingleton<IEmailSender, LogEmailSender>();
 

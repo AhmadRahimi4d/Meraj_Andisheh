@@ -1,0 +1,99 @@
+@* پخش‌کننده‌ی محتوا (مرحله‌ی ۱۳، جدول ۳.۵): بر اساس نوع فایل، نه نام قالب. فایل‌ها از /stream/{id} می‌آیند. *@
+@model MerajAndisheh.Web.Pages.Content.DetailModel
+@using MerajAndisheh.Core.Services
+@{
+    var player = Model.Player;
+    var title = Model.Item.Title;
+    var posterUrl = StorageKeyRules.PublicUrlFor(Model.Item.ThumbnailKey);
+    var streamUrl = "/stream/" + (player.File?.Id ?? 0);
+
+    // کارت اطلاعات فایل (نام، نوع، حجم)
+    void FileCard(ContentFileView file)
+    {
+        var (number, unit) = FileSizeRules.Describe(file.SizeBytes ?? 0);
+        <div class="filecard">
+            <h2 class="filecard__title">@L["Detail.File.Title"]</h2>
+            <dl class="filecard__list">
+                <div><dt>@L["Detail.File.Name"]</dt><dd dir="auto">@file.OriginalFileName</dd></div>
+                <div><dt>@L["Detail.File.Type"]</dt><dd dir="ltr">@(file.Extension?.ToUpperInvariant())</dd></div>
+                @if (file.SizeBytes is not null)
+                {
+                    <div><dt>@L["Detail.File.Size"]</dt><dd>@L["Detail.Size." + unit, number]</dd></div>
+                }
+            </dl>
+        </div>
+    }
+}
+
+@switch (player.Kind)
+{
+    case PlayerKind.Video:
+        <video class="player__video" controls preload="metadata" playsinline src="@streamUrl" poster="@posterUrl">@L["Detail.Video.Fallback"]</video>
+        break;
+
+    case PlayerKind.Audio:
+        <audio class="player__audio" controls preload="metadata" src="@streamUrl">@L["Detail.Audio.Fallback"]</audio>
+        break;
+
+    case PlayerKind.Image:
+        <div class="zoom" data-image-zoom data-src="@streamUrl">
+            <div class="zoom__toolbar" role="toolbar" aria-label="@L["Detail.Zoom.Label"]">
+                <button class="btn btn--secondary btn--sm" type="button" data-zoom="in">@L["Detail.Zoom.In"]</button>
+                <button class="btn btn--secondary btn--sm" type="button" data-zoom="out">@L["Detail.Zoom.Out"]</button>
+                <button class="btn btn--secondary btn--sm" type="button" data-zoom="reset">@L["Detail.Zoom.Reset"]</button>
+                <button class="btn btn--secondary btn--sm" type="button" data-zoom="fullscreen">@L["Detail.Zoom.Fullscreen"]</button>
+            </div>
+            <div class="zoom__stage" tabindex="0">
+                <img class="zoom__img" src="@streamUrl" alt="@title" draggable="false" />
+            </div>
+        </div>
+        break;
+
+    case PlayerKind.Pdf:
+        <div class="pdfv" data-pdf-viewer data-src="@streamUrl"
+             data-lib="/lib/pdfjs/pdf.min.js" data-worker="/lib/pdfjs/pdf.worker.min.js"
+             data-label-loading="@L["Detail.Pdf.Loading"]" data-label-error="@L["Detail.Pdf.Error"]">
+            <div class="pdfv__toolbar" role="toolbar" aria-label="@L["Detail.Pdf.Label"]">
+                <button class="btn btn--secondary btn--sm" type="button" data-pdf="prev">@L["Detail.Pdf.Prev"]</button>
+                <label class="pdfv__page">
+                    <span class="pdfv__pagelabel">@L["Detail.Pdf.Page"]</span>
+                    <input class="field__input pdfv__input" type="number" min="1" value="1" inputmode="numeric" data-pdf-page />
+                    <span data-pdf-total></span>
+                </label>
+                <button class="btn btn--secondary btn--sm" type="button" data-pdf="next">@L["Detail.Pdf.Next"]</button>
+                <button class="btn btn--secondary btn--sm" type="button" data-pdf="zoom-in">@L["Detail.Zoom.In"]</button>
+                <button class="btn btn--secondary btn--sm" type="button" data-pdf="zoom-out">@L["Detail.Zoom.Out"]</button>
+                <button class="btn btn--secondary btn--sm" type="button" data-pdf="fit">@L["Detail.Pdf.Fit"]</button>
+                <button class="btn btn--secondary btn--sm" type="button" data-pdf="fullscreen">@L["Detail.Zoom.Fullscreen"]</button>
+            </div>
+            <div class="pdfv__stage">
+                <canvas class="pdfv__canvas" data-pdf-canvas></canvas>
+            </div>
+            <p class="pdfv__status" role="status" data-pdf-status>@L["Detail.Pdf.Loading"]</p>
+        </div>
+        if (player.InfoFile is not null)
+        {
+            FileCard(player.InfoFile);
+        }
+        break;
+
+    case PlayerKind.Embed:
+        <div class="player__embed">
+            @* فقط آپارات با فهرست سفید (AparatEmbedRules)؛ iframe بدون دسترسی به کوکی و نشانی صفحه *@
+            <iframe src="@player.EmbedUrl" title="@L["Detail.Embed.Title"]" loading="lazy" allowfullscreen
+                    sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="no-referrer"></iframe>
+        </div>
+        <p class="player__source"><a class="btn btn--secondary btn--sm" href="@player.ExternalUrl" target="_blank" rel="noopener noreferrer nofollow">@L["Detail.Embed.Source"]</a></p>
+        break;
+
+    case PlayerKind.ExternalLink:
+        <div class="filecard">
+            <p>@L["Detail.External.Text"]</p>
+            <a class="btn btn--primary" href="@player.ExternalUrl" target="_blank" rel="noopener noreferrer nofollow">@L["Detail.External.Button"]</a>
+        </div>
+        break;
+
+    case PlayerKind.FileInfo:
+        FileCard(player.InfoFile!);
+        break;
+}

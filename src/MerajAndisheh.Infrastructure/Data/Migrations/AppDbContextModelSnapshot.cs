@@ -503,6 +503,52 @@ namespace MerajAndisheh.Infrastructure.Data.Migrations
                     b.ToTable("Topics", (string)null);
                 });
 
+            modelBuilder.Entity("MerajAndisheh.Core.Domain.Entities.ViewEvent", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<int?>("AgeGroupId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ContentId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsCounted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("OccurredAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("PrimaryTopicId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("VisitorId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AgeGroupId");
+
+                    b.HasIndex("OccurredAt");
+
+                    b.HasIndex("PrimaryTopicId");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("ContentId", "UserId", "OccurredAt");
+
+                    b.HasIndex("ContentId", "VisitorId", "OccurredAt");
+
+                    b.ToTable("ViewEvents", (string)null);
+                });
+
             modelBuilder.Entity("MerajAndisheh.Infrastructure.Identity.AppRole", b =>
                 {
                     b.Property<int>("Id")
@@ -861,6 +907,30 @@ namespace MerajAndisheh.Infrastructure.Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Parent");
+                });
+
+            modelBuilder.Entity("MerajAndisheh.Core.Domain.Entities.ViewEvent", b =>
+                {
+                    b.HasOne("MerajAndisheh.Core.Domain.Entities.AgeGroup", null)
+                        .WithMany()
+                        .HasForeignKey("AgeGroupId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("MerajAndisheh.Core.Domain.Entities.ContentItem", null)
+                        .WithMany()
+                        .HasForeignKey("ContentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("MerajAndisheh.Core.Domain.Entities.Topic", null)
+                        .WithMany()
+                        .HasForeignKey("PrimaryTopicId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("MerajAndisheh.Infrastructure.Identity.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.SetNull);
                 });
 
             modelBuilder.Entity("MerajAndisheh.Infrastructure.Identity.AppUser", b =>

@@ -39,6 +39,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
     // دسترسی همکاران بخش‌به‌بخش (مرحله‌ی ۶)
     public DbSet<StaffPermission> StaffPermissions => Set<StaffPermission>();
 
+    // ثبت بازدید محتوا (مرحله‌ی ۱۳)
+    public DbSet<ViewEvent> ViewEvents => Set<ViewEvent>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);

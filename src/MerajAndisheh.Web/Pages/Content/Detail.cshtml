@@ -1,0 +1,169 @@
+@page "/content/{slug}"
+@model MerajAndisheh.Web.Pages.Content.DetailModel
+@using MerajAndisheh.Core.Domain.Enums
+@using MerajAndisheh.Core.Services
+@{
+    var item = Model.Item;
+    ViewData["Title"] = item.Title;
+    string Digits(int n) => PersianDate.ToPersianDigits(n.ToString());
+    var player = Model.Player;
+    var needsImageZoom = player.Kind == PlayerKind.Image;
+    var needsPdf = player.Kind == PlayerKind.Pdf;
+    var hasChips = Model.Topics.Count > 0 || item.Tags.Count > 0 || item.People.Count > 0;
+}
+@section Head {
+    <link rel="stylesheet" href="~/css/detail.css" asp-append-version="true" />
+    <meta name="description" content="@item.Summary" />
+    <link rel="canonical" href="@Model.CanonicalUrl" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="@item.Title" />
+    <meta property="og:description" content="@item.Summary" />
+    <meta property="og:url" content="@Model.CanonicalUrl" />
+    <meta property="og:site_name" content="@L["App.Name"]" />
+    <meta property="og:locale" content="fa_IR" />
+    @if (Model.ImageUrl is not null)
+    {
+        <meta property="og:image" content="@Model.ImageUrl" />
+    }
+}
+
+<nav aria-label="@L["Browse.Breadcrumb.Label"]">
+    <ol class="breadcrumb">
+        <li><a asp-page="/Index">@L["Nav.Home"]</a></li>
+        <li><a asp-page="/Content/Index">@L["Browse.Title"]</a></li>
+        <li aria-current="page">@item.Title</li>
+    </ol>
+</nav>
+
+<article class="detail">
+    <header class="detail__header">
+        <div class="detail__meta">
+            <span class="badge">@L["Format." + item.Format]</span>
+            @if (item.ReadWatchMinutes is int minutes)
+            {
+                <span>@L["Browse.Card.Minutes", Digits(minutes)]</span>
+            }
+            @if (item.ImpactLevelName is not null)
+            {
+                <span>@L["Detail.Meta.Impact", item.ImpactLevelName]</span>
+            }
+            @if (item.PublishedAt is DateTime published)
+            {
+                <span>@L["Detail.Meta.Published", PersianDate.ToShortDate(published)]</span>
+            }
+        </div>
+        <h1 class="detail__title">@item.Title</h1>
+    </header>
+
+    @if (player.Kind != PlayerKind.None)
+    {
+        <section class="detail__player" aria-label="@L["Detail.Player.Label"]">
+            <partial name="_ContentPlayer" model="Model" />
+        </section>
+    }
+
+    <p class="detail__summary">@item.Summary</p>
+
+    @if (Model.SafeBody is not null)
+    {
+        <div class="detail__body">@Html.Raw(Model.SafeBody)</div>
+    }
+
+    <section class="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title" class="sources__title">@L["Detail.Sources.Title"]</h2>
+        <p class="sources__hint">@L["Detail.Sources.Hint"]</p>
+        <ol class="sources__list">
+            @foreach (var source in item.Sources)
+            {
+                <li class="sources__item">
+                    <span class="sources__name">@source.Title</span>
+                    @if (ExternalLinkRules.TryNormalize(source.Url, out var sourceUrl))
+                    {
+                        <a class="sources__link" href="@sourceUrl" target="_blank" rel="noopener noreferrer nofollow">@L["Detail.Sources.Open"]</a>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(source.Note))
+                    {
+                        <span class="sources__note">@source.Note</span>
+                    }
+                </li>
+            }
+        </ol>
+    </section>
+
+    @if (hasChips)
+    {
+        <section class="detail__chips">
+            @if (Model.Topics.Count > 0)
+            {
+                <div class="detail__chiprow">
+                    <span class="detail__chiplabel">@L["Detail.Tags.Topics"]</span>
+                    <ul class="chips">
+                        @foreach (var topic in Model.Topics)
+                        {
+                            <li><a class="tag" href="/content?topic=@topic.Id">@topic.Name</a></li>
+                        }
+                    </ul>
+                </div>
+            }
+            @if (item.Tags.Count > 0)
+            {
+                <div class="detail__chiprow">
+                    <span class="detail__chiplabel">@L["Detail.Tags.Tags"]</span>
+                    <ul class="chips">
+                        @foreach (var tag in item.Tags)
+                        {
+                            <li><a class="tag" href="/content?tag=@tag.Id">@tag.Name</a></li>
+                        }
+                    </ul>
+                </div>
+            }
+            @if (item.People.Count > 0)
+            {
+                <div class="detail__chiprow">
+                    <span class="detail__chiplabel">@L["Detail.Tags.People"]</span>
+                    <ul class="chips">
+                        @foreach (var person in item.People)
+                        {
+                            <li><a class="tag" href="/content?person=@person.Id">@person.Name</a></li>
+                        }
+                    </ul>
+                </div>
+            }
+        </section>
+    }
+
+    <section class="share" data-share data-url="@Model.CanonicalUrl" data-title="@item.Title"
+             data-msg-copied="@L["Detail.Share.Copied"]" data-msg-failed="@L["Detail.Share.Failed"]">
+        <h2 class="share__title">@L["Detail.Share.Title"]</h2>
+        <div class="share__actions">
+            <button class="btn btn--secondary btn--sm" type="button" data-share-copy>@L["Detail.Share.Copy"]</button>
+            <button class="btn btn--secondary btn--sm" type="button" data-share-native hidden>@L["Detail.Share.Native"]</button>
+        </div>
+        <p class="share__status" role="status" data-share-status></p>
+    </section>
+</article>
+
+@if (Model.Related.Count > 0)
+{
+    <section class="related" aria-labelledby="related-title">
+        <h2 id="related-title">@L["Detail.Related.Title"]</h2>
+        <div class="browse__grid">
+            @foreach (var row in Model.Related)
+            {
+                <partial name="_ContentCard" model="row" />
+            }
+        </div>
+    </section>
+}
+
+@section Scripts {
+    <script src="~/js/share.js" asp-append-version="true" defer></script>
+    @if (needsImageZoom)
+    {
+        <script src="~/js/image-zoom.js" asp-append-version="true" defer></script>
+    }
+    @if (needsPdf)
+    {
+        <script src="~/js/pdf-viewer.js" asp-append-version="true" defer></script>
+    }
+}

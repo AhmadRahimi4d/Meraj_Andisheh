@@ -89,6 +89,10 @@ public static class SampleContentSeeder
 
             if (batch.Count == 0) break;
 
+            // مرحله‌ی ۱۳: بازدیدهای ثبت‌شده‌ی این محتواها (کلید خارجی Restrict) پیش از خود محتوا پاک می‌شوند
+            var batchIds = batch.Select(c => c.Id).ToList();
+            await db.ViewEvents.Where(e => batchIds.Contains(e.ContentId)).ExecuteDeleteAsync(cancellationToken);
+
             db.ContentItems.RemoveRange(batch);
             await db.SaveChangesAsync(cancellationToken);
             db.ChangeTracker.Clear();

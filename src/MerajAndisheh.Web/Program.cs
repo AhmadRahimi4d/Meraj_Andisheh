@@ -99,6 +99,9 @@ try
     // مرحله‌ی ۱۲: پیشنهاد زنده‌ی جستجو (/api/suggest)
     app.MapSuggestEndpoints();
 
+    // مرحله‌ی ۱۳: پخش فایل خصوصی برای پخش‌کننده‌ی درون‌سایتی (/stream/{fileId})
+    app.MapStreamEndpoints();
+
     app.MapRazorPages().WithStaticAssets();
 
     // فقط در توسعه: ساخت دیتابیس / اجرای Migrationها / داده‌ی اولیه / نقش‌ها و مدیر کل اولیه.

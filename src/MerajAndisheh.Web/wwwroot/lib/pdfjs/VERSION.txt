@@ -1,0 +1,1 @@
+pdfjs-dist 4.10.38 (Apache-2.0). Files: build/pdf.min.mjs -> pdf.min.js, build/pdf.worker.min.mjs -> pdf.worker.min.js (renamed so every server sends a JavaScript MIME type).
