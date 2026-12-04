@@ -40,7 +40,7 @@ public sealed class DownloadService(AppDbContext db, IClock clock) : IDownloadSe
 
         if (row is null || !StorageKeyRules.IsValid(row.StorageKey)) return null;
 
-        var extension = StorageKeyRules.ExtensionOf(row.StorageKey);
+        var extension = StorageKeyRules.ExtensionOf(row.StorageKey) ?? string.Empty;
         var name = string.IsNullOrWhiteSpace(row.OriginalFileName) ? "download." + extension : row.OriginalFileName;
 
         return new DownloadableFile(

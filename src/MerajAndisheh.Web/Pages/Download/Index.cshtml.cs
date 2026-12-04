@@ -73,6 +73,11 @@ public class IndexModel(
         Response.Headers.XContentTypeOptions = "nosniff";
         Response.Headers.ContentSecurityPolicy = "default-src 'none'; sandbox";
 
-        return File(stream, file.MimeType, file.FileName, enableRangeProcessing: true);
+        // Range (ادامه‌ی دانلود) و Content-Disposition: attachment با نام اصلی فایل
+        return new FileStreamResult(stream, file.MimeType)
+        {
+            FileDownloadName = file.FileName,
+            EnableRangeProcessing = true
+        };
     }
 }

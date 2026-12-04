@@ -300,6 +300,47 @@ namespace MerajAndisheh.Infrastructure.Data.Migrations
                     b.ToTable("ContentTopics", (string)null);
                 });
 
+            modelBuilder.Entity("MerajAndisheh.Core.Domain.Entities.DownloadEvent", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<int?>("AgeGroupId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ContentId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("FileId")
+                        .HasColumnType("int");
+
+                    b.Property<byte>("Kind")
+                        .HasColumnType("tinyint");
+
+                    b.Property<DateTime>("OccurredAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AgeGroupId");
+
+                    b.HasIndex("FileId");
+
+                    b.HasIndex("OccurredAt");
+
+                    b.HasIndex("ContentId", "OccurredAt");
+
+                    b.HasIndex("UserId", "OccurredAt");
+
+                    b.ToTable("DownloadEvents", (string)null);
+                });
+
             modelBuilder.Entity("MerajAndisheh.Core.Domain.Entities.FeatureFlag", b =>
                 {
                     b.Property<string>("Key")
@@ -888,6 +929,30 @@ namespace MerajAndisheh.Infrastructure.Data.Migrations
                     b.Navigation("Content");
 
                     b.Navigation("Topic");
+                });
+
+            modelBuilder.Entity("MerajAndisheh.Core.Domain.Entities.DownloadEvent", b =>
+                {
+                    b.HasOne("MerajAndisheh.Core.Domain.Entities.AgeGroup", null)
+                        .WithMany()
+                        .HasForeignKey("AgeGroupId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("MerajAndisheh.Core.Domain.Entities.ContentItem", null)
+                        .WithMany()
+                        .HasForeignKey("ContentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("MerajAndisheh.Core.Domain.Entities.ContentFile", null)
+                        .WithMany()
+                        .HasForeignKey("FileId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("MerajAndisheh.Infrastructure.Identity.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.SetNull);
                 });
 
             modelBuilder.Entity("MerajAndisheh.Core.Domain.Entities.StaffPermission", b =>
