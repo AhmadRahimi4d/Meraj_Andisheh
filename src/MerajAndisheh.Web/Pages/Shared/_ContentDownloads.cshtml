@@ -1,0 +1,33 @@
+@* فایل‌های قابل دانلود (مرحله‌ی ۱۴، بخش ۳.۶): دانلود فقط برای کاربر ثبت‌نام‌شده؛ ورودنکرده به صفحه‌ی ورود می‌رود. *@
+@model MerajAndisheh.Web.Pages.Content.DetailModel
+@using MerajAndisheh.Core.Domain.Enums
+@using MerajAndisheh.Core.Services
+
+<section class="downloads" aria-labelledby="downloads-title">
+    <h2 id="downloads-title" class="downloads__title">@L["Detail.Downloads.Title"]</h2>
+    @if (!Model.IsMember)
+    {
+        <p class="downloads__hint">@L["Detail.Downloads.LoginHint"]</p>
+    }
+    <ul class="downloads__list">
+        @foreach (var file in Model.DownloadFiles)
+        {
+            var (number, unit) = FileSizeRules.Describe(file.SizeBytes ?? 0);
+            var href = Model.IsMember ? "/download/start/" + file.Id : Model.LoginUrl;
+            <li class="downloads__item">
+                <div class="downloads__info">
+                    <span class="downloads__name" dir="auto">@file.OriginalFileName</span>
+                    <span class="downloads__meta">
+                        @(file.Kind == FileKind.Main ? L["Detail.Downloads.Main"] : L["Detail.Downloads.Attachment"])
+                        · <span dir="ltr">@(file.Extension?.ToUpperInvariant())</span>
+                        @if (file.SizeBytes is not null)
+                        {
+                            <text> · @L["Detail.Size." + unit, number]</text>
+                        }
+                    </span>
+                </div>
+                <a class="btn btn--primary btn--sm" href="@href" rel="nofollow">@(Model.IsMember ? L["Detail.Downloads.Button"] : L["Detail.Downloads.LoginButton"])</a>
+            </li>
+        }
+    </ul>
+</section>

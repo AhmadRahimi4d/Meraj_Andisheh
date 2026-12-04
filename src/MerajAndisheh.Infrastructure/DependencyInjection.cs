@@ -2,6 +2,7 @@ using MerajAndisheh.Core.Abstractions;
 using MerajAndisheh.Infrastructure.AgeGroups;
 using MerajAndisheh.Infrastructure.Content;
 using MerajAndisheh.Infrastructure.Data;
+using MerajAndisheh.Infrastructure.Downloads;
 using MerajAndisheh.Infrastructure.Taxonomy;
 using MerajAndisheh.Infrastructure.Messaging;
 using MerajAndisheh.Infrastructure.Otp;
@@ -32,6 +33,10 @@ public static class DependencyInjection
         // مرحله‌ی ۱۳: صفحه‌ی جزئیات محتوا (فایل‌های قابل پخش، محتوای مرتبط) و ثبت بازدید با قاعده‌ی ۳۰ دقیقه
         services.AddScoped<IContentDetailService, ContentDetailService>();
         services.AddScoped<IViewTracker, ViewTracker>();
+
+        // مرحله‌ی ۱۴: دانلود محدود به کاربر ثبت‌نام‌شده با لینک امضاشده‌ی ۵ دقیقه‌ای
+        services.AddScoped<IDownloadService, DownloadService>();
+        services.AddScoped<IDownloadTokenService, DownloadTokenService>();
 
         // مرحله‌ی ۴: نسخه‌ی Dev ایمیل (نوشتن در لاگ). مرحله‌ی ۲۲ با SMTP جایگزین می‌شود.
         services.AddSingleton<IEmailSender, LogEmailSender>();

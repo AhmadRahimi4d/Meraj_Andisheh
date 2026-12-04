@@ -1,0 +1,14 @@
+@page "/download/{token}"
+@model MerajAndisheh.Web.Pages.Download.IndexModel
+@{
+    ViewData["Title"] = L["Download.Error.Title"];
+}
+
+<section class="detail">
+    <h1>@L["Download.Error.Title"]</h1>
+    @if (Model.ErrorKey is not null)
+    {
+        <p class="alert alert--error" role="alert">@L[Model.ErrorKey]</p>
+    }
+    <p><a class="btn btn--primary" asp-page="/Content/Index">@L["Download.Error.Back"]</a></p>
+</section>

@@ -6,6 +6,7 @@ using MerajAndisheh.Infrastructure.Identity;
 using MerajAndisheh.Infrastructure.Otp;
 using MerajAndisheh.Infrastructure.Storage;
 using MerajAndisheh.Web.AgeGate;
+using MerajAndisheh.Web.Downloads;
 using MerajAndisheh.Web.Identity;
 using MerajAndisheh.Web.Suggest;
 using MerajAndisheh.Web.Media;
@@ -101,6 +102,9 @@ try
 
     // مرحله‌ی ۱۳: پخش فایل خصوصی برای پخش‌کننده‌ی درون‌سایتی (/stream/{fileId})
     app.MapStreamEndpoints();
+
+    // مرحله‌ی ۱۴: شروع دانلود و ساخت لینک امضاشده (/download/start/{fileId})
+    app.MapDownloadEndpoints();
 
     app.MapRazorPages().WithStaticAssets();
 

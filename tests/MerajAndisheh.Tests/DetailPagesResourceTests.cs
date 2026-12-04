@@ -16,7 +16,9 @@ public class DetailPagesResourceTests
     private static readonly string[] Views =
     [
         Path.Combine("Pages", "Content", "Detail.cshtml"),
-        Path.Combine("Pages", "Shared", "_ContentPlayer.cshtml")
+        Path.Combine("Pages", "Shared", "_ContentPlayer.cshtml"),
+        Path.Combine("Pages", "Shared", "_ContentDownloads.cshtml"),
+        Path.Combine("Pages", "Download", "Index.cshtml")
     ];
 
     private static Dictionary<string, string> Resources()
@@ -61,6 +63,22 @@ public class DetailPagesResourceTests
 
         foreach (var unit in Enum.GetValues<FileSizeUnit>()) Assert.Contains("Detail.Size." + unit, keys.Keys);
     }
+
+    [Fact]
+    public void DownloadErrorKeys_UsedByThePageModel_Exist()
+    {
+        var keys = Resources();
+        var model = File.ReadAllText(Path.Combine(WebDir, "Pages", "Download", "Index.cshtml.cs"));
+        var used = Regex.Matches(model, "\"(Download\\.Error\\.[A-Za-z]+)\"").Select(m => m.Groups[1].Value).Distinct().ToList();
+
+        Assert.Contains("Download.Error.Expired", used);
+        Assert.Contains("Download.Error.WrongUser", used);
+        foreach (var key in used) Assert.Contains(key, keys.Keys);
+    }
+
+    [Fact]
+    public void DownloadEndpoints_AreMappedInProgram()
+        => Assert.Contains("MapDownloadEndpoints()", File.ReadAllText(Path.Combine(WebDir, "Program.cs")));
 
     [Fact]
     public void SourcesBoxTitle_IsTheSpecText()

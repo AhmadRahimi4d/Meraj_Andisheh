@@ -32,6 +32,15 @@ public class DetailModel(
 
     public IReadOnlyList<ContentCardRow> Related { get; private set; } = [];
 
+    /// <summary>فایل‌های دارای دکمه‌ی دانلود (فایل اصلی و پیوست‌های آپلودشده با پرچم قابل‌دانلود).</summary>
+    public IReadOnlyList<ContentFileView> DownloadFiles { get; private set; } = [];
+
+    /// <summary>کاربر ثبت‌نام‌شده؟ فقط او می‌تواند دانلود کند؛ بقیه به صفحه‌ی ورود می‌روند.</summary>
+    public bool IsMember { get; private set; }
+
+    /// <summary>صفحه‌ی ورود با بازگشت به همین محتوا.</summary>
+    public string LoginUrl { get; private set; } = string.Empty;
+
     public string CanonicalUrl { get; private set; } = string.Empty;
     public string? ImageUrl { get; private set; }
 
@@ -56,6 +65,10 @@ public class DetailModel(
             .OfType<TopicNode>()
             .OrderBy(t => t.SortOrder).ThenBy(t => t.Id)
             .ToList();
+
+        DownloadFiles = DownloadRules.DownloadableFiles(content.Files);
+        IsMember = User.GetUserId() is not null;
+        LoginUrl = "/account/login?returnUrl=" + Uri.EscapeDataString("/content/" + Uri.EscapeDataString(content.Slug));
 
         Related = await details.GetRelatedAsync(content.Id, content.TopicIds, ageGroup, ContentDetailLimits.RelatedMax, cancellationToken);
 

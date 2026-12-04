@@ -93,6 +93,9 @@ public static class SampleContentSeeder
             var batchIds = batch.Select(c => c.Id).ToList();
             await db.ViewEvents.Where(e => batchIds.Contains(e.ContentId)).ExecuteDeleteAsync(cancellationToken);
 
+            // مرحله‌ی ۱۴: دانلودهای ثبت‌شده‌ی این محتواها هم (کلید خارجی Restrict)
+            await db.DownloadEvents.Where(e => batchIds.Contains(e.ContentId)).ExecuteDeleteAsync(cancellationToken);
+
             db.ContentItems.RemoveRange(batch);
             await db.SaveChangesAsync(cancellationToken);
             db.ChangeTracker.Clear();

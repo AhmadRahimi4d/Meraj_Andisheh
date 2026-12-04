@@ -62,6 +62,11 @@
         </section>
     }
 
+    @if (Model.DownloadFiles.Count > 0)
+    {
+        <partial name="_ContentDownloads" model="Model" />
+    }
+
     <p class="detail__summary">@item.Summary</p>
 
     @if (Model.SafeBody is not null)

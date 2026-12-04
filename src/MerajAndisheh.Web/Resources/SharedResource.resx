@@ -1989,4 +1989,34 @@
   <data name="Detail.Related.Title" xml:space="preserve">
     <value>محتوای مرتبط</value>
   </data>
+  <data name="Detail.Downloads.Title" xml:space="preserve">
+    <value>فایل‌های قابل دانلود</value>
+  </data>
+  <data name="Detail.Downloads.Button" xml:space="preserve">
+    <value>دانلود</value>
+  </data>
+  <data name="Detail.Downloads.LoginHint" xml:space="preserve">
+    <value>برای دانلود فایل‌ها باید وارد حساب کاربری خود شوید.</value>
+  </data>
+  <data name="Detail.Downloads.LoginButton" xml:space="preserve">
+    <value>ورود برای دانلود</value>
+  </data>
+  <data name="Detail.Downloads.Main" xml:space="preserve">
+    <value>فایل اصلی</value>
+  </data>
+  <data name="Detail.Downloads.Attachment" xml:space="preserve">
+    <value>پیوست</value>
+  </data>
+  <data name="Download.Error.Title" xml:space="preserve">
+    <value>دانلود فایل</value>
+  </data>
+  <data name="Download.Error.Expired" xml:space="preserve">
+    <value>لینک دانلود منقضی شده است. به صفحه‌ی محتوا برگردید و دوباره روی دانلود بزنید.</value>
+  </data>
+  <data name="Download.Error.WrongUser" xml:space="preserve">
+    <value>این لینک برای حساب کاربری دیگری ساخته شده است.</value>
+  </data>
+  <data name="Download.Error.Back" xml:space="preserve">
+    <value>بازگشت به بانک محتوا</value>
+  </data>
 </root>

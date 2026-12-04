@@ -42,6 +42,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
     // ثبت بازدید محتوا (مرحله‌ی ۱۳)
     public DbSet<ViewEvent> ViewEvents => Set<ViewEvent>();
 
+    // ثبت دانلود فایل (مرحله‌ی ۱۴)
+    public DbSet<DownloadEvent> DownloadEvents => Set<DownloadEvent>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
