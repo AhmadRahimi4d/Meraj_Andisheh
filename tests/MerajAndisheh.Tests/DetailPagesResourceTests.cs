@@ -18,7 +18,9 @@ public class DetailPagesResourceTests
         Path.Combine("Pages", "Content", "Detail.cshtml"),
         Path.Combine("Pages", "Shared", "_ContentPlayer.cshtml"),
         Path.Combine("Pages", "Shared", "_ContentDownloads.cshtml"),
-        Path.Combine("Pages", "Download", "Index.cshtml")
+        Path.Combine("Pages", "Download", "Index.cshtml"),
+        Path.Combine("Pages", "Shared", "_ContentReactions.cshtml"),
+        Path.Combine("Pages", "Account", "Profile.cshtml")
     ];
 
     private static Dictionary<string, string> Resources()
@@ -75,6 +77,22 @@ public class DetailPagesResourceTests
         Assert.Contains("Download.Error.WrongUser", used);
         foreach (var key in used) Assert.Contains(key, keys.Keys);
     }
+
+    [Fact]
+    public void ProfilePageModel_ResourceKeys_Exist()
+    {
+        var keys = Resources();
+        var model = File.ReadAllText(Path.Combine(WebDir, "Pages", "Account", "Profile.cshtml.cs"));
+        var used = Regex.Matches(model, "\"((?:Profile|Detail\\.Reactions)\\.[A-Za-z.]+)\"").Select(m => m.Groups[1].Value).Distinct().ToList();
+
+        Assert.Contains("Profile.Saved", used);
+        Assert.Contains("Profile.Delete.NotAllowed", used);
+        foreach (var key in used) Assert.Contains(key, keys.Keys);
+    }
+
+    [Fact]
+    public void Header_LinksToTheProfileFavorites()
+        => Assert.Contains("/account/profile#favorites", File.ReadAllText(Path.Combine(WebDir, "Pages", "Shared", "_Layout.cshtml")));
 
     [Fact]
     public void DownloadEndpoints_AreMappedInProgram()

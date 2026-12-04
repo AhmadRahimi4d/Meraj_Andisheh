@@ -65,6 +65,26 @@ namespace MerajAndisheh.Infrastructure.Data.Migrations
                     b.ToTable("AgeGroups", (string)null);
                 });
 
+            modelBuilder.Entity("MerajAndisheh.Core.Domain.Entities.Bookmark", b =>
+                {
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ContentId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("UserId", "ContentId");
+
+                    b.HasIndex("ContentId");
+
+                    b.HasIndex("UserId", "CreatedAt");
+
+                    b.ToTable("Bookmarks", (string)null);
+                });
+
             modelBuilder.Entity("MerajAndisheh.Core.Domain.Entities.ContentAgeGroup", b =>
                 {
                     b.Property<int>("ContentId")
@@ -374,6 +394,24 @@ namespace MerajAndisheh.Infrastructure.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("ImpactLevels", (string)null);
+                });
+
+            modelBuilder.Entity("MerajAndisheh.Core.Domain.Entities.Like", b =>
+                {
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ContentId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("UserId", "ContentId");
+
+                    b.HasIndex("ContentId");
+
+                    b.ToTable("Likes", (string)null);
                 });
 
             modelBuilder.Entity("MerajAndisheh.Core.Domain.Entities.OtpCode", b =>
@@ -821,6 +859,21 @@ namespace MerajAndisheh.Infrastructure.Data.Migrations
                     b.ToTable("AppUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("MerajAndisheh.Core.Domain.Entities.Bookmark", b =>
+                {
+                    b.HasOne("MerajAndisheh.Core.Domain.Entities.ContentItem", null)
+                        .WithMany()
+                        .HasForeignKey("ContentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MerajAndisheh.Infrastructure.Identity.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("MerajAndisheh.Core.Domain.Entities.ContentAgeGroup", b =>
                 {
                     b.HasOne("MerajAndisheh.Core.Domain.Entities.AgeGroup", "AgeGroup")
@@ -953,6 +1006,21 @@ namespace MerajAndisheh.Infrastructure.Data.Migrations
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.SetNull);
+                });
+
+            modelBuilder.Entity("MerajAndisheh.Core.Domain.Entities.Like", b =>
+                {
+                    b.HasOne("MerajAndisheh.Core.Domain.Entities.ContentItem", null)
+                        .WithMany()
+                        .HasForeignKey("ContentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MerajAndisheh.Infrastructure.Identity.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("MerajAndisheh.Core.Domain.Entities.StaffPermission", b =>

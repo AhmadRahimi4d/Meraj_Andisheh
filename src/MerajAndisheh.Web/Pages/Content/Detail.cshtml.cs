@@ -18,6 +18,7 @@ public class DetailModel(
     ITopicCatalog topicCatalog,
     IContentDetailService details,
     IViewTracker viewTracker,
+    IContentReactionService reactions,
     IContentHtmlSanitizer sanitizer,
     ILogger<DetailModel> logger) : PageModel
 {
@@ -37,6 +38,9 @@ public class DetailModel(
 
     /// <summary>کاربر ثبت‌نام‌شده؟ فقط او می‌تواند دانلود کند؛ بقیه به صفحه‌ی ورود می‌روند.</summary>
     public bool IsMember { get; private set; }
+
+    /// <summary>لایک و علاقه‌مندیِ این بازدیدکننده + شمارنده‌ی لایک (مرحله‌ی ۱۵).</summary>
+    public ReactionState Reactions { get; private set; } = new(false, false, 0);
 
     /// <summary>صفحه‌ی ورود با بازگشت به همین محتوا.</summary>
     public string LoginUrl { get; private set; } = string.Empty;
@@ -70,6 +74,8 @@ public class DetailModel(
         IsMember = User.GetUserId() is not null;
         LoginUrl = "/account/login?returnUrl=" + Uri.EscapeDataString("/content/" + Uri.EscapeDataString(content.Slug));
 
+        Reactions = await reactions.GetStateAsync(User.GetUserId(), content.Id, cancellationToken);
+
         Related = await details.GetRelatedAsync(content.Id, content.TopicIds, ageGroup, ContentDetailLimits.RelatedMax, cancellationToken);
 
         var origin = $"{Request.Scheme}://{Request.Host}";
@@ -83,6 +89,41 @@ public class DetailModel(
         }
 
         return Page();
+    }
+
+    /// <summary>لایک (فرم POST؛ با fetch جواب JSON می‌گیرد، بدون جاوااسکریپت به همین صفحه برمی‌گردد).</summary>
+    public Task<IActionResult> OnPostLikeAsync(string slug, CancellationToken cancellationToken) => ReactAsync(slug, like: true, cancellationToken);
+
+    /// <summary>علاقه‌مندی (همان رفتار لایک).</summary>
+    public Task<IActionResult> OnPostBookmarkAsync(string slug, CancellationToken cancellationToken) => ReactAsync(slug, like: false, cancellationToken);
+
+    private async Task<IActionResult> ReactAsync(string slug, bool like, CancellationToken cancellationToken)
+    {
+        var ajax = Request.Headers["X-Requested-With"] == "fetch";
+
+        var userId = User.GetUserId();
+        if (userId is null) return ajax ? Unauthorized() : Challenge();
+
+        var age = await ageContexts.GetAsync(HttpContext);
+        var ageGroup = age.Current ?? AgeGroupDefaults.Neutral;
+
+        object payload;
+        if (like)
+        {
+            var result = await reactions.ToggleLikeAsync(userId.Value, slug, ageGroup, cancellationToken);
+            if (result is null) return NotFound();
+
+            payload = new { on = result.IsOn, count = result.LikeCount, countText = PersianDate.ToPersianDigits(result.LikeCount.ToString()) };
+        }
+        else
+        {
+            var on = await reactions.ToggleBookmarkAsync(userId.Value, slug, ageGroup, cancellationToken);
+            if (on is null) return NotFound();
+
+            payload = new { on = on.Value };
+        }
+
+        return ajax ? new JsonResult(payload) : RedirectToPage(new { slug });
     }
 
     private async Task TrackViewAsync(ContentDetail content, TopicTree tree, AgeContext age, CancellationToken cancellationToken)

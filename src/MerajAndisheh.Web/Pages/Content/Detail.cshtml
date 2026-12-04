@@ -69,6 +69,8 @@
 
     <p class="detail__summary">@item.Summary</p>
 
+    <partial name="_ContentReactions" model="Model" />
+
     @if (Model.SafeBody is not null)
     {
         <div class="detail__body">@Html.Raw(Model.SafeBody)</div>
@@ -163,6 +165,10 @@
 
 @section Scripts {
     <script src="~/js/share.js" asp-append-version="true" defer></script>
+    @if (Model.IsMember)
+    {
+        <script src="~/js/reactions.js" asp-append-version="true" defer></script>
+    }
     @if (needsImageZoom)
     {
         <script src="~/js/image-zoom.js" asp-append-version="true" defer></script>

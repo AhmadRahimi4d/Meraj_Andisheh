@@ -1,0 +1,140 @@
+@page "/account/profile"
+@model MerajAndisheh.Web.Pages.Account.ProfileModel
+@using MerajAndisheh.Core.Domain
+@using MerajAndisheh.Core.Services
+@{
+    ViewData["Title"] = L["Profile.Title"].Value;
+}
+@section Head {
+    <link rel="stylesheet" href="~/css/profile.css" asp-append-version="true" />
+}
+
+<section class="profile">
+    <h1>@L["Profile.Title"]</h1>
+
+    @if (Model.SuccessKey is not null)
+    {
+        <div class="alert alert--success" role="status"><span>@L[Model.SuccessKey]</span></div>
+    }
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div asp-validation-summary="All" class="alert alert--danger" role="alert"></div>
+    }
+
+    <nav class="profile__nav" aria-label="@L["Profile.Nav"]">
+        <a href="#details">@L["Profile.Details.Title"]</a>
+        <a href="#favorites">@L["Profile.Favorites.Title"]</a>
+        <a href="#downloads">@L["Profile.Downloads.Title"]</a>
+        @if (Model.CanDelete)
+        {
+            <a href="#delete">@L["Profile.Delete.Title"]</a>
+        }
+    </nav>
+
+    <section id="details" class="profile__section" aria-labelledby="details-title">
+        <h2 id="details-title">@L["Profile.Details.Title"]</h2>
+        <form method="post" asp-page-handler="details" novalidate class="profile__form">
+            <div class="field">
+                <label class="field__label" asp-for="Input.DisplayName">@L["Account.Register.DisplayName"]</label>
+                <input class="field__input" asp-for="Input.DisplayName" maxlength="@AccountRules.DisplayNameMaxLength" autocomplete="nickname" />
+                <span class="field__help">@L["Account.Register.DisplayNameHelp"]</span>
+            </div>
+            <div class="field">
+                <label class="field__label" asp-for="Input.AgeGroupId">@L["Account.Register.AgeGroup"]</label>
+                <select class="field__input" asp-for="Input.AgeGroupId" asp-items="Model.AgeGroups">
+                    <option value="">@L["Account.Register.AgeGroupPlaceholder"]</option>
+                </select>
+            </div>
+            <button class="btn btn--primary" type="submit">@L["Profile.Details.Submit"]</button>
+        </form>
+
+        @if (Model.HasPassword)
+        {
+            <p class="profile__link"><a asp-page="/Account/ChangePassword">@L["Profile.ChangePassword"]</a></p>
+        }
+    </section>
+
+    @* مرحله‌ی ۲۰ (شخصی‌سازی): کلید روشن/خاموش «پیشنهادهای شما» و دکمه‌ی «پاک‌کردن سابقه‌ی پیشنهادها» همین‌جا اضافه می‌شود. *@
+    @* مرحله‌ی ۱۷ (درخواست محتوا): بخش «درخواست‌های من» همین‌جا اضافه می‌شود. *@
+
+    <section id="favorites" class="profile__section" aria-labelledby="favorites-title">
+        <h2 id="favorites-title">@L["Profile.Favorites.Title"]</h2>
+        @if (Model.Favorites.Count == 0)
+        {
+            <p class="profile__empty">@L["Profile.Favorites.Empty"]</p>
+        }
+        else
+        {
+            <div class="browse__grid">
+                @foreach (var row in Model.Favorites)
+                {
+                    <div class="profile__favorite">
+                        <partial name="_ContentCard" model="row" />
+                        <form method="post" asp-page-handler="removeBookmark">
+                            <input type="hidden" name="contentId" value="@row.Id" />
+                            <button class="btn btn--secondary btn--sm" type="submit">@L["Profile.Favorites.Remove"]</button>
+                        </form>
+                    </div>
+                }
+            </div>
+        }
+    </section>
+
+    <section id="downloads" class="profile__section" aria-labelledby="downloads-title">
+        <h2 id="downloads-title">@L["Profile.Downloads.Title"]</h2>
+        @if (Model.Downloads.Count == 0)
+        {
+            <p class="profile__empty">@L["Profile.Downloads.Empty"]</p>
+        }
+        else
+        {
+            <ul class="profile__history">
+                @foreach (var row in Model.Downloads)
+                {
+                    <li>
+                        @if (row.ContentSlug is not null)
+                        {
+                            <a href="/content/@Uri.EscapeDataString(row.ContentSlug)">@row.ContentTitle</a>
+                        }
+                        else
+                        {
+                            <span>@row.ContentTitle</span>
+                        }
+                        <span class="profile__meta">
+                            @if (row.FileName is not null)
+                            {
+                                <span dir="auto">@row.FileName</span>
+                                <text> · </text>
+                            }
+                            @PersianDate.ToShortDate(row.OccurredAt)
+                        </span>
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+
+    @if (Model.CanDelete)
+    {
+        <section id="delete" class="profile__section profile__danger" aria-labelledby="delete-title">
+            <h2 id="delete-title">@L["Profile.Delete.Title"]</h2>
+            <p>@L["Profile.Delete.Warning"]</p>
+            <form method="post" asp-page-handler="delete" novalidate class="profile__form">
+                <div class="field">
+                    @if (Model.HasPassword)
+                    {
+                        <label class="field__label" asp-for="Delete.Confirmation">@L["Profile.Delete.PasswordLabel"]</label>
+                        <input class="field__input" asp-for="Delete.Confirmation" type="password" autocomplete="current-password" />
+                    }
+                    else
+                    {
+                        <label class="field__label" asp-for="Delete.Confirmation">@L["Profile.Delete.NameLabel"]</label>
+                        <input class="field__input" asp-for="Delete.Confirmation" maxlength="@AccountRules.DisplayNameMaxLength" autocomplete="off" />
+                    }
+                </div>
+                <button class="btn btn--danger" type="submit">@L["Profile.Delete.Submit"]</button>
+            </form>
+        </section>
+    }
+</section>

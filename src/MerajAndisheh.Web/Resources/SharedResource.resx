@@ -2019,4 +2019,85 @@
   <data name="Download.Error.Back" xml:space="preserve">
     <value>بازگشت به بانک محتوا</value>
   </data>
+  <data name="Detail.Reactions.Label" xml:space="preserve">
+    <value>لایک و علاقه‌مندی</value>
+  </data>
+  <data name="Detail.Reactions.Like" xml:space="preserve">
+    <value>پسندیدم</value>
+  </data>
+  <data name="Detail.Reactions.Bookmark" xml:space="preserve">
+    <value>علاقه‌مندی</value>
+  </data>
+  <data name="Detail.Reactions.LikeAdded" xml:space="preserve">
+    <value>لایک شد.</value>
+  </data>
+  <data name="Detail.Reactions.LikeRemoved" xml:space="preserve">
+    <value>لایک برداشته شد.</value>
+  </data>
+  <data name="Detail.Reactions.BookmarkAdded" xml:space="preserve">
+    <value>به علاقه‌مندی‌ها اضافه شد.</value>
+  </data>
+  <data name="Detail.Reactions.BookmarkRemoved" xml:space="preserve">
+    <value>از علاقه‌مندی‌ها برداشته شد.</value>
+  </data>
+  <data name="Detail.Reactions.Error" xml:space="preserve">
+    <value>ثبت نشد. دوباره تلاش کنید.</value>
+  </data>
+  <data name="Profile.Title" xml:space="preserve">
+    <value>حساب کاربری من</value>
+  </data>
+  <data name="Profile.Nav" xml:space="preserve">
+    <value>بخش‌های پروفایل</value>
+  </data>
+  <data name="Profile.Details.Title" xml:space="preserve">
+    <value>مشخصات</value>
+  </data>
+  <data name="Profile.Details.Submit" xml:space="preserve">
+    <value>ذخیره‌ی تغییرات</value>
+  </data>
+  <data name="Profile.Saved" xml:space="preserve">
+    <value>تغییرات ذخیره شد.</value>
+  </data>
+  <data name="Profile.ChangePassword" xml:space="preserve">
+    <value>تغییر رمز عبور</value>
+  </data>
+  <data name="Profile.Favorites.Title" xml:space="preserve">
+    <value>علاقه‌مندی‌ها</value>
+  </data>
+  <data name="Profile.Favorites.Empty" xml:space="preserve">
+    <value>هنوز محتوایی را به علاقه‌مندی‌ها اضافه نکرده‌اید.</value>
+  </data>
+  <data name="Profile.Favorites.Remove" xml:space="preserve">
+    <value>حذف از علاقه‌مندی‌ها</value>
+  </data>
+  <data name="Profile.Downloads.Title" xml:space="preserve">
+    <value>تاریخچه‌ی دانلودها</value>
+  </data>
+  <data name="Profile.Downloads.Empty" xml:space="preserve">
+    <value>هنوز فایلی دانلود نکرده‌اید.</value>
+  </data>
+  <data name="Profile.Delete.Title" xml:space="preserve">
+    <value>حذف حساب</value>
+  </data>
+  <data name="Profile.Delete.Warning" xml:space="preserve">
+    <value>با حذف حساب، لایک‌ها و علاقه‌مندی‌های شما پاک می‌شود و این کار برگشت‌پذیر نیست. نظرهای قبلی شما با نام «کاربر حذف‌شده» می‌ماند.</value>
+  </data>
+  <data name="Profile.Delete.PasswordLabel" xml:space="preserve">
+    <value>برای تأیید، رمز عبور خود را وارد کنید</value>
+  </data>
+  <data name="Profile.Delete.NameLabel" xml:space="preserve">
+    <value>برای تأیید، نام نمایشی خود را دقیقاً بنویسید</value>
+  </data>
+  <data name="Profile.Delete.Submit" xml:space="preserve">
+    <value>حذف دائمی حساب</value>
+  </data>
+  <data name="Profile.Delete.WrongPassword" xml:space="preserve">
+    <value>رمز عبور درست نیست.</value>
+  </data>
+  <data name="Profile.Delete.WrongName" xml:space="preserve">
+    <value>نام نمایشی با حساب شما یکی نیست.</value>
+  </data>
+  <data name="Profile.Delete.NotAllowed" xml:space="preserve">
+    <value>حساب همکار و مدیر کل از اینجا حذف نمی‌شود.</value>
+  </data>
 </root>

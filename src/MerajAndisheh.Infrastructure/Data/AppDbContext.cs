@@ -45,6 +45,10 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
     // ثبت دانلود فایل (مرحله‌ی ۱۴)
     public DbSet<DownloadEvent> DownloadEvents => Set<DownloadEvent>();
 
+    // لایک و علاقه‌مندی (مرحله‌ی ۱۵)
+    public DbSet<Like> Likes => Set<Like>();
+    public DbSet<Bookmark> Bookmarks => Set<Bookmark>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);

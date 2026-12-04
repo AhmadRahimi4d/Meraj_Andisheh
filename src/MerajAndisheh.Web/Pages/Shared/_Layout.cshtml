@@ -48,16 +48,18 @@
             <div class="site-header__actions">
                 @* مرحله‌ی ۱۱: به‌جای دکمه‌ی ساده‌ی مرحله‌ی ۲ (کامنت شد): <button class="btn btn--secondary btn--sm" type="button">@L["Header.AgeGroup"]</button> *@
                 <partial name="_AgeSwitch" model="age" />
-                <a class="btn btn--ghost btn--sm" href="#">@L["Header.Favorites"]</a>
+                @* Stage 15 (commented out): <a class="btn btn--ghost btn--sm" href="#">@L["Header.Favorites"]</a> *@
                 @if (User.Identity?.IsAuthenticated == true)
                 {
-                    <span class="header-user">@User.FindFirst(AppClaimTypes.DisplayName)?.Value</span>
+                    <a class="btn btn--ghost btn--sm" href="/account/profile#favorites">@L["Header.Favorites"]</a>
+                    <a class="header-user" href="/account/profile">@User.FindFirst(AppClaimTypes.DisplayName)?.Value</a>
                     <form class="inline-form" method="post" asp-page="/Account/Logout">
                         <button class="btn btn--secondary btn--sm" type="submit">@L["Header.Logout"]</button>
                     </form>
                 }
                 else
                 {
+                    <a class="btn btn--ghost btn--sm" href="/account/login?returnUrl=%2Faccount%2Fprofile%23favorites">@L["Header.Favorites"]</a>
                     <a class="btn btn--primary btn--sm" asp-page="/Account/Login">@L["Header.Login"]</a>
                 }
             </div>
