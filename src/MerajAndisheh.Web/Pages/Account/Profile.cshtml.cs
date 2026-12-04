@@ -122,15 +122,26 @@ public class ProfileModel(
             return Page();
         }
 
-        var confirmed = await users.HasPasswordAsync(user)
+        var accountHasPassword = await users.HasPasswordAsync(user);
+
+        bool confirmed;
+        string wrongKey;
+        if (accountHasPassword)
+        {
             // شمارش ورود ناموفق و قفل حساب هم اعمال می‌شود (lockoutOnFailure)
-            ? !string.IsNullOrEmpty(Delete.Confirmation)
-              && (await signInManager.CheckPasswordSignInAsync(user, Delete.Confirmation, lockoutOnFailure: true)).Succeeded
-            : ProfileRules.DeletionConfirmationMatches(Delete.Confirmation, user.DisplayName);
+            confirmed = !string.IsNullOrEmpty(Delete.Confirmation)
+                && (await signInManager.CheckPasswordSignInAsync(user, Delete.Confirmation, lockoutOnFailure: true)).Succeeded;
+            wrongKey = "Profile.Delete.WrongPassword";
+        }
+        else
+        {
+            confirmed = ProfileRules.DeletionConfirmationMatches(Delete.Confirmation, user.DisplayName);
+            wrongKey = "Profile.Delete.WrongName";
+        }
 
         if (!confirmed)
         {
-            ModelState.AddModelError("Delete.Confirmation", L[await users.HasPasswordAsync(user) ? "Profile.Delete.WrongPassword" : "Profile.Delete.WrongName"]);
+            ModelState.AddModelError("Delete.Confirmation", L[wrongKey]);
             await LoadAsync(user, cancellationToken);
             return Page();
         }

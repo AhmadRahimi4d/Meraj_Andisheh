@@ -89,8 +89,8 @@ public class DownloadHistoryServiceTests
 
         var rows = await f.Service.GetAsync(f.UserA, f.Ages["adult"], 10);
 
-        Assert.Equal(["دوم.docx", "اول.docx"], rows.Select(r => r.FileName).ToArray());
-        Assert.Equal(["two", "one"], rows.Select(r => r.ContentSlug).ToArray());
+        Assert.Equal(["دوم.docx", "اول.docx"], rows.Select(r => r.FileName ?? string.Empty).ToArray());
+        Assert.Equal(["two", "one"], rows.Select(r => r.ContentSlug ?? string.Empty).ToArray());
         Assert.Equal(["عنوان two", "عنوان one"], rows.Select(r => r.ContentTitle).ToArray());
         Assert.Equal(T0.AddMinutes(5), rows[0].OccurredAt);
 
