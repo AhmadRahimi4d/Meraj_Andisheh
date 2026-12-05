@@ -1,4 +1,6 @@
 using MerajAndisheh.Core.Abstractions;
+using MerajAndisheh.Core.Domain;
+using MerajAndisheh.Core.Domain.Enums;
 using MerajAndisheh.Core.Services;
 using MerajAndisheh.Web.AgeGate;
 using MerajAndisheh.Web.Identity;
@@ -19,6 +21,8 @@ public class DetailModel(
     IContentDetailService details,
     IViewTracker viewTracker,
     IContentReactionService reactions,
+    ICommentService comments,
+    IFeatureGate features,
     IContentHtmlSanitizer sanitizer,
     ILogger<DetailModel> logger) : PageModel
 {
@@ -42,13 +46,30 @@ public class DetailModel(
     /// <summary>لایک و علاقه‌مندیِ این بازدیدکننده + شمارنده‌ی لایک (مرحله‌ی ۱۵).</summary>
     public ReactionState Reactions { get; private set; } = new(false, false, 0);
 
+    /// <summary>ماژول نظرات روشن است؟ (خاموش: فرم و فهرست نیست و ثبت نظر ۴۰۴ می‌دهد.)</summary>
+    public bool CommentsEnabled { get; private set; }
+
+    public IReadOnlyList<CommentView> Comments { get; private set; } = [];
+    public int CommentMaxLength { get; private set; } = CommentRules.DefaultMaxLength;
+
+    /// <summary>مدیر نظارت (یا مدیر کل): نظرهای در انتظار همه را هم می‌بیند.</summary>
+    public bool CanModerateComments { get; private set; }
+
+    /// <summary>پیام‌های (کلید resx) پس از ثبت نظر یا گزارش، و متن نوشته‌شده‌ی کاربر وقتی خطا گرفته است.</summary>
+    public string? CommentNoticeKey { get; private set; }
+    public string? CommentErrorKey { get; private set; }
+    public string? CommentDraft { get; private set; }
+
     /// <summary>صفحه‌ی ورود با بازگشت به همین محتوا.</summary>
     public string LoginUrl { get; private set; } = string.Empty;
 
     public string CanonicalUrl { get; private set; } = string.Empty;
     public string? ImageUrl { get; private set; }
 
-    public async Task<IActionResult> OnGetAsync(string slug, CancellationToken cancellationToken)
+    public Task<IActionResult> OnGetAsync(string slug, CancellationToken cancellationToken)
+        => LoadAsync(slug, trackView: true, cancellationToken);
+
+    private async Task<IActionResult> LoadAsync(string slug, bool trackView, CancellationToken cancellationToken)
     {
         var age = await ageContexts.GetAsync(HttpContext);
         var ageGroup = age.Current ?? AgeGroupDefaults.Neutral;
@@ -76,6 +97,15 @@ public class DetailModel(
 
         Reactions = await reactions.GetStateAsync(User.GetUserId(), content.Id, cancellationToken);
 
+        CommentsEnabled = await features.IsEnabledAsync(FeatureKeys.Comments, cancellationToken);
+        if (CommentsEnabled)
+        {
+            CommentMaxLength = await comments.GetMaxLengthAsync(cancellationToken);
+            CanModerateComments = User.IsSuperAdmin() || (User.IsInRole(RoleNames.Staff) && User.GetPermissions().Contains(PermissionKeys.Comments));
+            Comments = await comments.GetForContentAsync(content.Id, User.GetUserId(), CanModerateComments, cancellationToken);
+            CommentNoticeKey = TempData["CommentNotice"] as string;
+        }
+
         Related = await details.GetRelatedAsync(content.Id, content.TopicIds, ageGroup, ContentDetailLimits.RelatedMax, cancellationToken);
 
         var origin = $"{Request.Scheme}://{Request.Host}";
@@ -83,13 +113,68 @@ public class DetailModel(
         var thumbnail = StorageKeyRules.PublicUrlFor(content.ThumbnailKey);
         ImageUrl = thumbnail is null ? null : origin + thumbnail;
 
-        if (HttpMethods.IsGet(Request.Method))
+        if (trackView && HttpMethods.IsGet(Request.Method))
         {
             await TrackViewAsync(content, tree, age, cancellationToken);
         }
 
         return Page();
     }
+
+    /// <summary>
+    /// ثبت نظر (مرحله‌ی ۱۶). ماژول خاموش ← ۴۰۴. موفق: بازگشت به همین صفحه با پیام (نظر کودک «در انتظار تأیید» است)؛
+    /// ناموفق: همان صفحه با پیام خطا و متن نوشته‌شده‌ی کاربر.
+    /// </summary>
+    public async Task<IActionResult> OnPostCommentAsync(string slug, string? body, CancellationToken cancellationToken)
+    {
+        if (!await features.IsEnabledAsync(FeatureKeys.Comments, cancellationToken)) return NotFound();
+
+        var userId = User.GetUserId();
+        if (userId is null) return Challenge();
+
+        var age = await ageContexts.GetAsync(HttpContext);
+        var result = await comments.PostAsync(userId.Value, slug, body, age.Current ?? AgeGroupDefaults.Neutral, cancellationToken);
+
+        switch (result.Status)
+        {
+            case CommentPostStatus.ContentNotFound:
+                return NotFound();
+
+            case CommentPostStatus.UserNotFound:
+                return Challenge();
+
+            case CommentPostStatus.Created:
+                TempData["CommentNotice"] = result.CommentStatus == CommentStatus.Pending ? "Comments.Notice.Pending" : "Comments.Notice.Published";
+                return LocalRedirect(CommentsUrl(slug));
+        }
+
+        CommentErrorKey = result.Status switch
+        {
+            CommentPostStatus.Empty => "Comments.Error.Empty",
+            CommentPostStatus.TooLong => "Comments.Error.TooLong",
+            CommentPostStatus.HasLink => "Comments.Error.HasLink",
+            _ => "Comments.Error.RateLimit"
+        };
+        CommentDraft = body;
+
+        return await LoadAsync(slug, trackView: false, cancellationToken);
+    }
+
+    /// <summary>گزارش یک نظر (دکمه‌ی «گزارش»).</summary>
+    public async Task<IActionResult> OnPostReportCommentAsync(string slug, int commentId, string? reason, CancellationToken cancellationToken)
+    {
+        if (!await features.IsEnabledAsync(FeatureKeys.Comments, cancellationToken)) return NotFound();
+
+        var userId = User.GetUserId();
+        if (userId is null) return Challenge();
+
+        var reported = await comments.ReportAsync(userId.Value, commentId, reason, cancellationToken);
+        TempData["CommentNotice"] = reported ? "Comments.Notice.Reported" : "Comments.Error.Report";
+
+        return LocalRedirect(CommentsUrl(slug));
+    }
+
+    private static string CommentsUrl(string slug) => "/content/" + Uri.EscapeDataString(slug) + "#comments";
 
     /// <summary>لایک (فرم POST؛ با fetch جواب JSON می‌گیرد، بدون جاوااسکریپت به همین صفحه برمی‌گردد).</summary>
     public Task<IActionResult> OnPostLikeAsync(string slug, CancellationToken cancellationToken) => ReactAsync(slug, like: true, cancellationToken);

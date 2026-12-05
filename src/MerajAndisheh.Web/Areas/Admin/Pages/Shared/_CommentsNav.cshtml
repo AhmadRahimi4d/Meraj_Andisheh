@@ -1,0 +1,17 @@
+@* Comments section tabs. Model: key of the active section (queue, reports, words) *@
+@model string
+@{
+    var sections = new (string Id, string Label, string Path)[]
+    {
+        ("queue", "Panel.Comments.Tab.Queue", "/admin/comments"),
+        ("reports", "Panel.Comments.Tab.Reports", "/admin/comments/reports"),
+        ("words", "Panel.Comments.Tab.Words", "/admin/comments/words"),
+    };
+}
+<nav class="panel__tabs" aria-label="@L["Panel.Comments.Nav"]">
+    @foreach (var tab in sections)
+    {
+        <a class="panel__tab @(tab.Id == Model ? "is-active" : "")" href="@tab.Path"
+           aria-current="@(tab.Id == Model ? "page" : null)">@L[tab.Label]</a>
+    }
+</nav>

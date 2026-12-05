@@ -109,6 +109,29 @@ public class AccountDeletionServiceTests
     }
 
     [Fact]
+    public async Task Comments_Stay_AndReportsOfTheUser_KeepWithoutTheUser()
+    {
+        await using var f = await CreateAsync();
+        var content = await BrowseTestData.AddContentAsync(f.Db, f.Creator, "one", "یک", ContentFormat.Article, T0);
+        var comment = new Comment { ContentId = content.Id, UserId = f.Member, Body = "ماندگار", Status = CommentStatus.Published, CreatedAt = T0 };
+        var other = new Comment { ContentId = content.Id, UserId = f.OtherMember, Body = "نظر دیگری", Status = CommentStatus.Published, CreatedAt = T0 };
+        f.Db.Comments.AddRange(comment, other);
+        await f.Db.SaveChangesAsync();
+        f.Db.CommentReports.Add(new CommentReport { CommentId = other.Id, UserId = f.Member, Reason = "x", CreatedAt = T0 });
+        await f.Db.SaveChangesAsync();
+
+        Assert.Equal(AccountDeletionResult.Deleted, await f.Service.DeleteAsync(f.Member));
+
+        var kept = await f.Db.Comments.AsNoTracking().SingleAsync(c => c.Id == comment.Id);
+        Assert.Null(kept.UserId);
+        Assert.Equal("ماندگار", kept.Body);
+
+        var report = await f.Db.CommentReports.AsNoTracking().SingleAsync();
+        Assert.Null(report.UserId);
+        Assert.Equal(other.Id, report.CommentId);
+    }
+
+    [Fact]
     public async Task UnknownUser_IsNotFound() => Assert.Equal(AccountDeletionResult.NotFound, await (await CreateAsync()).Service.DeleteAsync(9999));
 
     [Theory]

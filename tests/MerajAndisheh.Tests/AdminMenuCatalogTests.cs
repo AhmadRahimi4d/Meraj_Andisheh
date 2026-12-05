@@ -13,7 +13,7 @@ public class AdminMenuCatalogTests
     [Fact]
     public void SuperAdmin_SeesEverything()
     {
-        Assert.Equal(new[] { "home", "content", "taxonomy", "staff", "users", "settings" }, Visible(true));
+        Assert.Equal(new[] { "home", "content", "taxonomy", "staff", "users", "comments", "settings" }, Visible(true));
     }
 
     [Fact]
@@ -30,6 +30,16 @@ public class AdminMenuCatalogTests
         Assert.Equal(new[] { "home", "taxonomy" }, Visible(false, PermissionKeys.Taxonomy));
         Assert.Equal(new[] { "home", "content" }, Visible(false, PermissionKeys.Content));
         Assert.Equal(new[] { "home", "content", "taxonomy", "users", "settings" }, Visible(false, PermissionKeys.Users, PermissionKeys.Settings, PermissionKeys.Taxonomy, PermissionKeys.Content));
+    }
+
+    [Fact]
+    public void CommentsSection_NeedsItsPermission_AndIsTiedToTheCommentsModule()
+    {
+        Assert.Equal(new[] { "home", "comments" }, Visible(false, PermissionKeys.Comments));
+
+        var item = AdminMenuCatalog.Items.Single(i => i.Id == "comments");
+        Assert.Equal(FeatureKeys.Comments, item.FeatureKey);
+        Assert.All(AdminMenuCatalog.Items.Where(i => i.Id != "comments"), other => Assert.Null(other.FeatureKey));
     }
 
     [Fact]

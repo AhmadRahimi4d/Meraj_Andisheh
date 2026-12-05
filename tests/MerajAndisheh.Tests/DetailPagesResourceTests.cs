@@ -20,7 +20,12 @@ public class DetailPagesResourceTests
         Path.Combine("Pages", "Shared", "_ContentDownloads.cshtml"),
         Path.Combine("Pages", "Download", "Index.cshtml"),
         Path.Combine("Pages", "Shared", "_ContentReactions.cshtml"),
-        Path.Combine("Pages", "Account", "Profile.cshtml")
+        Path.Combine("Pages", "Account", "Profile.cshtml"),
+        Path.Combine("Pages", "Shared", "_ContentComments.cshtml"),
+        Path.Combine("Areas", "Admin", "Pages", "Comments", "Index.cshtml"),
+        Path.Combine("Areas", "Admin", "Pages", "Comments", "Reports.cshtml"),
+        Path.Combine("Areas", "Admin", "Pages", "Comments", "Words.cshtml"),
+        Path.Combine("Areas", "Admin", "Pages", "Shared", "_CommentsNav.cshtml")
     ];
 
     private static Dictionary<string, string> Resources()
@@ -93,6 +98,50 @@ public class DetailPagesResourceTests
     [Fact]
     public void Header_LinksToTheProfileFavorites()
         => Assert.Contains("/account/profile#favorites", File.ReadAllText(Path.Combine(WebDir, "Pages", "Shared", "_Layout.cshtml")));
+
+    [Fact]
+    public void CommentsKeys_UsedByPageModels_Exist()
+    {
+        var keys = Resources();
+        var files = new[]
+        {
+            Path.Combine("Pages", "Content", "Detail.cshtml.cs"),
+            Path.Combine("Areas", "Admin", "Pages", "Comments", "Index.cshtml.cs"),
+            Path.Combine("Areas", "Admin", "Pages", "Comments", "Reports.cshtml.cs"),
+            Path.Combine("Areas", "Admin", "Pages", "Comments", "Words.cshtml.cs")
+        };
+        var used = files
+            .SelectMany(f => Regex.Matches(File.ReadAllText(Path.Combine(WebDir, f)), "\"((?:Comments|Panel\\.Comments)\\.[A-Za-z.]+)\"").Select(m => m.Groups[1].Value))
+            .Distinct()
+            .ToList();
+
+        Assert.Contains("Comments.Notice.Pending", used);
+        Assert.Contains("Panel.Comments.Approved", used);
+        foreach (var key in used) Assert.Contains(key, keys.Keys);
+    }
+
+    [Fact]
+    public void EveryCommentsAdminPage_IsGuardedByTheModuleSwitch_AndThePermission()
+    {
+        var folder = Path.Combine(WebDir, "Areas", "Admin", "Pages", "Comments");
+        var models = Directory.GetFiles(folder, "*.cshtml.cs");
+
+        Assert.Equal(3, models.Length);
+        foreach (var model in models)
+        {
+            var text = File.ReadAllText(model);
+            Assert.Contains("[RequireFeature(FeatureKeys.Comments)]", text);
+            Assert.Contains("[Authorize(Policy = PermissionKeys.Comments)]", text);
+        }
+    }
+
+    [Fact]
+    public void ContentPage_ChecksTheModuleSwitch_BeforeAcceptingComments()
+    {
+        var text = File.ReadAllText(Path.Combine(WebDir, "Pages", "Content", "Detail.cshtml.cs"));
+
+        Assert.True(Regex.Matches(text, "features\\.IsEnabledAsync\\(FeatureKeys\\.Comments").Count >= 3);
+    }
 
     [Fact]
     public void DownloadEndpoints_AreMappedInProgram()

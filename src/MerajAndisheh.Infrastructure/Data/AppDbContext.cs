@@ -49,6 +49,11 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
     public DbSet<Like> Likes => Set<Like>();
     public DbSet<Bookmark> Bookmarks => Set<Bookmark>();
 
+    // نظرات و نظارت (مرحله‌ی ۱۶)
+    public DbSet<Comment> Comments => Set<Comment>();
+    public DbSet<CommentReport> CommentReports => Set<CommentReport>();
+    public DbSet<BlockedWord> BlockedWords => Set<BlockedWord>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);

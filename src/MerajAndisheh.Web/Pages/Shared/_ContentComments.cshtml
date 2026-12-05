@@ -1,0 +1,68 @@
+@* نظرات زیر محتوا (مرحله‌ی ۱۶، بخش ۳.۱۲). فقط وقتی ماژول Comments روشن است نمایش داده می‌شود. *@
+@model MerajAndisheh.Web.Pages.Content.DetailModel
+@using MerajAndisheh.Core.Services
+@{
+    var item = Model.Item;
+}
+
+<section id="comments" class="comments" aria-labelledby="comments-title">
+    <h2 id="comments-title">@L["Comments.Title"]</h2>
+
+    @if (Model.CommentNoticeKey is not null)
+    {
+        <div class="alert alert--success" role="status"><span>@L[Model.CommentNoticeKey]</span></div>
+    }
+    @if (Model.CommentErrorKey is not null)
+    {
+        <div class="alert alert--danger" role="alert"><span>@L[Model.CommentErrorKey, Model.CommentMaxLength]</span></div>
+    }
+
+    @if (Model.IsMember)
+    {
+        <form class="comments__form" method="post" asp-page="/Content/Detail" asp-page-handler="comment" asp-route-slug="@item.Slug">
+            <label class="field__label" for="comment-body">@L["Comments.Form.Label"]</label>
+            <textarea class="field__input comments__textarea" id="comment-body" name="body" rows="4" maxlength="@Model.CommentMaxLength" required>@Model.CommentDraft</textarea>
+            <p class="comments__hint">@L["Comments.Form.Hint", Model.CommentMaxLength]</p>
+            <div><button class="btn btn--primary" type="submit">@L["Comments.Form.Submit"]</button></div>
+        </form>
+    }
+    else
+    {
+        <p class="comments__hint"><a href="@Model.LoginUrl" rel="nofollow">@L["Comments.LoginPrompt"]</a></p>
+    }
+
+    @if (Model.Comments.Count == 0)
+    {
+        <p class="comments__empty">@L["Comments.Empty"]</p>
+    }
+    else
+    {
+        <ol class="comments__list">
+            @foreach (var comment in Model.Comments)
+            {
+                <li class="comments__item @(comment.IsPending ? "is-pending" : "")">
+                    <div class="comments__head">
+                        <span class="comments__author">@(comment.AuthorName ?? L["Comments.DeletedUser"].Value)</span>
+                        <span>@PersianDate.ToShortDate(comment.CreatedAt)</span>
+                        @if (comment.IsPending)
+                        {
+                            <span class="badge">@L[comment.IsOwn ? "Comments.Pending.Own" : "Comments.Pending.Moderator"]</span>
+                        }
+                    </div>
+                    <p class="comments__body" dir="auto">@comment.Body</p>
+
+                    @if (Model.IsMember && !comment.IsPending && !comment.IsOwn)
+                    {
+                        <details class="comments__report">
+                            <summary>@L["Comments.Report.Open"]</summary>
+                            <form class="comments__reportform" method="post" asp-page="/Content/Detail" asp-page-handler="reportComment" asp-route-slug="@item.Slug" asp-route-commentId="@comment.Id">
+                                <input class="field__input" type="text" name="reason" maxlength="300" placeholder="@L["Comments.Report.Reason"]" aria-label="@L["Comments.Report.Reason"]" />
+                                <button class="btn btn--secondary btn--sm" type="submit">@L["Comments.Report.Submit"]</button>
+                            </form>
+                        </details>
+                    }
+                </li>
+            }
+        </ol>
+    }
+</section>

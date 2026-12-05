@@ -11,7 +11,7 @@ namespace MerajAndisheh.Infrastructure.Identity;
 /// حذف حساب کاربر (بخش ۶.۷، مرحله‌ی ۱۵) در یک تراکنش:
 /// ۱) لایک‌ها و علاقه‌مندی‌ها پاک می‌شود و شمارنده‌ی لایک محتواهای مربوط درست می‌شود؛
 /// ۲) خود کاربر پاک می‌شود؛ جدول‌های Identity (نقش، ادعا، ورود) با کلید خارجی Cascade می‌روند و رویدادهای بازدید و دانلود
-///    با UserId خالی می‌مانند (SetNull). نظرها (مرحله‌ی ۱۶) باید همین‌طور تعریف شوند: بمانند با نام «کاربر حذف‌شده».
+///    با UserId خالی می‌مانند (SetNull). نظرها (مرحله‌ی ۱۶) هم می‌مانند و با نام «کاربر حذف‌شده» نمایش داده می‌شوند.
 /// حساب همکار و مدیر کل حذف نمی‌شود (سازنده‌ی محتوا هستند؛ مدیر کل آن‌ها را مدیریت می‌کند).
 /// </summary>
 public sealed class AccountDeletionService(AppDbContext db, ILogger<AccountDeletionService> logger) : IAccountDeletionService
@@ -46,6 +46,11 @@ public sealed class AccountDeletionService(AppDbContext db, ILogger<AccountDelet
                     .Where(c => c.Id == contentId)
                     .ExecuteUpdateAsync(s => s.SetProperty(c => c.LikeCount, count), cancellationToken);
             }
+
+            // مرحله‌ی ۱۶: گزارش‌های این کاربر می‌مانند با UserId خالی (کلید خارجی Restrict است)؛ نظرهایش با SetNull می‌مانند
+            await db.CommentReports
+                .Where(r => r.UserId == userId)
+                .ExecuteUpdateAsync(s => s.SetProperty(r => r.UserId, (int?)null), cancellationToken);
 
             var deleted = await db.Users.Where(u => u.Id == userId).ExecuteDeleteAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);

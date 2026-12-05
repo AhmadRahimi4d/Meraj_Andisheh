@@ -1,0 +1,58 @@
+@page "/admin/comments/words"
+@model MerajAndisheh.Web.Areas.Admin.Pages.Comments.WordsModel
+@{
+    ViewData["Title"] = L["Panel.Comments.Tab.Words"].Value;
+}
+
+<div class="panel__bar">
+    <h1>@L["Panel.Comments.Heading"]</h1>
+</div>
+
+<partial name="_CommentsNav" model="@("words")" />
+
+@if (Model.NoticeKey is not null)
+{
+    <div class="alert alert--success" role="status">@L[Model.NoticeKey]</div>
+}
+@if (Model.ErrorKey is not null)
+{
+    <div class="alert alert--danger" role="alert">@L[Model.ErrorKey]</div>
+}
+
+<p class="muted">@L["Panel.Comments.Words.Help"]</p>
+
+<form method="post" asp-page-handler="Add" class="panel__search">
+    <input class="field__input" asp-for="Word" maxlength="@Model.MaxLength" aria-label="@L["Panel.Comments.Words.Label"]" placeholder="@L["Panel.Comments.Words.Label"]" autocomplete="off" />
+    <button class="btn btn--primary" type="submit">@L["Panel.Comments.Words.Add"]</button>
+</form>
+
+@if (Model.Words.Count == 0)
+{
+    <div class="alert alert--info" role="status">@L["Panel.Comments.Words.Empty"]</div>
+}
+else
+{
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>@L["Panel.Comments.Words.Label"]</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var word in Model.Words)
+                {
+                    <tr>
+                        <td dir="auto">@word.Word</td>
+                        <td>
+                            <form method="post" asp-page-handler="Remove" asp-route-id="@word.Id">
+                                <button class="btn btn--secondary btn--sm" type="submit">@L["Panel.Comments.Words.Remove"]</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

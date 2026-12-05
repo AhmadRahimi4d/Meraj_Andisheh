@@ -91,3 +91,20 @@
   .sources { padding: var(--space-4); }
   .filecard__list > div { flex-direction: column; gap: 0; }
 }
+
+
+/* ---------- نظرات (مرحله‌ی ۱۶) ---------- */
+.comments { margin-block: var(--space-8); scroll-margin-top: 6rem; }
+.comments__form { display: grid; gap: var(--space-2); margin-block: var(--space-4); }
+.comments__textarea { min-height: 6rem; resize: vertical; }
+.comments__hint { color: var(--color-muted); margin: 0; }
+.comments__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+.comments__item { padding: var(--space-3) var(--space-4); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); }
+.comments__item.is-pending { border-style: dashed; }
+.comments__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); color: var(--color-muted); margin-bottom: var(--space-2); }
+.comments__author { color: var(--color-text); font-weight: 700; }
+.comments__body { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.comments__report { margin-top: var(--space-2); }
+.comments__report summary { cursor: pointer; color: var(--color-muted); }
+.comments__reportform { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.comments__empty { color: var(--color-muted); }

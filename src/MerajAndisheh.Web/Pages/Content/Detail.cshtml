@@ -148,6 +148,10 @@
         </div>
         <p class="share__status" role="status" data-share-status></p>
     </section>
+    @if (Model.CommentsEnabled)
+    {
+        <partial name="_ContentComments" model="Model" />
+    }
 </article>
 
 @if (Model.Related.Count > 0)

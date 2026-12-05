@@ -1,6 +1,11 @@
+@inject MerajAndisheh.Core.Abstractions.IFeatureGate Features
 @{
     var isSuperAdmin = User.IsSuperAdmin();
-    var menu = AdminMenuCatalog.VisibleFor(isSuperAdmin, User.GetPermissions());
+    // ماژول خاموش ← بخش پنل‌اش در منو نیست (بخش ۵.۳ سند)
+    var enabledFeatures = await Features.GetEnabledAsync();
+    var menu = AdminMenuCatalog.VisibleFor(isSuperAdmin, User.GetPermissions())
+        .Where(item => item.FeatureKey is null || enabledFeatures.Contains(item.FeatureKey))
+        .ToList();
     var path = Context.Request.Path.Value ?? string.Empty;
 
     bool IsActive(AdminMenuItem item)

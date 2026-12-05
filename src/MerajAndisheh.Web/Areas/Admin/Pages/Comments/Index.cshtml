@@ -1,0 +1,124 @@
+@page "/admin/comments"
+@model MerajAndisheh.Web.Areas.Admin.Pages.Comments.IndexModel
+@using MerajAndisheh.Core.Domain.Enums
+@{
+    ViewData["Title"] = L["Panel.Menu.Comments"].Value;
+    var result = Model.Result;
+    var tabs = new (string Key, string Label)[]
+    {
+        ("pending", "Panel.Comments.Status.Pending"),
+        ("published", "Panel.Comments.Status.Published"),
+        ("hidden", "Panel.Comments.Status.Hidden"),
+    };
+}
+
+<div class="panel__bar">
+    <h1>@L["Panel.Comments.Heading"]</h1>
+</div>
+
+<partial name="_CommentsNav" model="@("queue")" />
+
+@if (Model.NoticeKey is not null)
+{
+    <div class="alert alert--success" role="status">@L[Model.NoticeKey]</div>
+}
+
+<nav class="panel__tabs" aria-label="@L["Panel.Comments.Filter"]">
+    @foreach (var tab in tabs)
+    {
+        <a class="panel__tab @(tab.Key == Model.FilterKey ? "is-active" : "")" href="?status=@tab.Key"
+           aria-current="@(tab.Key == Model.FilterKey ? "page" : null)">
+            @L[tab.Label]@if (tab.Key == "pending" && Model.PendingCount > 0)
+            {
+                <text> (@PersianDate.ToPersianDigits(Model.PendingCount.ToString()))</text>
+            }
+        </a>
+    }
+</nav>
+
+@if (result.Items.Count == 0)
+{
+    <div class="alert alert--info" role="status">@L["Panel.Comments.Empty"]</div>
+}
+else
+{
+    <p class="muted">@L["Panel.Comments.Count", result.TotalCount]</p>
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>@L["Panel.Comments.Field.Content"]</th>
+                    <th>@L["Panel.Comments.Field.Author"]</th>
+                    <th>@L["Panel.Comments.Field.Text"]</th>
+                    <th>@L["Panel.Comments.Field.Date"]</th>
+                    <th>@L["Panel.Comments.Field.Reports"]</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in result.Items)
+                {
+                    <tr>
+                        <td>
+                            @if (row.ContentSlug is not null)
+                            {
+                                <a href="/content/@Uri.EscapeDataString(row.ContentSlug)" target="_blank" rel="noopener">@row.ContentTitle</a>
+                            }
+                            else
+                            {
+                                @row.ContentTitle
+                            }
+                        </td>
+                        <td>
+                            @(row.AuthorName ?? L["Comments.DeletedUser"].Value)
+                            @if (row.AuthorAgeGroupName is not null)
+                            {
+                                <br /><span class="muted">@row.AuthorAgeGroupName</span>
+                            }
+                        </td>
+                        <td dir="auto" style="white-space: pre-wrap; max-width: 28rem;">@row.Body</td>
+                        <td>@PersianDate.ToShortDateTime(row.CreatedAt)</td>
+                        <td>@PersianDate.ToPersianDigits(row.ReportCount.ToString())</td>
+                        <td>
+                            <div class="panel__actions">
+                                @if (row.Status != CommentStatus.Published)
+                                {
+                                    <form method="post" asp-page-handler="Approve" asp-route-id="@row.Id" asp-route-status="@Model.FilterKey" asp-route-p="@result.Page">
+                                        <button class="btn btn--primary btn--sm" type="submit">@L["Panel.Comments.Approve"]</button>
+                                    </form>
+                                }
+                                @if (row.Status != CommentStatus.Hidden)
+                                {
+                                    <form method="post" asp-page-handler="Hide" asp-route-id="@row.Id" asp-route-status="@Model.FilterKey" asp-route-p="@result.Page">
+                                        <button class="btn btn--secondary btn--sm" type="submit">@L["Panel.Comments.Hide"]</button>
+                                    </form>
+                                }
+                                @if (Model.CanDelete)
+                                {
+                                    <form method="post" asp-page-handler="Delete" asp-route-id="@row.Id" asp-route-status="@Model.FilterKey" asp-route-p="@result.Page">
+                                        <button class="btn btn--secondary btn--sm" type="submit">@L["Panel.Comments.Delete"]</button>
+                                    </form>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (result.TotalPages > 1)
+    {
+        <nav class="panel__pager" aria-label="@L["Panel.Common.Pagination"]">
+            @if (result.HasPrevious)
+            {
+                <a class="btn btn--secondary btn--sm" href="?status=@Model.FilterKey&p=@(result.Page - 1)">@L["Panel.Common.Previous"]</a>
+            }
+            <span>@L["Panel.Common.PageOf", result.Page, result.TotalPages]</span>
+            @if (result.HasNext)
+            {
+                <a class="btn btn--secondary btn--sm" href="?status=@Model.FilterKey&p=@(result.Page + 1)">@L["Panel.Common.Next"]</a>
+            }
+        </nav>
+    }
+}

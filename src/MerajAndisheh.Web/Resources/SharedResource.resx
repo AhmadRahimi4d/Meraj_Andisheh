@@ -2100,4 +2100,175 @@
   <data name="Profile.Delete.NotAllowed" xml:space="preserve">
     <value>حساب همکار و مدیر کل از اینجا حذف نمی‌شود.</value>
   </data>
+  <data name="Panel.Menu.Comments" xml:space="preserve">
+    <value>نظرات</value>
+  </data>
+  <data name="Panel.Comments.Heading" xml:space="preserve">
+    <value>نظرات و نظارت</value>
+  </data>
+  <data name="Panel.Comments.Nav" xml:space="preserve">
+    <value>بخش‌های نظرات</value>
+  </data>
+  <data name="Panel.Comments.Tab.Queue" xml:space="preserve">
+    <value>نظرها</value>
+  </data>
+  <data name="Panel.Comments.Tab.Reports" xml:space="preserve">
+    <value>گزارش‌ها</value>
+  </data>
+  <data name="Panel.Comments.Tab.Words" xml:space="preserve">
+    <value>کلمات ممنوع</value>
+  </data>
+  <data name="Panel.Comments.Filter" xml:space="preserve">
+    <value>فیلتر وضعیت نظر</value>
+  </data>
+  <data name="Panel.Comments.Status.Pending" xml:space="preserve">
+    <value>در انتظار تأیید</value>
+  </data>
+  <data name="Panel.Comments.Status.Published" xml:space="preserve">
+    <value>منتشرشده</value>
+  </data>
+  <data name="Panel.Comments.Status.Hidden" xml:space="preserve">
+    <value>پنهان‌شده</value>
+  </data>
+  <data name="Panel.Comments.Empty" xml:space="preserve">
+    <value>نظری در این وضعیت نیست.</value>
+  </data>
+  <data name="Panel.Comments.Count" xml:space="preserve">
+    <value>{0} نظر</value>
+  </data>
+  <data name="Panel.Comments.Field.Content" xml:space="preserve">
+    <value>محتوا</value>
+  </data>
+  <data name="Panel.Comments.Field.Author" xml:space="preserve">
+    <value>نویسنده</value>
+  </data>
+  <data name="Panel.Comments.Field.Text" xml:space="preserve">
+    <value>متن نظر</value>
+  </data>
+  <data name="Panel.Comments.Field.Date" xml:space="preserve">
+    <value>تاریخ</value>
+  </data>
+  <data name="Panel.Comments.Field.Reports" xml:space="preserve">
+    <value>گزارش‌ها</value>
+  </data>
+  <data name="Panel.Comments.Field.Reporter" xml:space="preserve">
+    <value>گزارش‌دهنده</value>
+  </data>
+  <data name="Panel.Comments.Field.Reason" xml:space="preserve">
+    <value>دلیل</value>
+  </data>
+  <data name="Panel.Comments.Approve" xml:space="preserve">
+    <value>تأیید و انتشار</value>
+  </data>
+  <data name="Panel.Comments.Hide" xml:space="preserve">
+    <value>پنهان‌کردن</value>
+  </data>
+  <data name="Panel.Comments.Delete" xml:space="preserve">
+    <value>حذف دائمی</value>
+  </data>
+  <data name="Panel.Comments.Dismiss" xml:space="preserve">
+    <value>بستن گزارش</value>
+  </data>
+  <data name="Panel.Comments.Approved" xml:space="preserve">
+    <value>نظر منتشر شد.</value>
+  </data>
+  <data name="Panel.Comments.Hidden" xml:space="preserve">
+    <value>نظر پنهان شد.</value>
+  </data>
+  <data name="Panel.Comments.Deleted" xml:space="preserve">
+    <value>نظر حذف شد.</value>
+  </data>
+  <data name="Panel.Comments.ReportsDismissed" xml:space="preserve">
+    <value>گزارش‌ها بسته شد.</value>
+  </data>
+  <data name="Panel.Comments.Reports.Empty" xml:space="preserve">
+    <value>گزارشی نیست.</value>
+  </data>
+  <data name="Panel.Comments.Reports.Count" xml:space="preserve">
+    <value>{0} گزارش</value>
+  </data>
+  <data name="Panel.Comments.Words.Help" xml:space="preserve">
+    <value>نظر حاوی این کلمه‌ها، حتی از بزرگسال، پیش از انتشار در صف تأیید می‌ماند. کلمه با املای فارسی نرمال ذخیره می‌شود.</value>
+  </data>
+  <data name="Panel.Comments.Words.Label" xml:space="preserve">
+    <value>کلمه‌ی ممنوع</value>
+  </data>
+  <data name="Panel.Comments.Words.Add" xml:space="preserve">
+    <value>افزودن</value>
+  </data>
+  <data name="Panel.Comments.Words.Remove" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Panel.Comments.Words.Empty" xml:space="preserve">
+    <value>کلمه‌ی ممنوعی ثبت نشده است.</value>
+  </data>
+  <data name="Panel.Comments.Words.Added" xml:space="preserve">
+    <value>کلمه اضافه شد.</value>
+  </data>
+  <data name="Panel.Comments.Words.Removed" xml:space="preserve">
+    <value>کلمه حذف شد.</value>
+  </data>
+  <data name="Panel.Comments.Words.Invalid" xml:space="preserve">
+    <value>کلمه خالی، تکراری یا بیش از حد بلند است.</value>
+  </data>
+  <data name="Comments.Title" xml:space="preserve">
+    <value>نظرها</value>
+  </data>
+  <data name="Comments.Form.Label" xml:space="preserve">
+    <value>نظر شما</value>
+  </data>
+  <data name="Comments.Form.Hint" xml:space="preserve">
+    <value>حداکثر {0} نویسه. لینک مجاز نیست.</value>
+  </data>
+  <data name="Comments.Form.Submit" xml:space="preserve">
+    <value>ثبت نظر</value>
+  </data>
+  <data name="Comments.LoginPrompt" xml:space="preserve">
+    <value>برای ثبت نظر وارد حساب کاربری شوید.</value>
+  </data>
+  <data name="Comments.Empty" xml:space="preserve">
+    <value>هنوز نظری ثبت نشده است.</value>
+  </data>
+  <data name="Comments.DeletedUser" xml:space="preserve">
+    <value>کاربر حذف‌شده</value>
+  </data>
+  <data name="Comments.Pending.Own" xml:space="preserve">
+    <value>در انتظار تأیید مدیر؛ فقط شما و مدیر می‌بینید</value>
+  </data>
+  <data name="Comments.Pending.Moderator" xml:space="preserve">
+    <value>در انتظار تأیید</value>
+  </data>
+  <data name="Comments.Report.Open" xml:space="preserve">
+    <value>گزارش</value>
+  </data>
+  <data name="Comments.Report.Reason" xml:space="preserve">
+    <value>دلیل (اختیاری)</value>
+  </data>
+  <data name="Comments.Report.Submit" xml:space="preserve">
+    <value>ارسال گزارش</value>
+  </data>
+  <data name="Comments.Notice.Published" xml:space="preserve">
+    <value>نظر شما ثبت شد.</value>
+  </data>
+  <data name="Comments.Notice.Pending" xml:space="preserve">
+    <value>نظر شما ثبت شد و پس از تأیید مدیر نمایش داده می‌شود.</value>
+  </data>
+  <data name="Comments.Notice.Reported" xml:space="preserve">
+    <value>گزارش شما ثبت شد. سپاس.</value>
+  </data>
+  <data name="Comments.Error.Empty" xml:space="preserve">
+    <value>متن نظر را بنویسید.</value>
+  </data>
+  <data name="Comments.Error.TooLong" xml:space="preserve">
+    <value>نظر بیش از {0} نویسه است.</value>
+  </data>
+  <data name="Comments.Error.HasLink" xml:space="preserve">
+    <value>گذاشتن لینک در نظر مجاز نیست.</value>
+  </data>
+  <data name="Comments.Error.RateLimit" xml:space="preserve">
+    <value>در هر ساعت حداکثر ۵ نظر می‌توانید ثبت کنید. کمی بعد دوباره امتحان کنید.</value>
+  </data>
+  <data name="Comments.Error.Report" xml:space="preserve">
+    <value>گزارش ثبت نشد.</value>
+  </data>
 </root>
