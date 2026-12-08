@@ -16,6 +16,7 @@ public static class AdminMenuCatalog
         new("staff", "Panel.Menu.Staff", AdminAccessRules.AdminPath + "/staff", null, true),
         new("users", "Panel.Menu.Users", AdminAccessRules.AdminPath + "/users", PermissionKeys.Users, false),
         new("comments", "Panel.Menu.Comments", AdminAccessRules.AdminPath + "/comments", PermissionKeys.Comments, false, FeatureKeys.Comments),
+        new("requests", "Panel.Menu.Requests", AdminAccessRules.AdminPath + "/requests", PermissionKeys.Requests, false, FeatureKeys.ContentRequests),
         new("settings", "Panel.Menu.Settings", AdminAccessRules.AdminPath + "/settings", PermissionKeys.Settings, false),
     ];
 

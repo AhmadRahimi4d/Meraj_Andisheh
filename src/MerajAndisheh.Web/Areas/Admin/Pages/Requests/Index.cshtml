@@ -1,0 +1,90 @@
+@page "/admin/requests"
+@model MerajAndisheh.Web.Areas.Admin.Pages.Requests.IndexModel
+@using MerajAndisheh.Core.Domain.Enums
+@{
+    ViewData["Title"] = L["Panel.Menu.Requests"].Value;
+    var result = Model.Result;
+    var q = Uri.EscapeDataString(Model.Q ?? string.Empty);
+    var tabs = new (string Key, string Label)[]
+    {
+        ("submitted", "Requests.Status.Submitted"),
+        ("inprogress", "Requests.Status.InProgress"),
+        ("done", "Requests.Status.Done"),
+        ("rejected", "Requests.Status.Rejected"),
+        ("all", "Panel.Requests.Tab.All"),
+    };
+}
+
+<div class="panel__bar">
+    <h1>@L["Panel.Requests.Heading"]</h1>
+</div>
+
+<nav class="panel__tabs" aria-label="@L["Panel.Requests.Filter"]">
+    @foreach (var tab in tabs)
+    {
+        <a class="panel__tab @(tab.Key == Model.FilterKey ? "is-active" : "")" href="?status=@tab.Key&q=@q"
+           aria-current="@(tab.Key == Model.FilterKey ? "page" : null)">
+            @L[tab.Label]@if (tab.Key == "submitted" && Model.SubmittedCount > 0)
+            {
+                <text> (@PersianDate.ToPersianDigits(Model.SubmittedCount.ToString()))</text>
+            }
+        </a>
+    }
+</nav>
+
+<form method="get" class="panel__search" role="search">
+    <input type="hidden" name="status" value="@Model.FilterKey" />
+    <input class="field__input" type="search" name="q" value="@Model.Q" maxlength="150" placeholder="@L["Panel.Requests.Search.Label"]" aria-label="@L["Panel.Requests.Search.Label"]" autocomplete="off" />
+    <button class="btn btn--primary" type="submit">@L["Common.Search"]</button>
+</form>
+
+@if (result.Items.Count == 0)
+{
+    <div class="alert alert--info" role="status">@L["Panel.Requests.Empty"]</div>
+}
+else
+{
+    <p class="muted">@L["Panel.Requests.Count", PersianDate.ToPersianDigits(result.TotalCount.ToString())]</p>
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>@L["Panel.Requests.Field.Title"]</th>
+                    <th>@L["Panel.Requests.Field.Author"]</th>
+                    <th>@L["Panel.Requests.Field.Status"]</th>
+                    <th>@L["Panel.Requests.Field.Linked"]</th>
+                    <th>@L["Panel.Requests.Field.Date"]</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in result.Items)
+                {
+                    <tr>
+                        <td dir="auto" style="max-width: 24rem;">@row.Title</td>
+                        <td>@(row.AuthorName ?? L["Comments.DeletedUser"].Value)</td>
+                        <td><span class="badge">@L["Requests.Status." + row.Status]</span></td>
+                        <td dir="auto">@row.LinkedTitle</td>
+                        <td>@PersianDate.ToShortDateTime(row.CreatedAt)</td>
+                        <td><a class="btn btn--secondary btn--sm" href="/admin/requests/@row.Id">@L["Panel.Requests.Open"]</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (result.TotalPages > 1)
+    {
+        <nav class="panel__pager" aria-label="@L["Panel.Common.Pagination"]">
+            @if (result.HasPrevious)
+            {
+                <a class="btn btn--secondary btn--sm" href="?status=@Model.FilterKey&q=@q&p=@(result.Page - 1)">@L["Panel.Common.Previous"]</a>
+            }
+            <span>@L["Panel.Common.PageOf", result.Page, result.TotalPages]</span>
+            @if (result.HasNext)
+            {
+                <a class="btn btn--secondary btn--sm" href="?status=@Model.FilterKey&q=@q&p=@(result.Page + 1)">@L["Panel.Common.Next"]</a>
+            }
+        </nav>
+    }
+}

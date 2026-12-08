@@ -27,6 +27,8 @@ public class ProfileModel(
     IContentReactionService reactions,
     IDownloadHistoryService downloadHistory,
     IAccountDeletionService deletion,
+    IContentRequestService contentRequests,
+    IFeatureGate features,
     IStringLocalizer<SharedResource> L) : PageModel
 {
     [BindProperty]
@@ -44,6 +46,12 @@ public class ProfileModel(
 
     /// <summary>حذف حساب فقط برای اعضا؛ همکار و مدیر کل نه.</summary>
     public bool CanDelete { get; private set; }
+
+    /// <summary>ماژول درخواست محتوا روشن است؟ (مرحله‌ی ۱۷) فقط آن‌وقت بخش «درخواست‌های من» دیده می‌شود.</summary>
+    public bool RequestsEnabled { get; private set; }
+
+    /// <summary>تعداد درخواست‌های باز (ثبت‌شده یا در حال انجام) کاربر.</summary>
+    public int OpenRequests { get; private set; }
 
     /// <summary>پیام موفقیت (کلید resx) پس از ذخیره.</summary>
     public string? SuccessKey { get; private set; }
@@ -173,5 +181,8 @@ public class ProfileModel(
 
         Favorites = await reactions.GetBookmarksAsync(user.Id, ageGroup, ProfileLimits.FavoritesMax, cancellationToken);
         Downloads = await downloadHistory.GetAsync(user.Id, ageGroup, ProfileLimits.DownloadHistoryMax, cancellationToken);
+
+        RequestsEnabled = await features.IsEnabledAsync(FeatureKeys.ContentRequests, cancellationToken);
+        OpenRequests = RequestsEnabled ? await contentRequests.CountOpenAsync(user.Id, cancellationToken) : 0;
     }
 }

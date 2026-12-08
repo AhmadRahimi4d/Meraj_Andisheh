@@ -2271,4 +2271,205 @@
   <data name="Comments.Error.Report" xml:space="preserve">
     <value>گزارش ثبت نشد.</value>
   </data>
+  <data name="Nav.Requests" xml:space="preserve">
+    <value>درخواست محتوا</value>
+  </data>
+  <data name="Requests.Title" xml:space="preserve">
+    <value>درخواست محتوا</value>
+  </data>
+  <data name="Requests.Intro" xml:space="preserve">
+    <value>موضوع یا محتوایی که دوست دارید استودیو درباره‌اش کار کند را برایمان بنویسید. وضعیت درخواستتان را همین‌جا پیگیری می‌کنید.</value>
+  </data>
+  <data name="Requests.Form.Title" xml:space="preserve">
+    <value>ثبت درخواست تازه</value>
+  </data>
+  <data name="Requests.Form.TitleLabel" xml:space="preserve">
+    <value>عنوان درخواست</value>
+  </data>
+  <data name="Requests.Form.DescriptionLabel" xml:space="preserve">
+    <value>توضیح</value>
+  </data>
+  <data name="Requests.Form.DescriptionHelp" xml:space="preserve">
+    <value>حداکثر {0} نویسه. هرچه دقیق‌تر بنویسید، بهتر می‌شود به آن رسید.</value>
+  </data>
+  <data name="Requests.Form.LinkLabel" xml:space="preserve">
+    <value>لینک (اختیاری)</value>
+  </data>
+  <data name="Requests.Form.LinkHelp" xml:space="preserve">
+    <value>اگر منبع یا نمونه‌ای دارید، نشانی آن را بگذارید (باید با http:// یا https:// شروع شود).</value>
+  </data>
+  <data name="Requests.Form.Submit" xml:space="preserve">
+    <value>ثبت درخواست</value>
+  </data>
+  <data name="Requests.Limit.Info" xml:space="preserve">
+    <value>شما همین حالا {0} درخواست باز دارید که حداکثر مجاز است. بعد از بسته‌شدن یکی از آن‌ها می‌توانید درخواست تازه ثبت کنید.</value>
+  </data>
+  <data name="Requests.Mine.Title" xml:space="preserve">
+    <value>درخواست‌های من</value>
+  </data>
+  <data name="Requests.Mine.Empty" xml:space="preserve">
+    <value>هنوز درخواستی ثبت نکرده‌اید.</value>
+  </data>
+  <data name="Requests.Field.Date" xml:space="preserve">
+    <value>تاریخ ثبت</value>
+  </data>
+  <data name="Requests.Field.Link" xml:space="preserve">
+    <value>لینک</value>
+  </data>
+  <data name="Requests.Note.Title" xml:space="preserve">
+    <value>پاسخ استودیو</value>
+  </data>
+  <data name="Requests.Linked.Label" xml:space="preserve">
+    <value>محتوای منتشرشده برای این درخواست:</value>
+  </data>
+  <data name="Requests.Linked.Unavailable" xml:space="preserve">
+    <value>این محتوا فعلاً در دسترس نیست</value>
+  </data>
+  <data name="Requests.Status.Submitted" xml:space="preserve">
+    <value>ثبت‌شده</value>
+  </data>
+  <data name="Requests.Status.InProgress" xml:space="preserve">
+    <value>در حال انجام</value>
+  </data>
+  <data name="Requests.Status.Done" xml:space="preserve">
+    <value>انجام‌شده</value>
+  </data>
+  <data name="Requests.Status.Rejected" xml:space="preserve">
+    <value>ردشده</value>
+  </data>
+  <data name="Requests.Notice.Created" xml:space="preserve">
+    <value>درخواست شما ثبت شد.</value>
+  </data>
+  <data name="Requests.Error.UserNotFound" xml:space="preserve">
+    <value>حساب شما پیدا نشد. دوباره وارد شوید.</value>
+  </data>
+  <data name="Requests.Error.TitleEmpty" xml:space="preserve">
+    <value>عنوان درخواست را بنویسید.</value>
+  </data>
+  <data name="Requests.Error.TitleTooLong" xml:space="preserve">
+    <value>عنوان بیش از {0} نویسه است.</value>
+  </data>
+  <data name="Requests.Error.DescriptionEmpty" xml:space="preserve">
+    <value>توضیح درخواست را بنویسید.</value>
+  </data>
+  <data name="Requests.Error.DescriptionTooLong" xml:space="preserve">
+    <value>توضیح بیش از {0} نویسه است.</value>
+  </data>
+  <data name="Requests.Error.LinkInvalid" xml:space="preserve">
+    <value>نشانی لینک معتبر نیست؛ باید با http:// یا https:// شروع شود.</value>
+  </data>
+  <data name="Requests.Error.LimitReached" xml:space="preserve">
+    <value>شما همین حالا {0} درخواست باز دارید. بعد از بسته‌شدن یکی از آن‌ها می‌توانید درخواست تازه ثبت کنید.</value>
+  </data>
+  <data name="Profile.Requests.Title" xml:space="preserve">
+    <value>درخواست‌های من</value>
+  </data>
+  <data name="Profile.Requests.Summary" xml:space="preserve">
+    <value>شما {0} درخواست باز دارید (حداکثر {1}).</value>
+  </data>
+  <data name="Profile.Requests.Open" xml:space="preserve">
+    <value>مشاهده و ثبت درخواست‌ها</value>
+  </data>
+  <data name="Panel.Menu.Requests" xml:space="preserve">
+    <value>درخواست‌ها</value>
+  </data>
+  <data name="Panel.Requests.Heading" xml:space="preserve">
+    <value>درخواست‌های محتوا</value>
+  </data>
+  <data name="Panel.Requests.Filter" xml:space="preserve">
+    <value>فیلتر وضعیت درخواست‌ها</value>
+  </data>
+  <data name="Panel.Requests.Tab.All" xml:space="preserve">
+    <value>همه</value>
+  </data>
+  <data name="Panel.Requests.Search.Label" xml:space="preserve">
+    <value>جستجو در عنوان درخواست</value>
+  </data>
+  <data name="Panel.Requests.Empty" xml:space="preserve">
+    <value>درخواستی پیدا نشد.</value>
+  </data>
+  <data name="Panel.Requests.Count" xml:space="preserve">
+    <value>{0} درخواست</value>
+  </data>
+  <data name="Panel.Requests.Field.Title" xml:space="preserve">
+    <value>عنوان</value>
+  </data>
+  <data name="Panel.Requests.Field.Author" xml:space="preserve">
+    <value>درخواست‌دهنده</value>
+  </data>
+  <data name="Panel.Requests.Field.Status" xml:space="preserve">
+    <value>وضعیت</value>
+  </data>
+  <data name="Panel.Requests.Field.Linked" xml:space="preserve">
+    <value>محتوای لینک‌شده</value>
+  </data>
+  <data name="Panel.Requests.Field.Date" xml:space="preserve">
+    <value>تاریخ ثبت</value>
+  </data>
+  <data name="Panel.Requests.Field.Description" xml:space="preserve">
+    <value>توضیح</value>
+  </data>
+  <data name="Panel.Requests.Field.Link" xml:space="preserve">
+    <value>لینک پیشنهادی کاربر</value>
+  </data>
+  <data name="Panel.Requests.Field.Note" xml:space="preserve">
+    <value>یادداشت</value>
+  </data>
+  <data name="Panel.Requests.Open" xml:space="preserve">
+    <value>بازکردن</value>
+  </data>
+  <data name="Panel.Requests.Detail.Heading" xml:space="preserve">
+    <value>جزئیات درخواست</value>
+  </data>
+  <data name="Panel.Requests.Back" xml:space="preserve">
+    <value>بازگشت به فهرست</value>
+  </data>
+  <data name="Panel.Requests.NoLink" xml:space="preserve">
+    <value>لینکی ثبت نشده است</value>
+  </data>
+  <data name="Panel.Requests.NoLinkedContent" xml:space="preserve">
+    <value>هنوز به محتوایی لینک نشده است</value>
+  </data>
+  <data name="Panel.Requests.Note.Help" xml:space="preserve">
+    <value>این یادداشت برای کاربر هم نمایش داده می‌شود (مثلاً علت رد یا توضیح درباره‌ی انجام).</value>
+  </data>
+  <data name="Panel.Requests.Update" xml:space="preserve">
+    <value>ذخیره‌ی وضعیت و یادداشت</value>
+  </data>
+  <data name="Panel.Requests.Updated" xml:space="preserve">
+    <value>وضعیت و یادداشت ذخیره شد.</value>
+  </data>
+  <data name="Panel.Requests.Linked" xml:space="preserve">
+    <value>درخواست به محتوا لینک شد.</value>
+  </data>
+  <data name="Panel.Requests.Unlinked" xml:space="preserve">
+    <value>لینک محتوا برداشته شد.</value>
+  </data>
+  <data name="Panel.Requests.Link.Title" xml:space="preserve">
+    <value>لینک به محتوای منتشرشده</value>
+  </data>
+  <data name="Panel.Requests.Link.Help" xml:space="preserve">
+    <value>بخشی از عنوان محتوا را جستجو کنید و محتوایی را که این درخواست را برآورده کرده انتخاب کنید. کاربر همین لینک را می‌بیند.</value>
+  </data>
+  <data name="Panel.Requests.Link.NotDone" xml:space="preserve">
+    <value>لینک‌کردن فقط برای درخواست «انجام‌شده» ممکن است. اول وضعیت را «انجام‌شده» ذخیره کنید.</value>
+  </data>
+  <data name="Panel.Requests.Link.Remove" xml:space="preserve">
+    <value>برداشتن لینک</value>
+  </data>
+  <data name="Panel.Requests.Link.Search" xml:space="preserve">
+    <value>جستجوی محتوا</value>
+  </data>
+  <data name="Panel.Requests.Link.Choose" xml:space="preserve">
+    <value>لینک کن</value>
+  </data>
+  <data name="Panel.Requests.Link.NoResults" xml:space="preserve">
+    <value>محتوای منتشرشده‌ای پیدا نشد.</value>
+  </data>
+  <data name="Panel.Requests.Error.NoteTooLong" xml:space="preserve">
+    <value>یادداشت بیش از {0} نویسه است.</value>
+  </data>
+  <data name="Panel.Requests.Error.ContentNotFound" xml:space="preserve">
+    <value>این محتوا منتشرشده نیست.</value>
+  </data>
 </root>

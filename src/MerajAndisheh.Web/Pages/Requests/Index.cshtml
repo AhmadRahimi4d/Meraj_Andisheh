@@ -1,0 +1,108 @@
+@page "/requests"
+@model MerajAndisheh.Web.Pages.Requests.IndexModel
+@using MerajAndisheh.Core.Services
+@{
+    ViewData["Title"] = L["Requests.Title"].Value;
+    var maxOpen = PersianDate.ToPersianDigits(ContentRequestRules.MaxOpenPerUser.ToString());
+}
+@section Head {
+    <link rel="stylesheet" href="~/css/requests.css" asp-append-version="true" />
+}
+
+<section class="requests">
+    <h1>@L["Requests.Title"]</h1>
+    <p class="requests__intro">@L["Requests.Intro"]</p>
+
+    @if (Model.NoticeKey is not null)
+    {
+        <div class="alert alert--success" role="status"><span>@L[Model.NoticeKey]</span></div>
+    }
+    @if (Model.ErrorKey is not null)
+    {
+        <div class="alert alert--danger" role="alert"><span>@L[Model.ErrorKey, Model.ErrorArg]</span></div>
+    }
+
+    <section class="requests__section" aria-labelledby="requests-new-title">
+        <h2 id="requests-new-title">@L["Requests.Form.Title"]</h2>
+
+        @if (Model.CanSubmit)
+        {
+            <form method="post" novalidate class="requests__form">
+                <div class="field">
+                    <label class="field__label" asp-for="Input.Title">@L["Requests.Form.TitleLabel"]</label>
+                    <input class="field__input" asp-for="Input.Title" maxlength="@ContentRequestRules.TitleMaxLength" autocomplete="off" required />
+                </div>
+                <div class="field">
+                    <label class="field__label" asp-for="Input.Description">@L["Requests.Form.DescriptionLabel"]</label>
+                    <textarea class="field__input requests__textarea" asp-for="Input.Description" rows="5" maxlength="@ContentRequestRules.DescriptionMaxLength" required></textarea>
+                    <span class="field__help">@L["Requests.Form.DescriptionHelp", PersianDate.ToPersianDigits(ContentRequestRules.DescriptionMaxLength.ToString())]</span>
+                </div>
+                <div class="field">
+                    <label class="field__label" asp-for="Input.Link">@L["Requests.Form.LinkLabel"]</label>
+                    <input class="field__input" asp-for="Input.Link" type="text" dir="ltr" inputmode="url" autocomplete="off" />
+                    <span class="field__help">@L["Requests.Form.LinkHelp"]</span>
+                </div>
+                <button class="btn btn--primary" type="submit">@L["Requests.Form.Submit"]</button>
+            </form>
+        }
+        else
+        {
+            <div class="alert alert--info" role="status"><span>@L["Requests.Limit.Info", maxOpen]</span></div>
+        }
+    </section>
+
+    <section class="requests__section" aria-labelledby="requests-mine-title">
+        <h2 id="requests-mine-title">@L["Requests.Mine.Title"]</h2>
+
+        @if (Model.Items.Count == 0)
+        {
+            <p class="requests__empty">@L["Requests.Mine.Empty"]</p>
+        }
+        else
+        {
+            <ul class="requests__list">
+                @foreach (var item in Model.Items)
+                {
+                    <li class="requests__item">
+                        <div class="requests__head">
+                            <h3 class="requests__title" dir="auto">@item.Title</h3>
+                            <span class="badge requests__status @("requests__status--" + ContentRequestRules.StatusKey(item.Status))">@L["Requests.Status." + item.Status]</span>
+                        </div>
+                        <p class="requests__meta">@L["Requests.Field.Date"]: @PersianDate.ToShortDate(item.CreatedAt)</p>
+                        <p class="requests__body" dir="auto">@item.Description</p>
+
+                        @if (item.Link is not null)
+                        {
+                            @* لینک پیشنهادی کاربر عمداً متن ساده است و کلیک‌پذیر نیست *@
+                            <p class="requests__meta">@L["Requests.Field.Link"]: <span dir="ltr" class="requests__link">@item.Link</span></p>
+                        }
+
+                        @if (!string.IsNullOrWhiteSpace(item.ResponseNote))
+                        {
+                            <div class="requests__note">
+                                <strong>@L["Requests.Note.Title"]</strong>
+                                <p dir="auto">@item.ResponseNote</p>
+                            </div>
+                        }
+
+                        @if (item.LinkedTitle is not null)
+                        {
+                            <p class="requests__linked">
+                                @L["Requests.Linked.Label"]
+                                @if (item.LinkedSlug is not null)
+                                {
+                                    <a href="/content/@Uri.EscapeDataString(item.LinkedSlug)">@item.LinkedTitle</a>
+                                }
+                                else
+                                {
+                                    <span dir="auto">@item.LinkedTitle</span>
+                                    <span class="requests__meta">(@L["Requests.Linked.Unavailable"])</span>
+                                }
+                            </p>
+                        }
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+</section>

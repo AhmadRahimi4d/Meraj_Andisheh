@@ -54,6 +54,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
     public DbSet<CommentReport> CommentReports => Set<CommentReport>();
     public DbSet<BlockedWord> BlockedWords => Set<BlockedWord>();
 
+    // درخواست محتوا (مرحله‌ی ۱۷)
+    public DbSet<ContentRequest> ContentRequests => Set<ContentRequest>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);

@@ -2,6 +2,7 @@ using MerajAndisheh.Core.Abstractions;
 using MerajAndisheh.Infrastructure.AgeGroups;
 using MerajAndisheh.Infrastructure.Administration;
 using MerajAndisheh.Infrastructure.Comments;
+using MerajAndisheh.Infrastructure.ContentRequests;
 using MerajAndisheh.Infrastructure.Content;
 using MerajAndisheh.Infrastructure.Data;
 using MerajAndisheh.Infrastructure.Downloads;
@@ -51,6 +52,10 @@ public static class DependencyInjection
         services.AddScoped<IFeatureGate, FeatureGate>();
         services.AddScoped<ICommentService, CommentService>();
         services.AddScoped<ICommentModerationService, CommentModerationService>();
+
+        // مرحله‌ی ۱۷: درخواست محتوا (پشت ماژول ContentRequests) و مدیریت آن در پنل
+        services.AddScoped<IContentRequestService, ContentRequestService>();
+        services.AddScoped<IContentRequestAdminService, ContentRequestAdminService>();
 
         // مرحله‌ی ۴: نسخه‌ی Dev ایمیل (نوشتن در لاگ). مرحله‌ی ۲۲ با SMTP جایگزین می‌شود.
         services.AddSingleton<IEmailSender, LogEmailSender>();

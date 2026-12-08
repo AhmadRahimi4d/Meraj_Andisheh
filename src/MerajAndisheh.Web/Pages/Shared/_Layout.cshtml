@@ -2,6 +2,7 @@
 @using MerajAndisheh.Web.Theming
 @inject IThemeResolver Themes
 @inject MerajAndisheh.Web.AgeGate.IAgeContextAccessor AgeContexts
+@inject MerajAndisheh.Core.Abstractions.IFeatureGate Features
 @{
     // مرحله‌ی ۱۱: رده‌ی سنی مؤثر (پروفایل ← کوکی ← پیش‌فرض) و تم مربوط به آن
     var age = await AgeContexts.GetAsync(Context);
@@ -11,6 +12,8 @@
     var inertAttr = showGate ? "inert" : null;
     // مرحله‌ی ۱۲: عبارت جستجو در کادر هدر فقط روی صفحه‌ی نتایج جستجو نمایش داده می‌شود
     var headerQuery = Context.Request.Path.StartsWithSegments("/search") ? Context.Request.Query["q"].ToString() : string.Empty;
+    // مرحله‌ی ۱۷: لینک «درخواست محتوا» فقط وقتی ماژول ContentRequests روشن است
+    var requestsEnabled = await Features.IsEnabledAsync(FeatureKeys.ContentRequests, Context.RequestAborted);
 }
 <!DOCTYPE html>
 @* Stage 2 (commented out): <html lang="fa" dir="rtl" data-theme="Themes.Resolve(Context)"> *@
@@ -86,6 +89,10 @@
                 </li>
                 <li><a class="site-nav__link" asp-page="/Index">@L["Nav.Home"]</a></li>
                 <li><a class="site-nav__link" asp-page="/Content/Index">@L["Nav.Content"]</a></li>
+                @if (requestsEnabled)
+                {
+                    <li><a class="site-nav__link" href="/requests">@L["Nav.Requests"]</a></li>
+                }
             </ul>
         </div>
     </nav>

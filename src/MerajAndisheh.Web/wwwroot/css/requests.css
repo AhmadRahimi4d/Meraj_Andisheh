@@ -1,0 +1,26 @@
+/* requests.css — صفحه‌ی درخواست محتوا (مرحله‌ی ۱۷). فقط از توکن‌های تم رنگ می‌گیرد. */
+
+.requests { max-width: 50rem; margin-inline: auto; }
+.requests__intro { color: var(--color-muted); }
+.requests__section { margin-block: var(--space-8); }
+.requests__form { max-width: 36rem; display: grid; gap: var(--space-4); }
+.requests__textarea { min-height: 8rem; resize: vertical; }
+.requests__empty { color: var(--color-muted); }
+
+.requests__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+.requests__item { padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); }
+.requests__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); }
+.requests__title { margin: 0; font-size: 1.1rem; }
+.requests__meta { margin: var(--space-1) 0; color: var(--color-muted); }
+.requests__body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.requests__link { overflow-wrap: anywhere; }
+.requests__note { margin-top: var(--space-3); padding: var(--space-3); border-inline-start: 4px solid var(--color-primary); background: color-mix(in srgb, var(--color-primary) 8%, transparent); border-radius: var(--radius-card); }
+.requests__note p { margin: var(--space-1) 0 0; white-space: pre-wrap; }
+.requests__linked { margin-top: var(--space-3); font-weight: 700; }
+
+/* وضعیت: رنگ فقط حاشیه است؛ معنی همیشه با متن برچسب می‌آید (نه فقط رنگ) */
+.requests__status { display: inline-block; padding: 0.1rem 0.7rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700; border: 2px solid var(--color-border); }
+.requests__status--submitted { border-color: var(--color-info, var(--color-border)); }
+.requests__status--inprogress { border-color: var(--color-warning, var(--color-border)); }
+.requests__status--done { border-color: var(--color-success, var(--color-border)); }
+.requests__status--rejected { border-color: var(--color-danger, var(--color-border)); }

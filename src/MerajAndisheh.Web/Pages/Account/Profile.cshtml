@@ -24,6 +24,10 @@
 
     <nav class="profile__nav" aria-label="@L["Profile.Nav"]">
         <a href="#details">@L["Profile.Details.Title"]</a>
+        @if (Model.RequestsEnabled)
+        {
+            <a href="#requests">@L["Profile.Requests.Title"]</a>
+        }
         <a href="#favorites">@L["Profile.Favorites.Title"]</a>
         <a href="#downloads">@L["Profile.Downloads.Title"]</a>
         @if (Model.CanDelete)
@@ -56,7 +60,14 @@
     </section>
 
     @* مرحله‌ی ۲۰ (شخصی‌سازی): کلید روشن/خاموش «پیشنهادهای شما» و دکمه‌ی «پاک‌کردن سابقه‌ی پیشنهادها» همین‌جا اضافه می‌شود. *@
-    @* مرحله‌ی ۱۷ (درخواست محتوا): بخش «درخواست‌های من» همین‌جا اضافه می‌شود. *@
+    @if (Model.RequestsEnabled)
+    {
+        <section id="requests" class="profile__section" aria-labelledby="requests-title">
+            <h2 id="requests-title">@L["Profile.Requests.Title"]</h2>
+            <p>@L["Profile.Requests.Summary", PersianDate.ToPersianDigits(Model.OpenRequests.ToString()), PersianDate.ToPersianDigits(ContentRequestRules.MaxOpenPerUser.ToString())]</p>
+            <p class="profile__link"><a href="/requests">@L["Profile.Requests.Open"]</a></p>
+        </section>
+    }
 
     <section id="favorites" class="profile__section" aria-labelledby="favorites-title">
         <h2 id="favorites-title">@L["Profile.Favorites.Title"]</h2>

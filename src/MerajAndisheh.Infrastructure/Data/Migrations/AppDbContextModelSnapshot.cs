@@ -357,6 +357,58 @@ namespace MerajAndisheh.Infrastructure.Data.Migrations
                     b.ToTable("ContentPeople", (string)null);
                 });
 
+            modelBuilder.Entity("MerajAndisheh.Core.Domain.Entities.ContentRequest", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AdminNote")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<string>("Link")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<int?>("LinkedContentId")
+                        .HasColumnType("int");
+
+                    b.Property<byte>("Status")
+                        .HasColumnType("tinyint");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LinkedContentId");
+
+                    b.HasIndex("Status", "CreatedAt");
+
+                    b.HasIndex("UserId", "Status");
+
+                    b.ToTable("ContentRequests", (string)null);
+                });
+
             modelBuilder.Entity("MerajAndisheh.Core.Domain.Entities.ContentSource", b =>
                 {
                     b.Property<int>("Id")
@@ -1069,6 +1121,19 @@ namespace MerajAndisheh.Infrastructure.Data.Migrations
                     b.Navigation("Content");
 
                     b.Navigation("Person");
+                });
+
+            modelBuilder.Entity("MerajAndisheh.Core.Domain.Entities.ContentRequest", b =>
+                {
+                    b.HasOne("MerajAndisheh.Core.Domain.Entities.ContentItem", null)
+                        .WithMany()
+                        .HasForeignKey("LinkedContentId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("MerajAndisheh.Infrastructure.Identity.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("MerajAndisheh.Core.Domain.Entities.ContentSource", b =>

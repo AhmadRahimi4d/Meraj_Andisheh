@@ -1,0 +1,143 @@
+@page "/admin/requests/{id:int}"
+@model MerajAndisheh.Web.Areas.Admin.Pages.Requests.DetailModel
+@using MerajAndisheh.Core.Domain.Enums
+@{
+    ViewData["Title"] = L["Panel.Requests.Detail.Heading"].Value;
+    var item = Model.Item;
+    var statuses = Enum.GetValues<ContentRequestStatus>();
+}
+
+<div class="panel__bar">
+    <h1>@L["Panel.Requests.Detail.Heading"]</h1>
+    <a class="btn btn--secondary btn--sm" href="/admin/requests">@L["Panel.Requests.Back"]</a>
+</div>
+
+@if (Model.NoticeKey is not null)
+{
+    <div class="alert alert--success" role="status">@L[Model.NoticeKey]</div>
+}
+@if (Model.ErrorKey is not null)
+{
+    <div class="alert alert--danger" role="alert">@L[Model.ErrorKey, PersianDate.ToPersianDigits(ContentRequestRules.AdminNoteMaxLength.ToString())]</div>
+}
+
+<dl class="panel__facts">
+    <dt>@L["Panel.Requests.Field.Title"]</dt>
+    <dd dir="auto">@item.Title</dd>
+
+    <dt>@L["Panel.Requests.Field.Author"]</dt>
+    <dd>
+        @(item.AuthorName ?? L["Comments.DeletedUser"].Value)
+        @if (item.AuthorAgeGroupName is not null)
+        {
+            <span class="muted">(@item.AuthorAgeGroupName)</span>
+        }
+    </dd>
+
+    <dt>@L["Panel.Requests.Field.Status"]</dt>
+    <dd><span class="badge">@L["Requests.Status." + item.Status]</span></dd>
+
+    <dt>@L["Panel.Requests.Field.Date"]</dt>
+    <dd>@PersianDate.ToShortDateTime(item.CreatedAt)</dd>
+
+    <dt>@L["Panel.Requests.Field.Description"]</dt>
+    <dd dir="auto" style="white-space: pre-wrap; overflow-wrap: anywhere;">@item.Description</dd>
+
+    <dt>@L["Panel.Requests.Field.Link"]</dt>
+    <dd>
+        @if (Model.SafeLink is not null)
+        {
+            <a href="@Model.SafeLink" target="_blank" rel="noopener noreferrer nofollow" dir="ltr" style="overflow-wrap: anywhere;">@Model.SafeLink</a>
+        }
+        else
+        {
+            <span class="muted">@L["Panel.Requests.NoLink"]</span>
+        }
+    </dd>
+
+    <dt>@L["Panel.Requests.Field.Linked"]</dt>
+    <dd>
+        @if (item.LinkedTitle is null)
+        {
+            <span class="muted">@L["Panel.Requests.NoLinkedContent"]</span>
+        }
+        else if (item.LinkedSlug is not null)
+        {
+            <a href="/content/@Uri.EscapeDataString(item.LinkedSlug)" target="_blank" rel="noopener">@item.LinkedTitle</a>
+        }
+        else
+        {
+            <span dir="auto">@item.LinkedTitle</span>
+        }
+    </dd>
+</dl>
+
+<form method="post" asp-page-handler="Update" asp-route-id="@item.Id" class="panel__form">
+    <div class="field">
+        <label class="field__label" for="request-status">@L["Panel.Requests.Field.Status"]</label>
+        <select class="field__input" id="request-status" name="status">
+            @foreach (var status in statuses)
+            {
+                <option value="@ContentRequestRules.StatusKey(status)" selected="@(status == item.Status)">@L["Requests.Status." + status]</option>
+            }
+        </select>
+    </div>
+    <div class="field">
+        <label class="field__label" for="request-note">@L["Panel.Requests.Field.Note"]</label>
+        <textarea class="field__input" id="request-note" name="note" rows="4" maxlength="@ContentRequestRules.AdminNoteMaxLength">@item.AdminNote</textarea>
+        <span class="field__help">@L["Panel.Requests.Note.Help"]</span>
+    </div>
+    <button class="btn btn--primary" type="submit">@L["Panel.Requests.Update"]</button>
+</form>
+
+<h2>@L["Panel.Requests.Link.Title"]</h2>
+
+@if (!Model.CanLink)
+{
+    <div class="alert alert--info" role="status">@L["Panel.Requests.Link.NotDone"]</div>
+}
+else
+{
+    <p class="muted">@L["Panel.Requests.Link.Help"]</p>
+
+    @if (item.LinkedContentId is not null)
+    {
+        <form method="post" asp-page-handler="Unlink" asp-route-id="@item.Id">
+            <button class="btn btn--secondary btn--sm" type="submit">@L["Panel.Requests.Link.Remove"]</button>
+        </form>
+    }
+
+    <form method="get" class="panel__search" role="search">
+        <input class="field__input" type="search" name="q" value="@Model.Q" maxlength="100" placeholder="@L["Panel.Requests.Link.Search"]" aria-label="@L["Panel.Requests.Link.Search"]" autocomplete="off" />
+        <button class="btn btn--primary" type="submit">@L["Panel.Requests.Link.Search"]</button>
+    </form>
+
+    @if (!string.IsNullOrWhiteSpace(Model.Q))
+    {
+        @if (Model.Candidates.Count == 0)
+        {
+            <div class="alert alert--info" role="status">@L["Panel.Requests.Link.NoResults"]</div>
+        }
+        else
+        {
+            <div class="table-wrap">
+                <table class="table">
+                    <tbody>
+                        @foreach (var candidate in Model.Candidates)
+                        {
+                            <tr>
+                                <td dir="auto">@candidate.Title</td>
+                                <td>
+                                    <form method="post" asp-page-handler="Link" asp-route-id="@item.Id">
+                                        <input type="hidden" name="contentId" value="@candidate.Id" />
+                                        <button class="btn btn--primary btn--sm" type="submit">@L["Panel.Requests.Link.Choose"]</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    }
+}
