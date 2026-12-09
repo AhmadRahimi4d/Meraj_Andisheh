@@ -13,7 +13,7 @@ public class AdminMenuCatalogTests
     [Fact]
     public void SuperAdmin_SeesEverything()
     {
-        Assert.Equal(new[] { "home", "content", "taxonomy", "staff", "users", "comments", "requests", "settings" }, Visible(true));
+        Assert.Equal(new[] { "home", "content", "taxonomy", "staff", "users", "comments", "requests", "layout", "settings" }, Visible(true));
     }
 
     [Fact]
@@ -40,6 +40,18 @@ public class AdminMenuCatalogTests
         var item = AdminMenuCatalog.Items.Single(i => i.Id == "comments");
         Assert.Equal(FeatureKeys.Comments, item.FeatureKey);
         Assert.All(AdminMenuCatalog.Items.Where(i => i.Id is not ("comments" or "requests")), other => Assert.Null(other.FeatureKey));
+    }
+
+    [Fact]
+    public void LayoutSection_NeedsItsPermission_AndPointsToTheAppearanceHub()
+    {
+        Assert.Equal(new[] { "home", "layout" }, Visible(false, PermissionKeys.Layout));
+        Assert.DoesNotContain("layout", Visible(false, PermissionKeys.Content, PermissionKeys.Settings));
+
+        var item = AdminMenuCatalog.Items.Single(i => i.Id == "layout");
+        Assert.Equal(PermissionKeys.Layout, item.Permission);
+        Assert.Null(item.FeatureKey);
+        Assert.Equal("/admin/layout", item.Path);
     }
 
     [Fact]

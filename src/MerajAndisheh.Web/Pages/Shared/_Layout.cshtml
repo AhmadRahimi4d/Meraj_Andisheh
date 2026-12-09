@@ -3,6 +3,7 @@
 @inject IThemeResolver Themes
 @inject MerajAndisheh.Web.AgeGate.IAgeContextAccessor AgeContexts
 @inject MerajAndisheh.Core.Abstractions.IFeatureGate Features
+@inject MerajAndisheh.Core.Abstractions.IStaticPageService StaticPages
 @{
     // مرحله‌ی ۱۱: رده‌ی سنی مؤثر (پروفایل ← کوکی ← پیش‌فرض) و تم مربوط به آن
     var age = await AgeContexts.GetAsync(Context);
@@ -14,6 +15,8 @@
     var headerQuery = Context.Request.Path.StartsWithSegments("/search") ? Context.Request.Query["q"].ToString() : string.Empty;
     // مرحله‌ی ۱۷: لینک «درخواست محتوا» فقط وقتی ماژول ContentRequests روشن است
     var requestsEnabled = await Features.IsEnabledAsync(FeatureKeys.ContentRequests, Context.RequestAborted);
+    // مرحله‌ی ۱۸: لینک‌های فوتر از صفحه‌های ثابتِ دارای ShowInFooter می‌آید
+    var footerPages = await StaticPages.GetFooterLinksAsync(Context.RequestAborted);
 }
 <!DOCTYPE html>
 @* Stage 2 (commented out): <html lang="fa" dir="rtl" data-theme="Themes.Resolve(Context)"> *@
@@ -113,17 +116,24 @@
                     <ul>
                         <li><a asp-page="/Index">@L["Nav.Home"]</a></li>
                         <li><a asp-page="/Content/Index">@L["Nav.Content"]</a></li>
-                        <li><a href="#">@L["Footer.About"]</a></li>
+                        @if (requestsEnabled)
+                        {
+                            <li><a href="/requests">@L["Nav.Requests"]</a></li>
+                        }
                     </ul>
                 </section>
-                <section>
-                    <h2>@L["Footer.ContactTitle"]</h2>
-                    <ul>
-                        <li><a href="#">@L["Footer.Contact"]</a></li>
-                        <li><a href="#">@L["Footer.Terms"]</a></li>
-                        <li><a href="#">@L["Footer.Privacy"]</a></li>
-                    </ul>
-                </section>
+                @if (footerPages.Count > 0)
+                {
+                    <section>
+                        <h2>@L["Footer.ContactTitle"]</h2>
+                        <ul>
+                            @foreach (var footerPage in footerPages)
+                            {
+                                <li><a href="/p/@footerPage.Slug">@footerPage.Title</a></li>
+                            }
+                        </ul>
+                    </section>
+                }
             </div>
             <p class="site-footer__copy">@L["Footer.Copyright"]</p>
         </div>

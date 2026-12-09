@@ -2,9 +2,39 @@
 @model IndexModel
 @{
     ViewData["Title"] = L["Home.Title"].Value;
+    var view = Model.View;
+    var isEmpty = view.Slides.Count == 0 && view.Shelves.Count == 0;
+}
+@section Head {
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
 }
 
-<section class="page-intro">
-    <h1>@L["Home.Heading"]</h1>
-    <p>@L["Home.Text"]</p>
-</section>
+@if (isEmpty)
+{
+    @* سایت هنوز اسلاید یا محتوایی ندارد: همان معرفی ساده *@
+    <section class="page-intro">
+        <h1>@L["Home.Heading"]</h1>
+        <p>@L["Home.Text"]</p>
+    </section>
+}
+else
+{
+    <h1 class="visually-hidden">@L["Home.Heading"]</h1>
+
+    @if (view.Slides.Count > 0)
+    {
+        <partial name="_HeroSlider" model="view.Slides" />
+    }
+
+    @foreach (var shelf in view.Shelves)
+    {
+        <partial name="_ContentShelf" model="shelf" />
+    }
+}
+
+@section Scripts {
+    @if (view.Slides.Count > 1)
+    {
+        <script src="~/js/hero-slider.js" asp-append-version="true" defer></script>
+    }
+}

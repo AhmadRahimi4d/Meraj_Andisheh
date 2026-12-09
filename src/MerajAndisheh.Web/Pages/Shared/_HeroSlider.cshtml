@@ -1,0 +1,51 @@
+@* اسلایدر اصلی صفحه‌ی اصلی (مرحله‌ی ۱۸). بدون JavaScript فقط اسلاید اول دیده می‌شود؛ hero-slider.js چرخش، کنترل‌ها و توقف را می‌افزاید. *@
+@model IReadOnlyList<MerajAndisheh.Core.Services.HeroSlideView>
+@using MerajAndisheh.Core.Services
+@{
+    var total = Model.Count;
+    var totalText = PersianDate.ToPersianDigits(total.ToString());
+}
+<section class="hero" data-hero data-interval="6000"
+         data-label-pause="@L["Home.Hero.Pause"]" data-label-play="@L["Home.Hero.Play"]"
+         aria-roledescription="carousel" aria-label="@L["Home.Hero.Label"]">
+    <div class="hero__viewport" data-viewport aria-live="off">
+        @for (var i = 0; i < total; i++)
+        {
+            var slide = Model[i];
+            var position = PersianDate.ToPersianDigits((i + 1).ToString());
+            <article class="hero__slide @(i == 0 ? "is-active" : "")" data-slide hidden="@(i == 0 ? null : "hidden")"
+                     role="group" aria-roledescription="slide" aria-label="@L["Home.Hero.SlideOf", position, totalText]">
+                <img class="hero__img" src="@slide.ImageUrl" alt="" loading="@(i == 0 ? "eager" : "lazy")" />
+                <div class="hero__caption">
+                    @if (slide.LinkUrl is not null)
+                    {
+                        <h2 class="hero__title"><a class="hero__link" href="@slide.LinkUrl">@slide.Title</a></h2>
+                    }
+                    else
+                    {
+                        <h2 class="hero__title">@slide.Title</h2>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(slide.Subtitle))
+                    {
+                        <p class="hero__subtitle">@slide.Subtitle</p>
+                    }
+                </div>
+            </article>
+        }
+    </div>
+
+    @if (total > 1)
+    {
+        <div class="hero__controls" data-controls hidden>
+            <button type="button" class="hero__btn hero__btn--prev" data-prev aria-label="@L["Home.Hero.Previous"]"></button>
+            <button type="button" class="hero__btn hero__btn--toggle" data-toggle aria-pressed="false" aria-label="@L["Home.Hero.Pause"]"></button>
+            <button type="button" class="hero__btn hero__btn--next" data-next aria-label="@L["Home.Hero.Next"]"></button>
+            <div class="hero__dots">
+                @for (var i = 0; i < total; i++)
+                {
+                    <button type="button" class="hero__dot" data-dot aria-label="@L["Home.Hero.GoTo", PersianDate.ToPersianDigits((i + 1).ToString())]"></button>
+                }
+            </div>
+        </div>
+    }
+</section>

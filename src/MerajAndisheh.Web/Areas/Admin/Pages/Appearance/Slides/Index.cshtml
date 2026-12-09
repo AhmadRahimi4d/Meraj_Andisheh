@@ -1,0 +1,145 @@
+@page "/admin/layout/slides"
+@model MerajAndisheh.Web.Areas.Admin.Pages.Appearance.Slides.IndexModel
+@{
+    ViewData["Title"] = L["Panel.Home.Slides"].Value;
+    var isEdit = Model.Input.Id is not null;
+    var items = Model.Items;
+}
+
+<div class="panel__bar">
+    <h1>@L["Panel.Menu.Layout"]</h1>
+</div>
+
+<partial name="_AppearanceNav" model='"slides"' />
+
+<p class="field__help">@L["Panel.Home.Slides.Help"]</p>
+
+@if (Model.NoticeKey is not null)
+{
+    <div class="alert alert--success" role="status">@L[Model.NoticeKey]</div>
+}
+
+@if (Model.ErrorMessage is not null)
+{
+    <div class="alert alert--danger" role="alert">@Model.ErrorMessage</div>
+}
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div asp-validation-summary="All" class="alert alert--danger" role="alert"></div>
+}
+
+<section class="panel__editbox" aria-labelledby="form-heading">
+    <h2 id="form-heading">@(isEdit ? L["Panel.Home.Slides.EditHeading"] : L["Panel.Home.Slides.CreateHeading"])</h2>
+
+    <form method="post" asp-page-handler="Save" enctype="multipart/form-data" novalidate class="panel__form">
+        <input type="hidden" asp-for="Input.Id" />
+
+        <div class="field">
+            <label class="field__label" for="Input_Title">@L["Panel.Home.Field.Title"]</label>
+            <input class="field__input" asp-for="Input.Title" maxlength="@HomeRules.SlideTitleMaxLength" />
+        </div>
+
+        <div class="field">
+            <label class="field__label" for="Input_Subtitle">@L["Panel.Home.Field.Subtitle"]</label>
+            <input class="field__input" asp-for="Input.Subtitle" maxlength="@HomeRules.SlideSubtitleMaxLength" />
+        </div>
+
+        <div class="field">
+            <label class="field__label" for="Image">@L["Panel.Home.Field.Image"]</label>
+            @if (Model.CurrentImageUrl is not null)
+            {
+                <img class="panel__thumb" src="@Model.CurrentImageUrl" alt="@Model.Input.Title" />
+            }
+            <input class="field__input" type="file" id="Image" name="Image" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" />
+            <span class="field__help">@L["Panel.Home.Field.ImageHelp"]</span>
+        </div>
+
+        <div class="field">
+            <label class="field__label" for="Input_LinkUrl">@L["Panel.Home.Field.Link"]</label>
+            <input class="field__input" asp-for="Input.LinkUrl" dir="ltr" maxlength="@HomeRules.LinkMaxLength" autocomplete="off" />
+            <span class="field__help">@L["Panel.Home.Field.LinkHelp"]</span>
+        </div>
+
+        <div class="field">
+            <label class="field__label" for="Input_AgeGroupId">@L["Panel.Home.Field.AgeGroup"]</label>
+            <select class="field__input" id="Input_AgeGroupId" name="Input.AgeGroupId">
+                <option value="">@L["Panel.Home.AllAgeGroups"]</option>
+                @foreach (var group in Model.AgeGroups)
+                {
+                    <option value="@group.Id" selected="@(Model.Input.AgeGroupId == group.Id)">@group.Name</option>
+                }
+            </select>
+            <span class="field__help">@L["Panel.Home.Field.AgeGroupHelp"]</span>
+        </div>
+
+        <label class="field field--check">
+            <input type="checkbox" asp-for="Input.IsActive" />
+            <span>@L["Panel.Home.Field.Active"]</span>
+        </label>
+
+        <button class="btn btn--primary" type="submit">@L["Panel.Common.Save"]</button>
+        @if (isEdit)
+        {
+            <a class="btn btn--secondary" href="/admin/layout/slides">@L["Panel.Taxonomy.Cancel"]</a>
+        }
+    </form>
+</section>
+
+@if (items.Count == 0)
+{
+    <div class="alert alert--info" role="status">@L["Panel.Home.Slides.Empty"]</div>
+}
+else
+{
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>@L["Panel.Home.Field.Image"]</th>
+                    <th>@L["Panel.Home.Field.Title"]</th>
+                    <th>@L["Panel.Home.Field.AgeGroup"]</th>
+                    <th>@L["Panel.Home.Field.Status"]</th>
+                    <th>@L["Panel.Home.Field.Order"]</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var slide in items)
+                {
+                    <tr>
+                        <td>
+                            @if (slide.ImageUrl is not null)
+                            {
+                                <img class="panel__thumb" src="@slide.ImageUrl" alt="" />
+                            }
+                        </td>
+                        <td dir="auto">@slide.Title</td>
+                        <td>@(slide.AgeGroupName ?? L["Panel.Home.AllAgeGroups"].Value)</td>
+                        <td>
+                            <form method="post" asp-page-handler="Toggle">
+                                <input type="hidden" name="id" value="@slide.Id" />
+                                <input type="hidden" name="active" value="@((!slide.IsActive).ToString().ToLowerInvariant())" />
+                                <button class="btn btn--secondary btn--sm" type="submit">@(slide.IsActive ? L["Panel.Home.Active"] : L["Panel.Home.Inactive"])</button>
+                            </form>
+                        </td>
+                        <td class="panel__actions">
+                            <form method="post" asp-page-handler="Move">
+                                <input type="hidden" name="id" value="@slide.Id" />
+                                <button class="btn btn--secondary btn--sm" type="submit" name="direction" value="-1" aria-label="@L["Panel.Home.MoveUp"]">↑</button>
+                                <button class="btn btn--secondary btn--sm" type="submit" name="direction" value="1" aria-label="@L["Panel.Home.MoveDown"]">↓</button>
+                            </form>
+                        </td>
+                        <td class="panel__actions">
+                            <a class="btn btn--secondary btn--sm" href="/admin/layout/slides?edit=@slide.Id">@L["Panel.Common.Edit"]</a>
+                            <form method="post" asp-page-handler="Delete">
+                                <input type="hidden" name="id" value="@slide.Id" />
+                                <button class="btn btn--secondary btn--sm" type="submit">@L["Panel.Home.Delete"]</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

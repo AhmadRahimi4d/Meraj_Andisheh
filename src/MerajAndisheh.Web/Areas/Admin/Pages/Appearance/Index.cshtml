@@ -1,0 +1,26 @@
+@page "/admin/layout"
+@model MerajAndisheh.Web.Areas.Admin.Pages.Appearance.IndexModel
+@{
+    ViewData["Title"] = L["Panel.Menu.Layout"].Value;
+}
+
+<div class="panel__bar">
+    <h1>@L["Panel.Menu.Layout"]</h1>
+</div>
+
+<p class="field__help">@L["Panel.Home.Hub.Help"]</p>
+
+<ul class="panel__cards">
+    <li class="panel__card">
+        <h2><a href="/admin/layout/slides">@L["Panel.Home.Slides"]</a></h2>
+        <p>@L["Panel.Home.Slides.Help"]</p>
+    </li>
+    <li class="panel__card">
+        <h2><a href="/admin/layout/shelves">@L["Panel.Home.Shelves"]</a></h2>
+        <p>@L["Panel.Home.Shelves.Help"]</p>
+    </li>
+    <li class="panel__card">
+        <h2><a href="/admin/layout/pages">@L["Panel.Home.Pages"]</a></h2>
+        <p>@L["Panel.Home.Pages.Help"]</p>
+    </li>
+</ul>

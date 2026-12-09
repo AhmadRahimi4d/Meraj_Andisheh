@@ -1,0 +1,7 @@
+@* زبانه‌های بخش «ظاهر و جانمایی». مدل: کلید زبانه‌ی فعال (slides، shelves، pages). *@
+@model string
+<nav class="panel__tabs" aria-label="@L["Panel.Home.Nav"]">
+    <a class="panel__tab @(Model == "slides" ? "is-active" : "")" href="/admin/layout/slides" aria-current="@(Model == "slides" ? "page" : null)">@L["Panel.Home.Slides"]</a>
+    <a class="panel__tab @(Model == "shelves" ? "is-active" : "")" href="/admin/layout/shelves" aria-current="@(Model == "shelves" ? "page" : null)">@L["Panel.Home.Shelves"]</a>
+    <a class="panel__tab @(Model == "pages" ? "is-active" : "")" href="/admin/layout/pages" aria-current="@(Model == "pages" ? "page" : null)">@L["Panel.Home.Pages"]</a>
+</nav>

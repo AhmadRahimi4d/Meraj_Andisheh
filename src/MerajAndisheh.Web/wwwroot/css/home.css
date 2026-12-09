@@ -1,0 +1,67 @@
+/* home.css — صفحه‌ی اصلی (اسلایدر و قفسه‌ها) و صفحه‌های ثابت (مرحله‌ی ۱۸). فقط از توکن‌های تم رنگ می‌گیرد. */
+
+/* ------------------------------------------------------------------ اسلایدر */
+.hero { position: relative; margin-block: var(--space-4) var(--space-8); border-radius: var(--radius-card); overflow: hidden; background: var(--color-surface); box-shadow: var(--shadow-card); }
+.hero__viewport { position: relative; aspect-ratio: 16 / 6; min-height: 15rem; }
+.hero__slide { position: absolute; inset: 0; }
+.hero__slide[hidden] { display: none; }
+.hero__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* متن همیشه روی زمینه‌ی تیره‌ی گرادیانی است تا روی هر تصویری خوانا بماند */
+.hero__caption { position: absolute; inset-inline: 0; bottom: 0; padding: var(--space-8) var(--space-6) var(--space-6); color: #fff; background: linear-gradient(to top, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.45) 60%, rgba(0, 0, 0, 0)); }
+.hero__title { margin: 0; font-size: 1.6rem; color: #fff; }
+.hero__subtitle { margin: var(--space-2) 0 0; font-size: 1.05rem; color: #fff; max-width: 48rem; }
+.hero__link { color: inherit; text-decoration: none; }
+.hero__link::after { content: ""; position: absolute; inset: 0; } /* کل اسلاید کلیک‌پذیر؛ فوکوس روی خود لینک دیده می‌شود */
+.hero__link:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+.hero__controls { position: absolute; inset-inline: 0; top: var(--space-4); display: flex; align-items: center; justify-content: space-between; padding-inline: var(--space-4); pointer-events: none; z-index: 2; }
+.hero__controls[hidden] { display: none; }
+.hero__btn { pointer-events: auto; inline-size: 2.75rem; block-size: 2.75rem; border-radius: 50%; border: 2px solid #fff; background: rgba(0, 0, 0, 0.55); color: #fff; cursor: pointer; font-size: 1.4rem; line-height: 1; display: inline-grid; place-items: center; }
+.hero__btn:hover { background: rgba(0, 0, 0, 0.75); }
+.hero__btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* جهت فلش‌ها در صفحه‌ی راست‌به‌چپ: «قبلی» به راست و «بعدی» به چپ اشاره می‌کند */
+.hero__btn--prev::before { content: "\203A"; }
+.hero__btn--next::before { content: "\2039"; }
+[dir="ltr"] .hero__btn--prev::before { content: "\2039"; }
+[dir="ltr"] .hero__btn--next::before { content: "\203A"; }
+.hero__btn--toggle::before { content: "\275A\275A"; font-size: 0.8rem; letter-spacing: -0.1em; }
+.hero__btn--toggle[aria-pressed="true"]::before { content: "\25B6"; font-size: 0.9rem; }
+
+/* ترتیب بصری: قبلی، توقف، (فضای خالی)، بعدی */
+.hero__btn--toggle { margin-inline-start: var(--space-2); margin-inline-end: auto; }
+
+.hero__dots { position: absolute; inset-inline: 0; bottom: var(--space-2); display: flex; justify-content: center; gap: var(--space-2); pointer-events: none; }
+.hero__dot { pointer-events: auto; inline-size: 0.8rem; block-size: 0.8rem; padding: 0; border-radius: 50%; border: 2px solid #fff; background: transparent; cursor: pointer; }
+.hero__dot.is-active { background: #fff; }
+.hero__dot:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+@media (max-width: 40rem) {
+    .hero__viewport { aspect-ratio: 4 / 3; }
+    .hero__title { font-size: 1.25rem; }
+    .hero__subtitle { font-size: 0.95rem; }
+    .hero__caption { padding: var(--space-6) var(--space-4) var(--space-6); }
+}
+
+/* ------------------------------------------------------------------ قفسه‌ها */
+.shelf { margin-block: var(--space-8); }
+.shelf__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); margin-block-end: var(--space-3); }
+.shelf__title { margin: 0; }
+.shelf__more { white-space: nowrap; }
+
+/* ردیف افقی با اسکرول؛ کارت‌ها روی هم نمی‌افتند و روی موبایل نیمی از کارت بعدی دیده می‌شود */
+.shelf__row { display: grid; grid-auto-flow: column; grid-auto-columns: min(17rem, 78%); gap: var(--space-4); overflow-x: auto; padding-block: var(--space-2) var(--space-4); scroll-snap-type: x proximity; overscroll-behavior-x: contain; }
+.shelf__row:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.shelf__cell { scroll-snap-align: start; min-width: 0; }
+.shelf__cell > .card { block-size: 100%; }
+
+/* ------------------------------------------------------------------ صفحه‌ی ثابت */
+.static-page { max-width: 46rem; margin-inline: auto; }
+.static-page__body { overflow-wrap: anywhere; line-height: 1.9; }
+.static-page__body ul, .static-page__body ol { padding-inline-start: 1.5rem; }
+.static-page__body blockquote { margin-inline: 0; padding-inline-start: var(--space-4); border-inline-start: 4px solid var(--color-primary); color: var(--color-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+    .shelf__row { scroll-behavior: auto; }
+}

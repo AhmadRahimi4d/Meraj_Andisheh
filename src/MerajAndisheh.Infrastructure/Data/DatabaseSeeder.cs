@@ -20,6 +20,43 @@ public static class DatabaseSeeder
         await SeedTopicsAsync(db, cancellationToken);
         await SeedFeatureFlagsAsync(db, cancellationToken);
         await SeedSiteSettingsAsync(db, cancellationToken);
+        await SeedHomeShelvesAsync(db, cancellationToken);
+        await SeedStaticPagesAsync(db, cancellationToken);
+    }
+
+    /// <summary>قفسه‌های اولیه‌ی صفحه‌ی اصلی؛ فقط وقتی جدول کاملاً خالی است (قفسه‌ای که مدیر حذف کرده برنمی‌گردد).</summary>
+    private static async Task SeedHomeShelvesAsync(AppDbContext db, CancellationToken ct)
+    {
+        if (await db.HomeShelves.AnyAsync(ct)) return;
+
+        var order = 1;
+        foreach (var seed in SeedData.HomeShelves)
+        {
+            db.HomeShelves.Add(new HomeShelf { Title = seed.Title, Type = seed.Type, IsVisible = seed.IsVisible, SortOrder = order++ });
+        }
+
+        await db.SaveChangesAsync(ct);
+    }
+
+    /// <summary>متن اولیه‌ی صفحه‌های ثابت؛ فقط وقتی جدول کاملاً خالی است.</summary>
+    private static async Task SeedStaticPagesAsync(AppDbContext db, CancellationToken ct)
+    {
+        if (await db.StaticPages.AnyAsync(ct)) return;
+
+        var order = 1;
+        foreach (var seed in SeedData.StaticPages)
+        {
+            db.StaticPages.Add(new StaticPage
+            {
+                Slug = seed.Slug,
+                Title = seed.Title,
+                Body = seed.Body,
+                ShowInFooter = seed.ShowInFooter,
+                SortOrder = order++
+            });
+        }
+
+        await db.SaveChangesAsync(ct);
     }
 
     private static async Task SeedAgeGroupsAsync(AppDbContext db, CancellationToken ct)

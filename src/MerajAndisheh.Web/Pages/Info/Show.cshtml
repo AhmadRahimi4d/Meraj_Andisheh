@@ -1,0 +1,13 @@
+@page "/p/{slug}"
+@model MerajAndisheh.Web.Pages.Info.ShowModel
+@{
+    ViewData["Title"] = Model.PageView.Title;
+}
+@section Head {
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+}
+
+<article class="static-page">
+    <h1>@Model.PageView.Title</h1>
+    <div class="static-page__body">@Html.Raw(Model.SafeBody)</div>
+</article>

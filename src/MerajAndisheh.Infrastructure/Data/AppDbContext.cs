@@ -57,6 +57,11 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
     // درخواست محتوا (مرحله‌ی ۱۷)
     public DbSet<ContentRequest> ContentRequests => Set<ContentRequest>();
 
+    // صفحه‌ی اصلی (مرحله‌ی ۱۸): اسلایدر، قفسه‌ها و صفحه‌های ثابت
+    public DbSet<HeroSlide> HeroSlides => Set<HeroSlide>();
+    public DbSet<HomeShelf> HomeShelves => Set<HomeShelf>();
+    public DbSet<StaticPage> StaticPages => Set<StaticPage>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);

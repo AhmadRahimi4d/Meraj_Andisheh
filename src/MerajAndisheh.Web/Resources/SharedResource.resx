@@ -2472,4 +2472,247 @@
   <data name="Panel.Requests.Error.ContentNotFound" xml:space="preserve">
     <value>این محتوا منتشرشده نیست.</value>
   </data>
+  <data name="Home.Hero.Label" xml:space="preserve">
+    <value>اسلایدر اصلی</value>
+  </data>
+  <data name="Home.Hero.Pause" xml:space="preserve">
+    <value>توقف چرخش اسلایدر</value>
+  </data>
+  <data name="Home.Hero.Play" xml:space="preserve">
+    <value>ادامه‌ی چرخش اسلایدر</value>
+  </data>
+  <data name="Home.Hero.Previous" xml:space="preserve">
+    <value>اسلاید قبلی</value>
+  </data>
+  <data name="Home.Hero.Next" xml:space="preserve">
+    <value>اسلاید بعدی</value>
+  </data>
+  <data name="Home.Hero.GoTo" xml:space="preserve">
+    <value>رفتن به اسلاید {0}</value>
+  </data>
+  <data name="Home.Hero.SlideOf" xml:space="preserve">
+    <value>اسلاید {0} از {1}</value>
+  </data>
+  <data name="Home.Shelf.More" xml:space="preserve">
+    <value>مشاهده‌ی همه</value>
+  </data>
+  <data name="Panel.Menu.Layout" xml:space="preserve">
+    <value>ظاهر و جانمایی</value>
+  </data>
+  <data name="Panel.Home.Nav" xml:space="preserve">
+    <value>بخش‌های ظاهر و جانمایی</value>
+  </data>
+  <data name="Panel.Home.Hub.Help" xml:space="preserve">
+    <value>اسلایدر و قفسه‌های صفحه‌ی اصلی و صفحه‌های ثابت سایت را از اینجا مدیریت کنید.</value>
+  </data>
+  <data name="Panel.Home.Slides" xml:space="preserve">
+    <value>اسلایدر</value>
+  </data>
+  <data name="Panel.Home.Shelves" xml:space="preserve">
+    <value>قفسه‌ها</value>
+  </data>
+  <data name="Panel.Home.Pages" xml:space="preserve">
+    <value>صفحه‌های ثابت</value>
+  </data>
+  <data name="Panel.Home.Slides.Help" xml:space="preserve">
+    <value>اسلایدهای بالای صفحه‌ی اصلی. اسلاید بدون رده‌ی سنی برای همه نمایش داده می‌شود؛ اسلاید دارای رده فقط برای همان رده.</value>
+  </data>
+  <data name="Panel.Home.Shelves.Help" xml:space="preserve">
+    <value>قفسه‌های صفحه‌ی اصلی به همین ترتیب نمایش داده می‌شوند. قفسه‌ی پنهان یا بدون محتوا دیده نمی‌شود. «پیشنهادهای شما» با شخصی‌سازی (مرحله‌ی ۲۰) فعال می‌شود.</value>
+  </data>
+  <data name="Panel.Home.Pages.Help" xml:space="preserve">
+    <value>صفحه‌هایی مثل درباره‌ی ما، تماس، قوانین و حریم خصوصی. نشانی هر صفحه /p/نشانی است و صفحه‌های دارای «نمایش در فوتر» در پایین سایت لینک می‌گیرند.</value>
+  </data>
+  <data name="Panel.Home.Slides.CreateHeading" xml:space="preserve">
+    <value>افزودن اسلاید</value>
+  </data>
+  <data name="Panel.Home.Slides.EditHeading" xml:space="preserve">
+    <value>ویرایش اسلاید</value>
+  </data>
+  <data name="Panel.Home.Slides.Empty" xml:space="preserve">
+    <value>هنوز اسلایدی نیست.</value>
+  </data>
+  <data name="Panel.Home.Shelves.CreateHeading" xml:space="preserve">
+    <value>افزودن قفسه</value>
+  </data>
+  <data name="Panel.Home.Shelves.EditHeading" xml:space="preserve">
+    <value>ویرایش قفسه</value>
+  </data>
+  <data name="Panel.Home.Shelves.Empty" xml:space="preserve">
+    <value>هنوز قفسه‌ای نیست.</value>
+  </data>
+  <data name="Panel.Home.Pages.CreateHeading" xml:space="preserve">
+    <value>افزودن صفحه‌ی ثابت</value>
+  </data>
+  <data name="Panel.Home.Pages.EditHeading" xml:space="preserve">
+    <value>ویرایش صفحه‌ی ثابت</value>
+  </data>
+  <data name="Panel.Home.Pages.Empty" xml:space="preserve">
+    <value>هنوز صفحه‌ی ثابتی نیست.</value>
+  </data>
+  <data name="Panel.Home.Field.Title" xml:space="preserve">
+    <value>عنوان</value>
+  </data>
+  <data name="Panel.Home.Field.Subtitle" xml:space="preserve">
+    <value>زیرعنوان (اختیاری)</value>
+  </data>
+  <data name="Panel.Home.Field.Image" xml:space="preserve">
+    <value>تصویر</value>
+  </data>
+  <data name="Panel.Home.Field.ImageHelp" xml:space="preserve">
+    <value>برای اسلاید جدید الزامی است. تصویر عریض (مثلاً ۱۶ به ۶) بهتر دیده می‌شود. فقط png، jpg و webp.</value>
+  </data>
+  <data name="Panel.Home.Field.Link" xml:space="preserve">
+    <value>لینک (اختیاری)</value>
+  </data>
+  <data name="Panel.Home.Field.LinkHelp" xml:space="preserve">
+    <value>مسیر داخلی سایت (مثل /content) یا نشانی کامل که با http:// یا https:// شروع شود.</value>
+  </data>
+  <data name="Panel.Home.Field.AgeGroup" xml:space="preserve">
+    <value>رده‌ی سنی</value>
+  </data>
+  <data name="Panel.Home.Field.AgeGroupHelp" xml:space="preserve">
+    <value>اگر رده‌ای انتخاب شود، اسلاید فقط برای همان رده نمایش داده می‌شود.</value>
+  </data>
+  <data name="Panel.Home.Field.Active" xml:space="preserve">
+    <value>فعال (نمایش در صفحه‌ی اصلی)</value>
+  </data>
+  <data name="Panel.Home.Field.Status" xml:space="preserve">
+    <value>وضعیت</value>
+  </data>
+  <data name="Panel.Home.Field.Order" xml:space="preserve">
+    <value>ترتیب</value>
+  </data>
+  <data name="Panel.Home.Field.Type" xml:space="preserve">
+    <value>نوع قفسه</value>
+  </data>
+  <data name="Panel.Home.Field.Topic" xml:space="preserve">
+    <value>موضوع</value>
+  </data>
+  <data name="Panel.Home.Field.TopicHelp" xml:space="preserve">
+    <value>فقط برای قفسه‌ی «موضوعی»؛ محتوای زیرموضوع‌ها هم نشان داده می‌شود.</value>
+  </data>
+  <data name="Panel.Home.Field.Visible" xml:space="preserve">
+    <value>نمایان در صفحه‌ی اصلی</value>
+  </data>
+  <data name="Panel.Home.Field.Slug" xml:space="preserve">
+    <value>نشانی</value>
+  </data>
+  <data name="Panel.Home.Field.SlugHelp" xml:space="preserve">
+    <value>فقط حروف کوچک لاتین، رقم و خط تیره، مثل about یا privacy-policy.</value>
+  </data>
+  <data name="Panel.Home.Field.Body" xml:space="preserve">
+    <value>متن</value>
+  </data>
+  <data name="Panel.Home.Field.BodyHelp" xml:space="preserve">
+    <value>متن پیش از ذخیره پاک‌سازی می‌شود (اسکریپت و مانند آن برداشته می‌شود).</value>
+  </data>
+  <data name="Panel.Home.Field.ShowInFooter" xml:space="preserve">
+    <value>نمایش لینک در فوتر</value>
+  </data>
+  <data name="Panel.Home.Field.Footer" xml:space="preserve">
+    <value>فوتر</value>
+  </data>
+  <data name="Panel.Home.AllAgeGroups" xml:space="preserve">
+    <value>همه‌ی رده‌ها</value>
+  </data>
+  <data name="Panel.Home.NoTopic" xml:space="preserve">
+    <value>بدون موضوع</value>
+  </data>
+  <data name="Panel.Home.Active" xml:space="preserve">
+    <value>فعال</value>
+  </data>
+  <data name="Panel.Home.Inactive" xml:space="preserve">
+    <value>غیرفعال</value>
+  </data>
+  <data name="Panel.Home.Visible" xml:space="preserve">
+    <value>نمایان</value>
+  </data>
+  <data name="Panel.Home.Hidden" xml:space="preserve">
+    <value>پنهان</value>
+  </data>
+  <data name="Panel.Home.MoveUp" xml:space="preserve">
+    <value>یک جا بالاتر</value>
+  </data>
+  <data name="Panel.Home.MoveDown" xml:space="preserve">
+    <value>یک جا پایین‌تر</value>
+  </data>
+  <data name="Panel.Home.Delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Panel.Home.Yes" xml:space="preserve">
+    <value>بله</value>
+  </data>
+  <data name="Panel.Home.No" xml:space="preserve">
+    <value>خیر</value>
+  </data>
+  <data name="Panel.Home.Saved" xml:space="preserve">
+    <value>ذخیره شد.</value>
+  </data>
+  <data name="Panel.Home.Deleted" xml:space="preserve">
+    <value>حذف شد.</value>
+  </data>
+  <data name="Panel.Home.ShelfType.Personalized" xml:space="preserve">
+    <value>پیشنهادهای شما (شخصی‌سازی)</value>
+  </data>
+  <data name="Panel.Home.ShelfType.Trending" xml:space="preserve">
+    <value>برترین‌های هفته</value>
+  </data>
+  <data name="Panel.Home.ShelfType.Latest" xml:space="preserve">
+    <value>تازه‌ترین‌ها</value>
+  </data>
+  <data name="Panel.Home.ShelfType.ByTopic" xml:space="preserve">
+    <value>موضوعی</value>
+  </data>
+  <data name="Panel.Home.ShelfType.Featured" xml:space="preserve">
+    <value>ویژه</value>
+  </data>
+  <data name="Panel.Home.Error.NotFound" xml:space="preserve">
+    <value>مورد پیدا نشد؛ شاید پیش‌تر حذف شده است.</value>
+  </data>
+  <data name="Panel.Home.Error.TitleRequired" xml:space="preserve">
+    <value>عنوان را بنویسید.</value>
+  </data>
+  <data name="Panel.Home.Error.TitleTooLong" xml:space="preserve">
+    <value>عنوان بیش از {0} نویسه است.</value>
+  </data>
+  <data name="Panel.Home.Error.SubtitleTooLong" xml:space="preserve">
+    <value>زیرعنوان بیش از {0} نویسه است.</value>
+  </data>
+  <data name="Panel.Home.Error.LinkInvalid" xml:space="preserve">
+    <value>لینک معتبر نیست؛ باید مسیر داخلی با «/» یا نشانی کامل http:// و https:// باشد.</value>
+  </data>
+  <data name="Panel.Home.Error.LinkTooLong" xml:space="preserve">
+    <value>لینک بیش از {0} نویسه است.</value>
+  </data>
+  <data name="Panel.Home.Error.ImageRequired" xml:space="preserve">
+    <value>برای اسلاید جدید تصویر لازم است.</value>
+  </data>
+  <data name="Panel.Home.Error.ImageInvalid" xml:space="preserve">
+    <value>تصویر پذیرفته نشد.</value>
+  </data>
+  <data name="Panel.Home.Error.AgeGroupNotFound" xml:space="preserve">
+    <value>رده‌ی سنی انتخاب‌شده پیدا نشد.</value>
+  </data>
+  <data name="Panel.Home.Error.TopicRequired" xml:space="preserve">
+    <value>برای قفسه‌ی موضوعی، موضوع را انتخاب کنید.</value>
+  </data>
+  <data name="Panel.Home.Error.TopicNotFound" xml:space="preserve">
+    <value>موضوع انتخاب‌شده پیدا نشد.</value>
+  </data>
+  <data name="Panel.Home.Error.SlugRequired" xml:space="preserve">
+    <value>نشانی را بنویسید.</value>
+  </data>
+  <data name="Panel.Home.Error.SlugInvalid" xml:space="preserve">
+    <value>نشانی فقط می‌تواند حروف کوچک لاتین، رقم و خط تیره (حداکثر {0} نویسه) باشد.</value>
+  </data>
+  <data name="Panel.Home.Error.SlugDuplicate" xml:space="preserve">
+    <value>این نشانی را صفحه‌ی دیگری دارد.</value>
+  </data>
+  <data name="Panel.Home.Error.BodyRequired" xml:space="preserve">
+    <value>متن صفحه را بنویسید.</value>
+  </data>
+  <data name="Panel.Home.Error.BodyTooLong" xml:space="preserve">
+    <value>متن بیش از {0} نویسه است.</value>
+  </data>
 </root>

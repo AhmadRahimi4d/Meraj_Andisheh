@@ -1,0 +1,131 @@
+@page "/admin/layout/pages"
+@model MerajAndisheh.Web.Areas.Admin.Pages.Appearance.InfoPages.IndexModel
+@using MerajAndisheh.Core.Services
+@{
+    ViewData["Title"] = L["Panel.Home.Pages"].Value;
+    var isEdit = Model.Input.Id is not null;
+    var items = Model.Items;
+}
+
+<div class="panel__bar">
+    <h1>@L["Panel.Menu.Layout"]</h1>
+</div>
+
+<partial name="_AppearanceNav" model='"pages"' />
+
+<p class="field__help">@L["Panel.Home.Pages.Help"]</p>
+
+@if (Model.NoticeKey is not null)
+{
+    <div class="alert alert--success" role="status">@L[Model.NoticeKey]</div>
+}
+
+@if (Model.ErrorMessage is not null)
+{
+    <div class="alert alert--danger" role="alert">@Model.ErrorMessage</div>
+}
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div asp-validation-summary="All" class="alert alert--danger" role="alert"></div>
+}
+
+<section class="panel__editbox" aria-labelledby="form-heading">
+    <h2 id="form-heading">@(isEdit ? L["Panel.Home.Pages.EditHeading"] : L["Panel.Home.Pages.CreateHeading"])</h2>
+
+    <form method="post" asp-page-handler="Save" class="panel__form" data-content-form novalidate>
+        <input type="hidden" asp-for="Input.Id" />
+
+        <div class="field">
+            <label class="field__label" for="Input_Title">@L["Panel.Home.Field.Title"]</label>
+            <input class="field__input" asp-for="Input.Title" maxlength="@StaticPageRules.TitleMaxLength" />
+        </div>
+
+        <div class="field">
+            <label class="field__label" for="Input_Slug">@L["Panel.Home.Field.Slug"]</label>
+            <input class="field__input" asp-for="Input.Slug" dir="ltr" maxlength="@StaticPageRules.SlugMaxLength" autocomplete="off" />
+            <span class="field__help">@L["Panel.Home.Field.SlugHelp"]</span>
+        </div>
+
+        <div class="field">
+            <label class="field__label" for="Input_Body">@L["Panel.Home.Field.Body"]</label>
+            <div class="rich-editor" data-rich-editor data-link-prompt="@L["Panel.Content.Editor.LinkPrompt"]">
+                <div class="rich-editor__toolbar" role="toolbar" aria-label="@L["Panel.Content.Editor.Toolbar"]" hidden>
+                    <button type="button" class="btn btn--secondary btn--sm" data-cmd="bold" title="@L["Panel.Content.Editor.Bold"]"><strong>B</strong></button>
+                    <button type="button" class="btn btn--secondary btn--sm" data-cmd="italic" title="@L["Panel.Content.Editor.Italic"]"><em>I</em></button>
+                    <button type="button" class="btn btn--secondary btn--sm" data-cmd="underline" title="@L["Panel.Content.Editor.Underline"]"><u>U</u></button>
+                    <button type="button" class="btn btn--secondary btn--sm" data-cmd="h2" title="@L["Panel.Content.Editor.Heading2"]">H2</button>
+                    <button type="button" class="btn btn--secondary btn--sm" data-cmd="h3" title="@L["Panel.Content.Editor.Heading3"]">H3</button>
+                    <button type="button" class="btn btn--secondary btn--sm" data-cmd="p" title="@L["Panel.Content.Editor.Paragraph"]">¶</button>
+                    <button type="button" class="btn btn--secondary btn--sm" data-cmd="ul" title="@L["Panel.Content.Editor.BulletList"]">• —</button>
+                    <button type="button" class="btn btn--secondary btn--sm" data-cmd="ol" title="@L["Panel.Content.Editor.NumberList"]">1. —</button>
+                    <button type="button" class="btn btn--secondary btn--sm" data-cmd="quote" title="@L["Panel.Content.Editor.Quote"]">“ ”</button>
+                    <button type="button" class="btn btn--secondary btn--sm" data-cmd="link" title="@L["Panel.Content.Editor.Link"]">🔗</button>
+                    <button type="button" class="btn btn--secondary btn--sm" data-cmd="unlink" title="@L["Panel.Content.Editor.Unlink"]">⛓</button>
+                    <button type="button" class="btn btn--secondary btn--sm" data-cmd="clear" title="@L["Panel.Content.Editor.Clear"]">✕</button>
+                </div>
+                <div class="rich-editor__surface" contenteditable="true" dir="rtl" role="textbox" aria-multiline="true" aria-labelledby="Input_Body" data-surface hidden></div>
+                <textarea class="field__input rich-editor__source" asp-for="Input.Body" rows="12" data-source></textarea>
+            </div>
+            <span class="field__help">@L["Panel.Home.Field.BodyHelp"]</span>
+        </div>
+
+        <label class="field field--check">
+            <input type="checkbox" asp-for="Input.ShowInFooter" />
+            <span>@L["Panel.Home.Field.ShowInFooter"]</span>
+        </label>
+
+        <button class="btn btn--primary" type="submit">@L["Panel.Common.Save"]</button>
+        @if (isEdit)
+        {
+            <a class="btn btn--secondary" href="/admin/layout/pages">@L["Panel.Taxonomy.Cancel"]</a>
+        }
+    </form>
+</section>
+
+@if (items.Count == 0)
+{
+    <div class="alert alert--info" role="status">@L["Panel.Home.Pages.Empty"]</div>
+}
+else
+{
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>@L["Panel.Home.Field.Title"]</th>
+                    <th>@L["Panel.Home.Field.Slug"]</th>
+                    <th>@L["Panel.Home.Field.Footer"]</th>
+                    <th>@L["Panel.Home.Field.Order"]</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var page in items)
+                {
+                    <tr>
+                        <td dir="auto">@page.Title</td>
+                        <td dir="ltr"><a href="/p/@page.Slug" target="_blank" rel="noopener">@page.Slug</a></td>
+                        <td>@(page.ShowInFooter ? L["Panel.Home.Yes"] : L["Panel.Home.No"])</td>
+                        <td class="panel__actions">
+                            <form method="post" asp-page-handler="Move">
+                                <input type="hidden" name="id" value="@page.Id" />
+                                <button class="btn btn--secondary btn--sm" type="submit" name="direction" value="-1" aria-label="@L["Panel.Home.MoveUp"]">↑</button>
+                                <button class="btn btn--secondary btn--sm" type="submit" name="direction" value="1" aria-label="@L["Panel.Home.MoveDown"]">↓</button>
+                            </form>
+                        </td>
+                        <td class="panel__actions">
+                            <a class="btn btn--secondary btn--sm" href="/admin/layout/pages?edit=@page.Id">@L["Panel.Common.Edit"]</a>
+                            <form method="post" asp-page-handler="Delete">
+                                <input type="hidden" name="id" value="@page.Id" />
+                                <button class="btn btn--secondary btn--sm" type="submit">@L["Panel.Home.Delete"]</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<script src="~/js/content-form.js" asp-append-version="true"></script>

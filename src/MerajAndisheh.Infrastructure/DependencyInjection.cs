@@ -6,6 +6,8 @@ using MerajAndisheh.Infrastructure.ContentRequests;
 using MerajAndisheh.Infrastructure.Content;
 using MerajAndisheh.Infrastructure.Data;
 using MerajAndisheh.Infrastructure.Downloads;
+using MerajAndisheh.Infrastructure.Home;
+using MerajAndisheh.Infrastructure.StaticPages;
 using MerajAndisheh.Infrastructure.Identity;
 using MerajAndisheh.Infrastructure.Reactions;
 using MerajAndisheh.Infrastructure.Taxonomy;
@@ -56,6 +58,13 @@ public static class DependencyInjection
         // مرحله‌ی ۱۷: درخواست محتوا (پشت ماژول ContentRequests) و مدیریت آن در پنل
         services.AddScoped<IContentRequestService, ContentRequestService>();
         services.AddScoped<IContentRequestAdminService, ContentRequestAdminService>();
+
+        // مرحله‌ی ۱۸: صفحه‌ی اصلی (اسلایدر و قفسه‌ها)، صفحه‌های ثابت و مدیریت آن‌ها در پنل
+        services.AddScoped<IHomePageService, HomePageService>();
+        services.AddScoped<IStaticPageService, StaticPageService>();
+        services.AddScoped<HeroSlideAdminService>();
+        services.AddScoped<HomeShelfAdminService>();
+        services.AddScoped<StaticPageAdminService>();
 
         // مرحله‌ی ۴: نسخه‌ی Dev ایمیل (نوشتن در لاگ). مرحله‌ی ۲۲ با SMTP جایگزین می‌شود.
         services.AddSingleton<IEmailSender, LogEmailSender>();

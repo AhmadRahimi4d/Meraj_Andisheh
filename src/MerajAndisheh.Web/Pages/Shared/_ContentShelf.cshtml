@@ -1,0 +1,29 @@
+@* یک قفسه‌ی صفحه‌ی اصلی (مرحله‌ی ۱۸): ردیف افقی کارت‌های محتوا. قفسه‌ی خالی هرگز به اینجا نمی‌رسد. *@
+@model MerajAndisheh.Core.Services.HomeShelfView
+@using MerajAndisheh.Core.Domain.Enums
+@{
+    var headingId = "shelf-" + Model.Id;
+    string? moreUrl = Model.Type switch
+    {
+        HomeShelfType.Latest => "/content",
+        HomeShelfType.ByTopic when Model.TopicId is int topicId => "/content?topic=" + topicId,
+        _ => null
+    };
+}
+<section class="shelf" aria-labelledby="@headingId">
+    <div class="shelf__head">
+        <h2 class="shelf__title" id="@headingId">@Model.Title</h2>
+        @if (moreUrl is not null)
+        {
+            <a class="shelf__more" href="@moreUrl">@L["Home.Shelf.More"]</a>
+        }
+    </div>
+    <div class="shelf__row" role="region" aria-labelledby="@headingId" tabindex="0">
+        @foreach (var item in Model.Items)
+        {
+            <div class="shelf__cell">
+                <partial name="_ContentCard" model="item" />
+            </div>
+        }
+    </div>
+</section>
