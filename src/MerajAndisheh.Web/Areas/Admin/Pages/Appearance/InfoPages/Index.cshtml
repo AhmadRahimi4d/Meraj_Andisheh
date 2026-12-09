@@ -101,23 +101,23 @@ else
                 </tr>
             </thead>
             <tbody>
-                @foreach (var page in items)
+                @foreach (var info in items)
                 {
                     <tr>
-                        <td dir="auto">@page.Title</td>
-                        <td dir="ltr"><a href="/p/@page.Slug" target="_blank" rel="noopener">@page.Slug</a></td>
-                        <td>@(page.ShowInFooter ? L["Panel.Home.Yes"] : L["Panel.Home.No"])</td>
+                        <td dir="auto">@info.Title</td>
+                        <td dir="ltr"><a href="/p/@info.Slug" target="_blank" rel="noopener">@info.Slug</a></td>
+                        <td>@(info.ShowInFooter ? L["Panel.Home.Yes"] : L["Panel.Home.No"])</td>
                         <td class="panel__actions">
                             <form method="post" asp-page-handler="Move">
-                                <input type="hidden" name="id" value="@page.Id" />
+                                <input type="hidden" name="id" value="@info.Id" />
                                 <button class="btn btn--secondary btn--sm" type="submit" name="direction" value="-1" aria-label="@L["Panel.Home.MoveUp"]">↑</button>
                                 <button class="btn btn--secondary btn--sm" type="submit" name="direction" value="1" aria-label="@L["Panel.Home.MoveDown"]">↓</button>
                             </form>
                         </td>
                         <td class="panel__actions">
-                            <a class="btn btn--secondary btn--sm" href="/admin/layout/pages?edit=@page.Id">@L["Panel.Common.Edit"]</a>
+                            <a class="btn btn--secondary btn--sm" href="/admin/layout/pages?edit=@info.Id">@L["Panel.Common.Edit"]</a>
                             <form method="post" asp-page-handler="Delete">
-                                <input type="hidden" name="id" value="@page.Id" />
+                                <input type="hidden" name="id" value="@info.Id" />
                                 <button class="btn btn--secondary btn--sm" type="submit">@L["Panel.Home.Delete"]</button>
                             </form>
                         </td>
