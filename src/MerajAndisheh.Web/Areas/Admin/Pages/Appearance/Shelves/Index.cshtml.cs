@@ -84,9 +84,9 @@ public class IndexModel(HomeShelfAdminService shelves, ITopicCatalog topicCatalo
         return RedirectToPage();
     }
 
-    public async Task<IActionResult> OnPostMoveAsync(int id, int direction, CancellationToken cancellationToken)
+    public async Task<IActionResult> OnPostMoveAsync(int id, string? direction, CancellationToken cancellationToken)
     {
-        var result = await shelves.MoveAsync(id, direction, cancellationToken);
+        var result = await shelves.MoveAsync(id, ReorderRules.ParseDirection(direction), cancellationToken);
         if (!result.Succeeded) ErrorMessage = HomeErrorMessages.For(L, result);
 
         return RedirectToPage();

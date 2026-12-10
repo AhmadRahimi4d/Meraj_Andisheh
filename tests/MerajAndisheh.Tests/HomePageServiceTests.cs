@@ -34,7 +34,7 @@ public class HomePageServiceTests
             return shelf;
         }
 
-        public async Task<HeroSlide> AddSlideAsync(string title, int order, bool active = true, int? ageGroupId = null)
+        public async Task<HeroSlide> AddSlideAsync(string title, int order, bool active = true, int[]? ageGroupIds = null)
         {
             var slide = new HeroSlide
             {
@@ -42,7 +42,7 @@ public class HomePageServiceTests
                 ImageKey = "public/2026/12/" + Guid.NewGuid().ToString("N") + ".png",
                 SortOrder = order,
                 IsActive = active,
-                AgeGroupId = ageGroupId
+                AgeGroups = (ageGroupIds ?? []).Select(id => new HeroSlideAgeGroup { AgeGroupId = id }).ToList()
             };
             Db.HeroSlides.Add(slide);
             await Db.SaveChangesAsync();
@@ -96,8 +96,8 @@ public class HomePageServiceTests
     {
         await using var f = await CreateAsync();
         await f.AddSlideAsync("برای همه", 2);
-        await f.AddSlideAsync("فقط کودک", 1, ageGroupId: f.Ages["child"].Id);
-        await f.AddSlideAsync("فقط نوجوان", 3, ageGroupId: f.Ages["teen"].Id);
+        await f.AddSlideAsync("فقط کودک", 1, ageGroupIds: [f.Ages["child"].Id]);
+        await f.AddSlideAsync("فقط نوجوان", 3, ageGroupIds: [f.Ages["teen"].Id]);
         await f.AddSlideAsync("غیرفعال", 4, active: false);
 
         Assert.Equal(new[] { "فقط کودک", "برای همه" }, (await f.HomeAsync(f.Ages["child"])).Slides.Select(s => s.Title).ToArray());
@@ -106,6 +106,19 @@ public class HomePageServiceTests
         // رده‌ی نامرتبط (بزرگسال) و بیننده‌ی بدون رده فقط اسلاید همگانی را می‌بینند
         Assert.Equal(new[] { "برای همه" }, (await f.HomeAsync(f.Ages["adult"])).Slides.Select(s => s.Title).ToArray());
         Assert.Equal(new[] { "برای همه" }, (await f.HomeAsync(AgeGroupDefaults.Neutral)).Slides.Select(s => s.Title).ToArray());
+    }
+
+    [Fact]
+    public async Task ASlideForSeveralAgeGroups_ShowsForEachOfThem_AndNoOneElse()
+    {
+        await using var f = await CreateAsync();
+        await f.AddSlideAsync("کودک و نوجوان", 1, ageGroupIds: [f.Ages["child"].Id, f.Ages["teen"].Id]);
+        await f.AddSlideAsync("همه", 2);
+
+        Assert.Equal(new[] { "کودک و نوجوان", "همه" }, (await f.HomeAsync(f.Ages["child"])).Slides.Select(s => s.Title).ToArray());
+        Assert.Equal(new[] { "کودک و نوجوان", "همه" }, (await f.HomeAsync(f.Ages["teen"])).Slides.Select(s => s.Title).ToArray());
+        Assert.Equal(new[] { "همه" }, (await f.HomeAsync(f.Ages["youth"])).Slides.Select(s => s.Title).ToArray());
+        Assert.Equal(new[] { "همه" }, (await f.HomeAsync(f.Ages["adult"])).Slides.Select(s => s.Title).ToArray());
     }
 
     [Fact]

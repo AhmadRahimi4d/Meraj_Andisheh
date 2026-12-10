@@ -59,7 +59,7 @@ public class IndexModel(HeroSlideAdminService slides, IAgeGroupCatalog ageGroupC
                 Title = row.Title,
                 Subtitle = row.Subtitle,
                 LinkUrl = row.LinkUrl,
-                AgeGroupId = row.AgeGroupId,
+                AgeGroupIds = row.AgeGroupIds.ToList(),
                 IsActive = row.IsActive
             };
             CurrentImageUrl = row.ImageUrl;
@@ -76,7 +76,7 @@ public class IndexModel(HeroSlideAdminService slides, IAgeGroupCatalog ageGroupC
             if (Image is not null && Image.Length > 0) imageStream = Image.OpenReadStream();
 
             var request = new HeroSlideSaveRequest(
-                Input.Id, Input.Title, Input.Subtitle, Input.LinkUrl, Input.AgeGroupId, Input.IsActive, imageStream, Image?.FileName);
+                Input.Id, Input.Title, Input.Subtitle, Input.LinkUrl, Input.AgeGroupIds, Input.IsActive, imageStream, Image?.FileName);
             var result = await slides.SaveAsync(request, User.GetUserId() ?? 0, cancellationToken);
 
             if (!result.Succeeded)
@@ -105,9 +105,9 @@ public class IndexModel(HeroSlideAdminService slides, IAgeGroupCatalog ageGroupC
         return RedirectToPage();
     }
 
-    public async Task<IActionResult> OnPostMoveAsync(int id, int direction, CancellationToken cancellationToken)
+    public async Task<IActionResult> OnPostMoveAsync(int id, string? direction, CancellationToken cancellationToken)
     {
-        var result = await slides.MoveAsync(id, direction, cancellationToken);
+        var result = await slides.MoveAsync(id, ReorderRules.ParseDirection(direction), cancellationToken);
         if (!result.Succeeded) ErrorMessage = HomeErrorMessages.For(L, result);
 
         return RedirectToPage();

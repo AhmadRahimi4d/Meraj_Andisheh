@@ -30,14 +30,32 @@ public class HomeRulesTests
         => Assert.Equal(expected, HomeRules.ItemsPerShelf(value));
 
     [Fact]
-    public void SlideWithoutAgeGroup_IsForEveryone_AndWithAgeGroupOnlyForThatGroup()
+    public void SlideWithoutAgeGroups_IsForEveryone_AndWithAgeGroupsOnlyForThoseGroups()
     {
-        Assert.True(HomeRules.IsSlideVisible(null, 1));
-        Assert.True(HomeRules.IsSlideVisible(null, 0));
-        Assert.True(HomeRules.IsSlideVisible(2, 2));
-        Assert.False(HomeRules.IsSlideVisible(2, 1));
-        Assert.False(HomeRules.IsSlideVisible(2, 0));
+        Assert.True(HomeRules.IsSlideVisible([], 1));
+        Assert.True(HomeRules.IsSlideVisible([], 0));
+        Assert.True(HomeRules.IsSlideVisible([2], 2));
+        Assert.False(HomeRules.IsSlideVisible([2], 1));
+        Assert.False(HomeRules.IsSlideVisible([2], 0));
+
+        // چند رده: هرکدام از آن‌ها کافی است
+        Assert.True(HomeRules.IsSlideVisible([1, 2], 1));
+        Assert.True(HomeRules.IsSlideVisible([1, 2], 2));
+        Assert.False(HomeRules.IsSlideVisible([1, 2], 3));
     }
+
+    [Theory]
+    [InlineData("up", -1)]
+    [InlineData("UP", -1)]
+    [InlineData(" down ", 1)]
+    [InlineData("Down", 1)]
+    [InlineData("-1", 0)]
+    [InlineData("1", 0)]
+    [InlineData("", 0)]
+    [InlineData(null, 0)]
+    [InlineData("sideways", 0)]
+    public void ParseDirection_OnlyKnowsUpAndDown_NeverNumbers(string? direction, int expected)
+        => Assert.Equal(expected, ReorderRules.ParseDirection(direction));
 
     [Theory]
     [InlineData("/content")]

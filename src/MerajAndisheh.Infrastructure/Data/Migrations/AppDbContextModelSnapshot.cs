@@ -572,6 +572,21 @@ namespace MerajAndisheh.Infrastructure.Data.Migrations
                     b.ToTable("HeroSlides", (string)null);
                 });
 
+            modelBuilder.Entity("MerajAndisheh.Core.Domain.Entities.HeroSlideAgeGroup", b =>
+                {
+                    b.Property<int>("HeroSlideId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("AgeGroupId")
+                        .HasColumnType("int");
+
+                    b.HasKey("HeroSlideId", "AgeGroupId");
+
+                    b.HasIndex("AgeGroupId");
+
+                    b.ToTable("HeroSlideAgeGroups", (string)null);
+                });
+
             modelBuilder.Entity("MerajAndisheh.Core.Domain.Entities.HomeShelf", b =>
                 {
                     b.Property<int>("Id")
@@ -1331,6 +1346,21 @@ namespace MerajAndisheh.Infrastructure.Data.Migrations
                         .OnDelete(DeleteBehavior.SetNull);
                 });
 
+            modelBuilder.Entity("MerajAndisheh.Core.Domain.Entities.HeroSlideAgeGroup", b =>
+                {
+                    b.HasOne("MerajAndisheh.Core.Domain.Entities.AgeGroup", null)
+                        .WithMany()
+                        .HasForeignKey("AgeGroupId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("MerajAndisheh.Core.Domain.Entities.HeroSlide", null)
+                        .WithMany("AgeGroups")
+                        .HasForeignKey("HeroSlideId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("MerajAndisheh.Core.Domain.Entities.HomeShelf", b =>
                 {
                     b.HasOne("MerajAndisheh.Core.Domain.Entities.Topic", null)
@@ -1469,6 +1499,11 @@ namespace MerajAndisheh.Infrastructure.Data.Migrations
                     b.Navigation("Tags");
 
                     b.Navigation("Topics");
+                });
+
+            modelBuilder.Entity("MerajAndisheh.Core.Domain.Entities.HeroSlide", b =>
+                {
+                    b.Navigation("AgeGroups");
                 });
 
             modelBuilder.Entity("MerajAndisheh.Core.Domain.Entities.Topic", b =>

@@ -59,6 +59,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
 
     // صفحه‌ی اصلی (مرحله‌ی ۱۸): اسلایدر، قفسه‌ها و صفحه‌های ثابت
     public DbSet<HeroSlide> HeroSlides => Set<HeroSlide>();
+    public DbSet<HeroSlideAgeGroup> HeroSlideAgeGroups => Set<HeroSlideAgeGroup>();
     public DbSet<HomeShelf> HomeShelves => Set<HomeShelf>();
     public DbSet<StaticPage> StaticPages => Set<StaticPage>();
 

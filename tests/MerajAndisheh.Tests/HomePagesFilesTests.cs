@@ -113,6 +113,32 @@ public class HomePagesFilesTests
     }
 
     [Fact]
+    public void TheMoveButtons_SendUpAndDown_NeverNegativeNumbers()
+    {
+        // «-1» در فرهنگ فارسی (علامت منفی متفاوت) به عدد تبدیل نمی‌شد و «بالا» کار نمی‌کرد
+        foreach (var page in new[] { "Slides", "Shelves", "InfoPages" })
+        {
+            var view = Read(PanelDir, "Appearance", page, "Index.cshtml");
+            Assert.Contains("name=\"direction\" value=\"up\"", view);
+            Assert.Contains("name=\"direction\" value=\"down\"", view);
+            Assert.DoesNotContain("value=\"-1\"", view);
+
+            var model = Read(PanelDir, "Appearance", page, "Index.cshtml.cs");
+            Assert.Contains("string? direction", model);
+            Assert.Contains("ReorderRules.ParseDirection(direction)", model);
+        }
+    }
+
+    [Fact]
+    public void TheSlideForm_OffersSeveralAgeGroups_AsCheckboxes()
+    {
+        var view = Read(PanelDir, "Appearance", "Slides", "Index.cshtml");
+
+        Assert.Contains("type=\"checkbox\" name=\"Input.AgeGroupIds\"", view);
+        Assert.DoesNotContain("Input.AgeGroupId\"", view.Replace("Input.AgeGroupIds\"", string.Empty));
+    }
+
+    [Fact]
     public void TheFooter_ListsTheStaticPages_AndHasNoPlaceholderLinks()
     {
         var layout = Read("Pages", "Shared", "_Layout.cshtml");

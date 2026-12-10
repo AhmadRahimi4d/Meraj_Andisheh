@@ -9,16 +9,16 @@ public sealed record HeroSlideRow(
     string? LinkUrl,
     int SortOrder,
     bool IsActive,
-    int? AgeGroupId,
-    string? AgeGroupName);
+    IReadOnlyList<int> AgeGroupIds,
+    IReadOnlyList<string> AgeGroupNames);
 
-/// <summary>درخواست ذخیره‌ی اسلاید. Id خالی = اسلاید جدید (تصویر الزامی است). Image فقط وقتی انتخاب شده پر است.</summary>
+/// <summary>درخواست ذخیره‌ی اسلاید. Id خالی = اسلاید جدید (تصویر الزامی است). AgeGroupIds خالی = برای همه‌ی رده‌ها. Image فقط وقتی انتخاب شده پر است.</summary>
 public sealed record HeroSlideSaveRequest(
     int? Id,
     string? Title,
     string? Subtitle,
     string? LinkUrl,
-    int? AgeGroupId,
+    IReadOnlyCollection<int>? AgeGroupIds,
     bool IsActive,
     Stream? Image,
     string? ImageFileName);

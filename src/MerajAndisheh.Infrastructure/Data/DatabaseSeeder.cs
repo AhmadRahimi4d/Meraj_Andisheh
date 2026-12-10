@@ -22,6 +22,28 @@ public static class DatabaseSeeder
         await SeedSiteSettingsAsync(db, cancellationToken);
         await SeedHomeShelvesAsync(db, cancellationToken);
         await SeedStaticPagesAsync(db, cancellationToken);
+        await MoveLegacySlideAgeGroupsAsync(db, cancellationToken);
+    }
+
+    /// <summary>
+    /// انتقال یک‌باره: اسلایدی که از نسخه‌ی تک‌رده‌ای مانده (ستون قدیمی AgeGroupId) رده‌اش را به جدول چندرده‌ای می‌برد
+    /// و ستون قدیمی را خالی می‌کند. اجرای دوباره چیزی تغییر نمی‌دهد.
+    /// </summary>
+    private static async Task MoveLegacySlideAgeGroupsAsync(AppDbContext db, CancellationToken ct)
+    {
+        var legacy = await db.HeroSlides.Where(s => s.AgeGroupId != null).ToListAsync(ct);
+        if (legacy.Count == 0) return;
+
+        foreach (var slide in legacy)
+        {
+            var groupId = slide.AgeGroupId!.Value;
+            var exists = await db.HeroSlideAgeGroups.AnyAsync(g => g.HeroSlideId == slide.Id && g.AgeGroupId == groupId, ct);
+            if (!exists) db.HeroSlideAgeGroups.Add(new HeroSlideAgeGroup { HeroSlideId = slide.Id, AgeGroupId = groupId });
+
+            slide.AgeGroupId = null;
+        }
+
+        await db.SaveChangesAsync(ct);
     }
 
     /// <summary>قفسه‌های اولیه‌ی صفحه‌ی اصلی؛ فقط وقتی جدول کاملاً خالی است (قفسه‌ای که مدیر حذف کرده برنمی‌گردد).</summary>

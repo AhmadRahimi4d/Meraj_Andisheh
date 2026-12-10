@@ -18,7 +18,7 @@ public class HeroSlideConfiguration : IEntityTypeConfiguration<HeroSlide>
         // نمایش اسلایدر: فعال‌ها به ترتیب
         builder.HasIndex(s => new { s.IsActive, s.SortOrder });
 
-        // رده‌ی سنی هرگز حذف واقعی نمی‌شود (فقط غیرفعال)؛ اگر شد، اسلاید برای همه نمایش داده می‌شود
+        // ستون قدیمیِ تک‌رده‌ای (فقط برای انتقال یک‌باره به جدول HeroSlideAgeGroups)
         builder.HasOne<AgeGroup>()
             .WithMany()
             .HasForeignKey(s => s.AgeGroupId)

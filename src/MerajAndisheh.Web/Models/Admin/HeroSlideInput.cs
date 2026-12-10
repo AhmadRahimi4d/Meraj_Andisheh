@@ -12,8 +12,8 @@ public class HeroSlideInput
     /// <summary>مسیر داخلی (با «/») یا نشانی کامل http/https؛ اختیاری.</summary>
     public string? LinkUrl { get; set; }
 
-    /// <summary>خالی = برای همه‌ی رده‌های سنی.</summary>
-    public int? AgeGroupId { get; set; }
+    /// <summary>رده‌های سنی هدف (چند رده)؛ هیچ‌کدام = برای همه‌ی رده‌ها.</summary>
+    public List<int> AgeGroupIds { get; set; } = [];
 
     public bool IsActive { get; set; } = true;
 }

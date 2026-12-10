@@ -34,11 +34,11 @@ public static class HomeRules
     }
 
     /// <summary>
-    /// اسلاید بدون رده‌ی سنی برای همه است؛ اسلاید دارای رده فقط برای همان رده دیده می‌شود.
-    /// مثال: اسلاید «کودک» برای نوجوان نمایش داده نمی‌شود.
+    /// اسلاید بدون رده‌ی سنی برای همه است؛ اسلاید دارای یک یا چند رده فقط برای همان رده‌ها دیده می‌شود.
+    /// مثال: اسلاید «کودک و نوجوان» برای جوان نمایش داده نمی‌شود.
     /// </summary>
-    public static bool IsSlideVisible(int? slideAgeGroupId, int viewerAgeGroupId)
-        => slideAgeGroupId is null || slideAgeGroupId.Value == viewerAgeGroupId;
+    public static bool IsSlideVisible(IReadOnlyCollection<int> slideAgeGroupIds, int viewerAgeGroupId)
+        => slideAgeGroupIds.Count == 0 || slideAgeGroupIds.Contains(viewerAgeGroupId);
 
     /// <summary>
     /// لینک اسلاید (اختیاری): خالی مجاز است (null)؛ مسیر داخلی باید با «/» شروع شود (نه «//» و نه «\»)

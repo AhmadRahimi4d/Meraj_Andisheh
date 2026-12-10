@@ -23,6 +23,7 @@ public sealed class HeroSlideAdminService(
     {
         var slides = await db.HeroSlides
             .AsNoTracking()
+            .Include(s => s.AgeGroups)
             .OrderBy(s => s.SortOrder)
             .ThenBy(s => s.Id)
             .ToListAsync(cancellationToken);
@@ -34,7 +35,7 @@ public sealed class HeroSlideAdminService(
 
     public async Task<HeroSlideRow?> GetAsync(int id, CancellationToken cancellationToken = default)
     {
-        var slide = await db.HeroSlides.AsNoTracking().FirstOrDefaultAsync(s => s.Id == id, cancellationToken);
+        var slide = await db.HeroSlides.AsNoTracking().Include(s => s.AgeGroups).FirstOrDefaultAsync(s => s.Id == id, cancellationToken);
         if (slide is null) return null;
 
         var groupNames = await db.AgeGroups.AsNoTracking().ToDictionaryAsync(a => a.Id, a => a.Name, cancellationToken);
@@ -54,13 +55,15 @@ public sealed class HeroSlideAdminService(
         if (!linkValid) return HomeResult.Fail(HomeError.LinkInvalid);
         if (link is not null && link.Length > HomeRules.LinkMaxLength) return HomeResult.Fail(HomeError.LinkTooLong, HomeRules.LinkMaxLength);
 
-        if (request.AgeGroupId is int groupId && !await db.AgeGroups.AnyAsync(a => a.Id == groupId, cancellationToken))
+        // رده‌های سنی هدف: هرکدام باید موجود باشد؛ خالی = برای همه
+        var groupIds = (request.AgeGroupIds ?? []).Distinct().ToList();
+        if (groupIds.Count > 0 && await db.AgeGroups.CountAsync(a => groupIds.Contains(a.Id), cancellationToken) != groupIds.Count)
             return HomeResult.Fail(HomeError.AgeGroupNotFound);
 
         HeroSlide? entity = null;
         if (request.Id is not null)
         {
-            entity = await db.HeroSlides.FirstOrDefaultAsync(s => s.Id == request.Id.Value, cancellationToken);
+            entity = await db.HeroSlides.Include(s => s.AgeGroups).FirstOrDefaultAsync(s => s.Id == request.Id.Value, cancellationToken);
             if (entity is null) return HomeResult.Fail(HomeError.NotFound);
         }
 
@@ -89,8 +92,17 @@ public sealed class HeroSlideAdminService(
         entity.Title = title;
         entity.Subtitle = subtitle.Length == 0 ? null : subtitle;
         entity.LinkUrl = link;
-        entity.AgeGroupId = request.AgeGroupId;
         entity.IsActive = request.IsActive;
+
+        // ستون قدیمیِ تک‌رده‌ای دیگر معنی ندارد؛ هر ذخیره آن را خالی می‌کند تا هرگز دوباره منتقل نشود
+        entity.AgeGroupId = null;
+
+        // فقط تفاوت اعمال می‌شود (حذف و افزودنِ هم‌زمانِ یک کلید در یک ذخیره خطا می‌دهد)
+        entity.AgeGroups.RemoveAll(g => !groupIds.Contains(g.AgeGroupId));
+        foreach (var groupId in groupIds.Where(id => entity.AgeGroups.All(g => g.AgeGroupId != id)))
+        {
+            entity.AgeGroups.Add(new HeroSlideAgeGroup { AgeGroupId = groupId });
+        }
         if (newImageKey is not null) entity.ImageKey = newImageKey;
 
         try
@@ -153,12 +165,12 @@ public sealed class HeroSlideAdminService(
 
     private static HeroSlideRow ToRow(HeroSlide slide, IReadOnlyDictionary<int, string> groupNames)
     {
-        string? groupName = null;
-        if (slide.AgeGroupId is int groupId && groupNames.TryGetValue(groupId, out var name)) groupName = name;
+        var ids = slide.AgeGroups.Select(g => g.AgeGroupId).OrderBy(id => id).ToList();
+        var names = ids.Where(groupNames.ContainsKey).Select(id => groupNames[id]).ToList();
 
         return new HeroSlideRow(
             slide.Id, slide.Title, slide.Subtitle, StorageKeyRules.PublicUrlFor(slide.ImageKey), slide.LinkUrl,
-            slide.SortOrder, slide.IsActive, slide.AgeGroupId, groupName);
+            slide.SortOrder, slide.IsActive, ids, names);
     }
 
     /// <summary>پاک‌کردن فایل بهترین‌تلاش است: خطای دیسک نباید عملیات اصلی (که در دیتابیس انجام شده) را خراب کند.</summary>

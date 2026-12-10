@@ -61,17 +61,17 @@
             <span class="field__help">@L["Panel.Home.Field.LinkHelp"]</span>
         </div>
 
-        <div class="field">
-            <label class="field__label" for="Input_AgeGroupId">@L["Panel.Home.Field.AgeGroup"]</label>
-            <select class="field__input" id="Input_AgeGroupId" name="Input.AgeGroupId">
-                <option value="">@L["Panel.Home.AllAgeGroups"]</option>
-                @foreach (var group in Model.AgeGroups)
-                {
-                    <option value="@group.Id" selected="@(Model.Input.AgeGroupId == group.Id)">@group.Name</option>
-                }
-            </select>
-            <span class="field__help">@L["Panel.Home.Field.AgeGroupHelp"]</span>
-        </div>
+        <fieldset class="field">
+            <legend class="field__label">@L["Panel.Home.Field.AgeGroups"]</legend>
+            @foreach (var group in Model.AgeGroups)
+            {
+                <label class="field--check">
+                    <input type="checkbox" name="Input.AgeGroupIds" value="@group.Id" checked="@Model.Input.AgeGroupIds.Contains(group.Id)" />
+                    <span>@group.Name</span>
+                </label>
+            }
+            <span class="field__help">@L["Panel.Home.Field.AgeGroupsHelp"]</span>
+        </fieldset>
 
         <label class="field field--check">
             <input type="checkbox" asp-for="Input.IsActive" />
@@ -115,7 +115,7 @@ else
                             }
                         </td>
                         <td dir="auto">@slide.Title</td>
-                        <td>@(slide.AgeGroupName ?? L["Panel.Home.AllAgeGroups"].Value)</td>
+                        <td>@(slide.AgeGroupNames.Count == 0 ? L["Panel.Home.AllAgeGroups"].Value : string.Join(L["Panel.Home.ListSeparator"].Value, slide.AgeGroupNames))</td>
                         <td>
                             <form method="post" asp-page-handler="Toggle">
                                 <input type="hidden" name="id" value="@slide.Id" />
@@ -126,8 +126,8 @@ else
                         <td class="panel__actions">
                             <form method="post" asp-page-handler="Move">
                                 <input type="hidden" name="id" value="@slide.Id" />
-                                <button class="btn btn--secondary btn--sm" type="submit" name="direction" value="-1" aria-label="@L["Panel.Home.MoveUp"]">↑</button>
-                                <button class="btn btn--secondary btn--sm" type="submit" name="direction" value="1" aria-label="@L["Panel.Home.MoveDown"]">↓</button>
+                                <button class="btn btn--secondary btn--sm" type="submit" name="direction" value="up" aria-label="@L["Panel.Home.MoveUp"]">↑</button>
+                                <button class="btn btn--secondary btn--sm" type="submit" name="direction" value="down" aria-label="@L["Panel.Home.MoveDown"]">↓</button>
                             </form>
                         </td>
                         <td class="panel__actions">

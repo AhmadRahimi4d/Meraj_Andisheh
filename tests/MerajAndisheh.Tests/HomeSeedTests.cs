@@ -1,3 +1,4 @@
+using MerajAndisheh.Core.Domain.Entities;
 using MerajAndisheh.Core.Domain.Enums;
 using MerajAndisheh.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
@@ -83,5 +84,35 @@ public class HomeSeedTests
         var privacy = await db.StaticPages.AsNoTracking().SingleAsync(p => p.Slug == "privacy");
 
         Assert.Contains("یادداشت برای تیم", privacy.Body);
+    }
+
+    [Fact]
+    public async Task Seed_MovesALegacySingleAgeGroupOfASlide_ToTheMultiGroupTable_Once()
+    {
+        using var database = new SqliteTestDatabase();
+        await using var db = database.CreateContext();
+        await DatabaseSeeder.SeedAsync(db);
+        var child = await db.AgeGroups.AsNoTracking().FirstAsync(a => a.Key == "child");
+
+        // اسلایدی از نسخه‌ی تک‌رده‌ای: فقط ستون قدیمی پر است
+        var legacy = new HeroSlide { Title = "قدیمی", ImageKey = "public/2026/12/0123456789abcdef0123456789abcdef.png", SortOrder = 1, IsActive = true, AgeGroupId = child.Id };
+        var untouched = new HeroSlide { Title = "همگانی", ImageKey = "public/2026/12/fedcba9876543210fedcba9876543210.png", SortOrder = 2, IsActive = true };
+        db.HeroSlides.AddRange(legacy, untouched);
+        await db.SaveChangesAsync();
+
+        await DatabaseSeeder.SeedAsync(db);
+
+        var groups = await db.HeroSlideAgeGroups.AsNoTracking().ToListAsync();
+        var moved = Assert.Single(groups);
+        Assert.Equal(legacy.Id, moved.HeroSlideId);
+        Assert.Equal(child.Id, moved.AgeGroupId);
+        Assert.Null((await db.HeroSlides.AsNoTracking().SingleAsync(s => s.Id == legacy.Id)).AgeGroupId);
+
+        // اجرای دوباره چیزی را دوباره نمی‌سازد، و اسلایدی که مدیر «برای همه» کرده زنده نمی‌شود
+        db.HeroSlideAgeGroups.RemoveRange(await db.HeroSlideAgeGroups.ToListAsync());
+        await db.SaveChangesAsync();
+        await DatabaseSeeder.SeedAsync(db);
+
+        Assert.Equal(0, await db.HeroSlideAgeGroups.CountAsync());
     }
 }

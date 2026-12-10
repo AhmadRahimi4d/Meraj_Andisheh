@@ -110,8 +110,8 @@ else
                         <td class="panel__actions">
                             <form method="post" asp-page-handler="Move">
                                 <input type="hidden" name="id" value="@info.Id" />
-                                <button class="btn btn--secondary btn--sm" type="submit" name="direction" value="-1" aria-label="@L["Panel.Home.MoveUp"]">↑</button>
-                                <button class="btn btn--secondary btn--sm" type="submit" name="direction" value="1" aria-label="@L["Panel.Home.MoveDown"]">↓</button>
+                                <button class="btn btn--secondary btn--sm" type="submit" name="direction" value="up" aria-label="@L["Panel.Home.MoveUp"]">↑</button>
+                                <button class="btn btn--secondary btn--sm" type="submit" name="direction" value="down" aria-label="@L["Panel.Home.MoveDown"]">↓</button>
                             </form>
                         </td>
                         <td class="panel__actions">

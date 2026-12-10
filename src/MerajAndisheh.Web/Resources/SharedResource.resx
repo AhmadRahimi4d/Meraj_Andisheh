@@ -2715,4 +2715,13 @@
   <data name="Panel.Home.Error.BodyTooLong" xml:space="preserve">
     <value>متن بیش از {0} نویسه است.</value>
   </data>
+  <data name="Panel.Home.Field.AgeGroups" xml:space="preserve">
+    <value>رده‌های سنی</value>
+  </data>
+  <data name="Panel.Home.Field.AgeGroupsHelp" xml:space="preserve">
+    <value>می‌توانید چند رده انتخاب کنید. اگر هیچ رده‌ای انتخاب نشود، اسلاید برای همه‌ی رده‌ها نمایش داده می‌شود.</value>
+  </data>
+  <data name="Panel.Home.ListSeparator" xml:space="preserve">
+    <value>، </value>
+  </data>
 </root>

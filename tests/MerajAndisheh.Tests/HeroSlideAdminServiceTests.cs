@@ -41,8 +41,8 @@ public sealed class HeroSlideAdminServiceTests : IDisposable
 
     private static HeroSlideSaveRequest Request(
         int? id, string? title, byte[]? image = null, string? fileName = "slide.png", string? subtitle = null,
-        string? link = null, int? ageGroupId = null, bool active = true)
-        => new(id, title, subtitle, link, ageGroupId, active, image is null ? null : new MemoryStream(image), image is null ? null : fileName);
+        string? link = null, int[]? ageGroupIds = null, bool active = true)
+        => new(id, title, subtitle, link, ageGroupIds, active, image is null ? null : new MemoryStream(image), image is null ? null : fileName);
 
     public void Dispose()
     {
@@ -112,7 +112,7 @@ public sealed class HeroSlideAdminServiceTests : IDisposable
         Assert.Equal(HomeError.LinkInvalid, (await service.SaveAsync(Request(null, "عنوان", Png(), link: "javascript:alert(1)"), Actor)).Error);
         Assert.Equal(HomeError.LinkInvalid, (await service.SaveAsync(Request(null, "عنوان", Png(), link: "//evil.example.com"), Actor)).Error);
         Assert.Equal(HomeError.LinkTooLong, (await service.SaveAsync(Request(null, "عنوان", Png(), link: "/" + new string('a', 500)), Actor)).Error);
-        Assert.Equal(HomeError.AgeGroupNotFound, (await service.SaveAsync(Request(null, "عنوان", Png(), ageGroupId: 999), Actor)).Error);
+        Assert.Equal(HomeError.AgeGroupNotFound, (await service.SaveAsync(Request(null, "عنوان", Png(), ageGroupIds: [999]), Actor)).Error);
 
         Assert.Empty(await db.HeroSlides.ToListAsync());
         Assert.Equal(0, FilesOnDisk());
@@ -169,7 +169,7 @@ public sealed class HeroSlideAdminServiceTests : IDisposable
     }
 
     [Fact]
-    public async Task AgeGroup_CanBeSetAndCleared()
+    public async Task AgeGroups_CanBeSeveral_ChangedAndCleared()
     {
         using var database = new SqliteTestDatabase();
         await using var db = database.CreateContext();
@@ -177,13 +177,54 @@ public sealed class HeroSlideAdminServiceTests : IDisposable
         var ages = await BrowseTestData.LoadAgeGroupsAsync(db);
         var service = CreateService(db);
 
-        var id = (await service.SaveAsync(Request(null, "کودکانه", Png(), ageGroupId: ages["child"].Id), Actor)).Id!.Value;
+        var id = (await service.SaveAsync(Request(null, "کودک و نوجوان", Png(), ageGroupIds: [ages["child"].Id, ages["teen"].Id]), Actor)).Id!.Value;
         var row = (await service.GetAsync(id))!;
-        Assert.Equal(ages["child"].Id, row.AgeGroupId);
-        Assert.False(string.IsNullOrWhiteSpace(row.AgeGroupName));
+        Assert.Equal(new[] { ages["child"].Id, ages["teen"].Id }.OrderBy(x => x).ToArray(), row.AgeGroupIds.ToArray());
+        Assert.Equal(2, row.AgeGroupNames.Count);
+        Assert.All(row.AgeGroupNames, name => Assert.False(string.IsNullOrWhiteSpace(name)));
 
-        await service.SaveAsync(Request(id, "کودکانه", ageGroupId: null), Actor);
-        Assert.Null((await service.GetAsync(id))!.AgeGroupId);
+        // تغییر: نوجوان برداشته، جوان افزوده، کودک می‌ماند (تکراری‌ها یک بار شمرده می‌شوند)
+        await service.SaveAsync(Request(id, "کودک و جوان", ageGroupIds: [ages["child"].Id, ages["youth"].Id, ages["youth"].Id]), Actor);
+        Assert.Equal(new[] { ages["child"].Id, ages["youth"].Id }.OrderBy(x => x).ToArray(), (await service.GetAsync(id))!.AgeGroupIds.ToArray());
+        Assert.Equal(2, await db.HeroSlideAgeGroups.CountAsync());
+
+        // هیچ‌کدام = برای همه
+        await service.SaveAsync(Request(id, "همه", ageGroupIds: []), Actor);
+        var cleared = (await service.GetAsync(id))!;
+        Assert.Empty(cleared.AgeGroupIds);
+        Assert.Empty(cleared.AgeGroupNames);
+        Assert.Equal(0, await db.HeroSlideAgeGroups.CountAsync());
+    }
+
+    [Fact]
+    public async Task AnUnknownAgeGroupAmongSeveral_RejectsTheWholeSave()
+    {
+        using var database = new SqliteTestDatabase();
+        await using var db = database.CreateContext();
+        await TaxonomyTestData.SeedAgeGroupsAsync(db);
+        var ages = await BrowseTestData.LoadAgeGroupsAsync(db);
+        var service = CreateService(db);
+
+        var result = await service.SaveAsync(Request(null, "اسلاید", Png(), ageGroupIds: [ages["child"].Id, 999]), Actor);
+
+        Assert.Equal(HomeError.AgeGroupNotFound, result.Error);
+        Assert.Empty(await db.HeroSlides.ToListAsync());
+        Assert.Equal(0, FilesOnDisk());
+    }
+
+    [Fact]
+    public async Task DeletingASlide_RemovesItsAgeGroupRows()
+    {
+        using var database = new SqliteTestDatabase();
+        await using var db = database.CreateContext();
+        await TaxonomyTestData.SeedAgeGroupsAsync(db);
+        var ages = await BrowseTestData.LoadAgeGroupsAsync(db);
+        var service = CreateService(db);
+        var id = (await service.SaveAsync(Request(null, "اسلاید", Png(), ageGroupIds: [ages["child"].Id, ages["teen"].Id]), Actor)).Id!.Value;
+
+        await service.DeleteAsync(id, Actor);
+
+        Assert.Equal(0, await db.HeroSlideAgeGroups.CountAsync());
     }
 
     [Fact]

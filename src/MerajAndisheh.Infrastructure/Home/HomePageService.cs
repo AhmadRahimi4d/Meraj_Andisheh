@@ -52,7 +52,7 @@ public sealed class HomePageService(AppDbContext db, IClock clock) : IHomePageSe
 
         var rows = await db.HeroSlides
             .AsNoTracking()
-            .Where(s => s.IsActive && (s.AgeGroupId == null || s.AgeGroupId == groupId))
+            .Where(s => s.IsActive && (!s.AgeGroups.Any() || s.AgeGroups.Any(g => g.AgeGroupId == groupId)))
             .OrderBy(s => s.SortOrder)
             .ThenBy(s => s.Id)
             .ToListAsync(cancellationToken);

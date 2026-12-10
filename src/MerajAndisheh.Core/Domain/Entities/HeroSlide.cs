@@ -19,6 +19,12 @@ public class HeroSlide
 
     public bool IsActive { get; set; }
 
-    /// <summary>خالی = برای همه‌ی رده‌های سنی؛ وگرنه فقط همان رده.</summary>
+    /// <summary>
+    /// قدیمی (پیش از چندرده‌ای‌شدن): فقط برای انتقال یک‌باره‌ی داده به AgeGroups است و هیچ‌جا خوانده نمی‌شود.
+    /// DatabaseSeeder مقدارش را به AgeGroups می‌برد و خالی می‌کند. ستون عمداً حذف نشد (کد بی‌استفاده کامنت می‌شود، پاک نمی‌شود).
+    /// </summary>
     public int? AgeGroupId { get; set; }
+
+    /// <summary>رده‌های سنی هدف؛ خالی = برای همه‌ی رده‌ها.</summary>
+    public List<HeroSlideAgeGroup> AgeGroups { get; set; } = [];
 }
