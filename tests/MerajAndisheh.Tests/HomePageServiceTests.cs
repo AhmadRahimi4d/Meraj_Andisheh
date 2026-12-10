@@ -115,12 +115,12 @@ public class HomePageServiceTests
         var slide = await f.AddSlideAsync("اسلاید", 1);
         slide.Subtitle = "زیرعنوان";
         slide.LinkUrl = "/content";
-        slide.ImageKey = "public/2026/12/abc.png";
+        slide.ImageKey = "public/2026/12/0123456789abcdef0123456789abcdef.png"; // کلید واقعی: GUID بدون خط تیره
         await f.Db.SaveChangesAsync();
 
         var view = Assert.Single((await f.HomeAsync(f.Ages["adult"])).Slides);
 
-        Assert.Equal("/media/2026/12/abc.png", view.ImageUrl);
+        Assert.Equal("/media/2026/12/0123456789abcdef0123456789abcdef.png", view.ImageUrl);
         Assert.Equal("زیرعنوان", view.Subtitle);
         Assert.Equal("/content", view.LinkUrl);
     }
