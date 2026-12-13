@@ -13,7 +13,7 @@ public class AdminMenuCatalogTests
     [Fact]
     public void SuperAdmin_SeesEverything()
     {
-        Assert.Equal(new[] { "home", "content", "taxonomy", "staff", "users", "comments", "requests", "layout", "settings" }, Visible(true));
+        Assert.Equal(new[] { "home", "dashboard", "content", "taxonomy", "staff", "users", "comments", "requests", "layout", "settings" }, Visible(true));
     }
 
     [Fact]
@@ -75,7 +75,20 @@ public class AdminMenuCatalogTests
     [Fact]
     public void KeysForSectionsNotBuiltYet_ShowNothingExtra()
     {
-        Assert.Equal(new[] { "home" }, Visible(false, PermissionKeys.Dashboard, PermissionKeys.Backup));
+        // فقط «پشتیبان‌گیری» (مرحله‌ی ۲۱) هنوز بخشی ندارد
+        Assert.Equal(new[] { "home" }, Visible(false, PermissionKeys.Backup));
+    }
+
+    [Fact]
+    public void DashboardSection_NeedsItsPermission_AndPointsToTheDashboard()
+    {
+        Assert.Equal(new[] { "home", "dashboard" }, Visible(false, PermissionKeys.Dashboard));
+        Assert.DoesNotContain("dashboard", Visible(false, PermissionKeys.Content, PermissionKeys.Settings));
+
+        var item = AdminMenuCatalog.Items.Single(i => i.Id == "dashboard");
+        Assert.Equal(PermissionKeys.Dashboard, item.Permission);
+        Assert.Null(item.FeatureKey);
+        Assert.Equal("/admin/dashboard", item.Path);
     }
 
     [Fact]

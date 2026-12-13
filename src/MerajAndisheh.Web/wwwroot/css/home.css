@@ -2,8 +2,9 @@
 
 /* ------------------------------------------------------------------ اسلایدر */
 .hero { position: relative; margin-block: var(--space-4) var(--space-8); border-radius: var(--radius-card); overflow: hidden; background: var(--color-surface); box-shadow: var(--shadow-card); }
-.hero__viewport { position: relative; aspect-ratio: 16 / 6; min-height: 15rem; }
-.hero__slide { position: absolute; inset: 0; }
+/* overflow: اسلاید در حال لغزش از لبه‌ی اسلایدر بیرون نمی‌زند؛ touch-action: کشیدن عمودی هنوز صفحه را اسکرول می‌کند */
+.hero__viewport { position: relative; aspect-ratio: 16 / 6; min-height: 15rem; overflow: hidden; touch-action: pan-y; }
+.hero__slide { position: absolute; inset: 0; will-change: transform; }
 .hero__slide[hidden] { display: none; }
 .hero__img { width: 100%; height: 100%; object-fit: cover; display: block; }
 

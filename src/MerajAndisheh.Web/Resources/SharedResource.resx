@@ -2724,4 +2724,133 @@
   <data name="Panel.Home.ListSeparator" xml:space="preserve">
     <value>، </value>
   </data>
+  <data name="Panel.Menu.Dashboard" xml:space="preserve">
+    <value>داشبورد</value>
+  </data>
+  <data name="Panel.Dashboard.Heading" xml:space="preserve">
+    <value>آمار سایت</value>
+  </data>
+  <data name="Panel.Dashboard.Range.Nav" xml:space="preserve">
+    <value>بازه‌ی زمانی آمار</value>
+  </data>
+  <data name="Panel.Dashboard.Range.Days7" xml:space="preserve">
+    <value>۷ روز اخیر</value>
+  </data>
+  <data name="Panel.Dashboard.Range.Days30" xml:space="preserve">
+    <value>۳۰ روز اخیر</value>
+  </data>
+  <data name="Panel.Dashboard.Range.Days90" xml:space="preserve">
+    <value>۹۰ روز اخیر</value>
+  </data>
+  <data name="Panel.Dashboard.Range.All" xml:space="preserve">
+    <value>همه</value>
+  </data>
+  <data name="Panel.Dashboard.Range.Custom" xml:space="preserve">
+    <value>بازه‌ی دلخواه</value>
+  </data>
+  <data name="Panel.Dashboard.Custom.From" xml:space="preserve">
+    <value>از تاریخ</value>
+  </data>
+  <data name="Panel.Dashboard.Custom.To" xml:space="preserve">
+    <value>تا تاریخ</value>
+  </data>
+  <data name="Panel.Dashboard.Custom.Apply" xml:space="preserve">
+    <value>نمایش</value>
+  </data>
+  <data name="Panel.Dashboard.Custom.Hint" xml:space="preserve">
+    <value>تاریخ شمسی را بنویسید، مثل ۱۴۰۵/۰۹/۲۰. بازه‌ی دلخواه حداکثر {0} روز است و تاریخ آینده تا امروز بریده می‌شود.</value>
+  </data>
+  <data name="Panel.Dashboard.RangeLabel" xml:space="preserve">
+    <value>بازه‌ی نمایش‌داده‌شده: از {0} تا {1}</value>
+  </data>
+  <data name="Panel.Dashboard.RangeAll" xml:space="preserve">
+    <value>بازه‌ی نمایش‌داده‌شده: همه‌ی زمان‌ها تا {0}</value>
+  </data>
+  <data name="Panel.Dashboard.Error.FromInvalid" xml:space="preserve">
+    <value>تاریخ شروع معتبر نیست. نمونه‌ی درست: ۱۴۰۵/۰۹/۲۰.</value>
+  </data>
+  <data name="Panel.Dashboard.Error.ToInvalid" xml:space="preserve">
+    <value>تاریخ پایان معتبر نیست. نمونه‌ی درست: ۱۴۰۵/۰۹/۲۰.</value>
+  </data>
+  <data name="Panel.Dashboard.Error.FromAfterTo" xml:space="preserve">
+    <value>تاریخ شروع بعد از تاریخ پایان است.</value>
+  </data>
+  <data name="Panel.Dashboard.Error.TooLong" xml:space="preserve">
+    <value>بازه‌ی دلخواه حداکثر {0} روز است.</value>
+  </data>
+  <data name="Panel.Dashboard.Error.Fallback" xml:space="preserve">
+    <value>به‌جای آن، ۳۰ روز اخیر نمایش داده شد.</value>
+  </data>
+  <data name="Panel.Dashboard.Summary.Heading" xml:space="preserve">
+    <value>خلاصه</value>
+  </data>
+  <data name="Panel.Dashboard.Summary.UniqueVisitors" xml:space="preserve">
+    <value>بازدیدکننده‌ی یکتا</value>
+  </data>
+  <data name="Panel.Dashboard.Summary.Views" xml:space="preserve">
+    <value>بازدید شمرده‌شده</value>
+  </data>
+  <data name="Panel.Dashboard.Summary.Average" xml:space="preserve">
+    <value>میانگین بازدید هر نفر</value>
+  </data>
+  <data name="Panel.Dashboard.Summary.FileDownloads" xml:space="preserve">
+    <value>دانلود فایل</value>
+  </data>
+  <data name="Panel.Dashboard.Summary.Stories" xml:space="preserve">
+    <value>استوری ساخته‌شده</value>
+  </data>
+  <data name="Panel.Dashboard.Note.Counted" xml:space="preserve">
+    <value>بازدید شمرده‌شده طبق قاعده‌ی ۳۰ دقیقه است: رفرش‌های پشت‌سرهم یک بازدید حساب می‌شود.</value>
+  </data>
+  <data name="Panel.Dashboard.Note.Unique" xml:space="preserve">
+    <value>بازدیدکننده‌ی یکتا: کاربر واردشده با حسابش و ورودنکرده با شناسه‌ی مرورگرش شمرده می‌شود؛ کسی که هر دو حالت بازدید کند دو نفر حساب می‌شود.</value>
+  </data>
+  <data name="Panel.Dashboard.Note.Time" xml:space="preserve">
+    <value>روزها و هفته‌ها به وقت تهران است و هفته از شنبه شروع می‌شود.</value>
+  </data>
+  <data name="Panel.Dashboard.Daily.Heading" xml:space="preserve">
+    <value>آمار روزانه</value>
+  </data>
+  <data name="Panel.Dashboard.Daily.Note" xml:space="preserve">
+    <value>حداکثر {0} روز آخر بازه.</value>
+  </data>
+  <data name="Panel.Dashboard.Weekly.Heading" xml:space="preserve">
+    <value>آمار هفتگی</value>
+  </data>
+  <data name="Panel.Dashboard.Weekly.Note" xml:space="preserve">
+    <value>حداکثر {0} هفته‌ی آخر بازه (فقط بازدیدهای داخل بازه شمرده می‌شود).</value>
+  </data>
+  <data name="Panel.Dashboard.WeekRange" xml:space="preserve">
+    <value>{0} تا {1}</value>
+  </data>
+  <data name="Panel.Dashboard.Col.Date" xml:space="preserve">
+    <value>تاریخ</value>
+  </data>
+  <data name="Panel.Dashboard.Col.Week" xml:space="preserve">
+    <value>هفته</value>
+  </data>
+  <data name="Panel.Dashboard.Col.Views" xml:space="preserve">
+    <value>بازدید</value>
+  </data>
+  <data name="Panel.Dashboard.Col.Visitors" xml:space="preserve">
+    <value>بازدیدکننده‌ی یکتا</value>
+  </data>
+  <data name="Panel.Dashboard.Col.Downloads" xml:space="preserve">
+    <value>دانلود</value>
+  </data>
+  <data name="Panel.Dashboard.Col.Rank" xml:space="preserve">
+    <value>رتبه</value>
+  </data>
+  <data name="Panel.Dashboard.Col.Title" xml:space="preserve">
+    <value>عنوان محتوا</value>
+  </data>
+  <data name="Panel.Dashboard.TopViewed.Heading" xml:space="preserve">
+    <value>پربازدیدترین محتوا</value>
+  </data>
+  <data name="Panel.Dashboard.TopDownloaded.Heading" xml:space="preserve">
+    <value>پردانلودترین محتوا</value>
+  </data>
+  <data name="Panel.Dashboard.Empty" xml:space="preserve">
+    <value>در این بازه داده‌ای نیست.</value>
+  </data>
 </root>

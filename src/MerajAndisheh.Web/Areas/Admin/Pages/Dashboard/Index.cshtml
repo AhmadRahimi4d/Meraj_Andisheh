@@ -1,0 +1,216 @@
+@page "/admin/dashboard"
+@model MerajAndisheh.Web.Areas.Admin.Pages.Dashboard.IndexModel
+@{
+    ViewData["Title"] = L["Panel.Menu.Dashboard"].Value;
+    var data = Model.Data;
+    var summary = data.Summary;
+    var range = data.Range;
+
+    string Num(int value) => PersianDate.ToPersianDigits(value.ToString("N0", System.Globalization.CultureInfo.InvariantCulture));
+
+    var tabs = new (string Key, string Label)[]
+    {
+        (DashboardRangeRules.Days7, "Panel.Dashboard.Range.Days7"),
+        (DashboardRangeRules.Days30, "Panel.Dashboard.Range.Days30"),
+        (DashboardRangeRules.Days90, "Panel.Dashboard.Range.Days90"),
+        (DashboardRangeRules.All, "Panel.Dashboard.Range.All"),
+    };
+}
+
+<div class="panel__bar">
+    <h1>@L["Panel.Dashboard.Heading"]</h1>
+</div>
+
+<nav class="panel__tabs" aria-label="@L["Panel.Dashboard.Range.Nav"]">
+    @foreach (var tab in tabs)
+    {
+        <a class="panel__tab @(tab.Key == Model.ActiveKind ? "is-active" : "")" href="?range=@tab.Key"
+           aria-current="@(tab.Key == Model.ActiveKind ? "page" : null)">@L[tab.Label]</a>
+    }
+    <span class="panel__tab @(Model.ActiveKind == DashboardRangeRules.Custom ? "is-active" : "")" aria-current="@(Model.ActiveKind == DashboardRangeRules.Custom ? "page" : null)">@L["Panel.Dashboard.Range.Custom"]</span>
+</nav>
+
+<form method="get" class="panel__search" role="search" aria-label="@L["Panel.Dashboard.Range.Custom"]">
+    <input type="hidden" name="range" value="custom" />
+    <label class="field__label" for="dash-from">@L["Panel.Dashboard.Custom.From"]</label>
+    <input class="field__input" id="dash-from" name="from" value="@Model.From" dir="ltr" maxlength="10" autocomplete="off" inputmode="numeric" />
+    <label class="field__label" for="dash-to">@L["Panel.Dashboard.Custom.To"]</label>
+    <input class="field__input" id="dash-to" name="to" value="@Model.To" dir="ltr" maxlength="10" autocomplete="off" inputmode="numeric" />
+    <button class="btn btn--primary" type="submit">@L["Panel.Dashboard.Custom.Apply"]</button>
+</form>
+<p class="field__help">@L["Panel.Dashboard.Custom.Hint", PersianDate.ToPersianDigits(DashboardRangeRules.CustomMaxDays.ToString())]</p>
+
+@if (Model.RangeError is DashboardRangeError rangeError)
+{
+    <div class="alert alert--danger" role="alert">
+        @L["Panel.Dashboard.Error." + rangeError, PersianDate.ToPersianDigits(DashboardRangeRules.CustomMaxDays.ToString())]
+        @L["Panel.Dashboard.Error.Fallback"]
+    </div>
+}
+
+<p>
+    @if (range.FromDate is DateOnly fromDate)
+    {
+        @L["Panel.Dashboard.RangeLabel", TehranCalendar.FormatShort(fromDate), TehranCalendar.FormatShort(range.ToDate)]
+    }
+    else
+    {
+        @L["Panel.Dashboard.RangeAll", TehranCalendar.FormatShort(range.ToDate)]
+    }
+</p>
+
+<h2>@L["Panel.Dashboard.Summary.Heading"]</h2>
+<dl class="panel__facts">
+    <dt>@L["Panel.Dashboard.Summary.UniqueVisitors"]</dt>
+    <dd>@Num(summary.UniqueVisitors)</dd>
+
+    <dt>@L["Panel.Dashboard.Summary.Views"]</dt>
+    <dd>@Num(summary.Views)</dd>
+
+    <dt>@L["Panel.Dashboard.Summary.Average"]</dt>
+    <dd>@(summary.AverageViewsPerVisitor is double average ? PersianDate.ToPersianDigits(average.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)) : "—")</dd>
+
+    <dt>@L["Panel.Dashboard.Summary.FileDownloads"]</dt>
+    <dd>@Num(summary.FileDownloads)</dd>
+
+    <dt>@L["Panel.Dashboard.Summary.Stories"]</dt>
+    <dd>@Num(summary.StoriesCreated)</dd>
+</dl>
+
+<ul class="field__help">
+    <li>@L["Panel.Dashboard.Note.Counted"]</li>
+    <li>@L["Panel.Dashboard.Note.Unique"]</li>
+    <li>@L["Panel.Dashboard.Note.Time"]</li>
+</ul>
+
+<h2>@L["Panel.Dashboard.Daily.Heading"]</h2>
+<p class="field__help">@L["Panel.Dashboard.Daily.Note", PersianDate.ToPersianDigits(DashboardRangeRules.DailyRowsMax.ToString())]</p>
+<div class="table-wrap">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>@L["Panel.Dashboard.Col.Date"]</th>
+                <th>@L["Panel.Dashboard.Col.Views"]</th>
+                <th>@L["Panel.Dashboard.Col.Visitors"]</th>
+                <th>@L["Panel.Dashboard.Col.Downloads"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var day in data.Days)
+            {
+                <tr>
+                    <td>@TehranCalendar.FormatShort(day.Date)</td>
+                    <td>@Num(day.Views)</td>
+                    <td>@Num(day.UniqueVisitors)</td>
+                    <td>@Num(day.Downloads)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<h2>@L["Panel.Dashboard.Weekly.Heading"]</h2>
+<p class="field__help">@L["Panel.Dashboard.Weekly.Note", PersianDate.ToPersianDigits(DashboardRangeRules.WeeklyRowsMax.ToString())]</p>
+<div class="table-wrap">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>@L["Panel.Dashboard.Col.Week"]</th>
+                <th>@L["Panel.Dashboard.Col.Views"]</th>
+                <th>@L["Panel.Dashboard.Col.Visitors"]</th>
+                <th>@L["Panel.Dashboard.Col.Downloads"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var week in data.Weeks)
+            {
+                <tr>
+                    <td>@L["Panel.Dashboard.WeekRange", TehranCalendar.FormatShort(week.StartDate), TehranCalendar.FormatShort(week.EndDate)]</td>
+                    <td>@Num(week.Views)</td>
+                    <td>@Num(week.UniqueVisitors)</td>
+                    <td>@Num(week.Downloads)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<h2>@L["Panel.Dashboard.TopViewed.Heading"]</h2>
+@if (data.TopViewed.Count == 0)
+{
+    <div class="alert alert--info" role="status">@L["Panel.Dashboard.Empty"]</div>
+}
+else
+{
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>@L["Panel.Dashboard.Col.Rank"]</th>
+                    <th>@L["Panel.Dashboard.Col.Title"]</th>
+                    <th>@L["Panel.Dashboard.Col.Views"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (var i = 0; i < data.TopViewed.Count; i++)
+                {
+                    var item = data.TopViewed[i];
+                    <tr>
+                        <td>@Num(i + 1)</td>
+                        <td dir="auto">
+                            @if (item.Slug is not null)
+                            {
+                                <a href="/content/@Uri.EscapeDataString(item.Slug)" target="_blank" rel="noopener">@item.Title</a>
+                            }
+                            else
+                            {
+                                @item.Title
+                            }
+                        </td>
+                        <td>@Num(item.Count)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<h2>@L["Panel.Dashboard.TopDownloaded.Heading"]</h2>
+@if (data.TopDownloaded.Count == 0)
+{
+    <div class="alert alert--info" role="status">@L["Panel.Dashboard.Empty"]</div>
+}
+else
+{
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>@L["Panel.Dashboard.Col.Rank"]</th>
+                    <th>@L["Panel.Dashboard.Col.Title"]</th>
+                    <th>@L["Panel.Dashboard.Col.Downloads"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (var i = 0; i < data.TopDownloaded.Count; i++)
+                {
+                    var item = data.TopDownloaded[i];
+                    <tr>
+                        <td>@Num(i + 1)</td>
+                        <td dir="auto">
+                            @if (item.Slug is not null)
+                            {
+                                <a href="/content/@Uri.EscapeDataString(item.Slug)" target="_blank" rel="noopener">@item.Title</a>
+                            }
+                            else
+                            {
+                                @item.Title
+                            }
+                        </td>
+                        <td>@Num(item.Count)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

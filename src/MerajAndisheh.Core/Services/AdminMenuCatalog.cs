@@ -11,6 +11,7 @@ public static class AdminMenuCatalog
     public static IReadOnlyList<AdminMenuItem> Items { get; } =
     [
         new("home", "Panel.Menu.Home", AdminAccessRules.AdminPath, null, false),
+        new("dashboard", "Panel.Menu.Dashboard", AdminAccessRules.AdminPath + "/dashboard", PermissionKeys.Dashboard, false),
         new("content", "Panel.Menu.Content", AdminAccessRules.AdminPath + "/content", PermissionKeys.Content, false),
         new("taxonomy", "Panel.Menu.Taxonomy", AdminAccessRules.AdminPath + "/taxonomy", PermissionKeys.Taxonomy, false),
         new("staff", "Panel.Menu.Staff", AdminAccessRules.AdminPath + "/staff", null, true),
